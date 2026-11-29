@@ -34,7 +34,7 @@ class WorkflowContractTests(unittest.TestCase):
         publish = job_block(self.lines, self.jobs, "build-and-push")
         self.assertFalse(any(line.startswith("    if:") for line in publish))
         self.assertFalse((ROOT / ".github/workflows/publish-docker-image.yml").exists())
-        self.assertIn("  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/main') && !startsWith(github.ref, 'refs/tags/') }}\n", self.lines)
+        self.assertIn("  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}\n", self.lines)
 
     def test_web_mutation_partitions_preserve_the_configured_scope(self):
         workflow = (ROOT / ".github/workflows/mutation-web.yml").read_text()
@@ -76,7 +76,13 @@ class WorkflowContractTests(unittest.TestCase):
         tools = json.loads((ROOT / ".config/dotnet-tools.json").read_text())["tools"]
         self.assertNotIn("dotnet-stryker", tools)
         self.assertIn('bash scripts/build-stryker.sh "$RUNNER_TEMP/stryker"', workflow)
-        self.assertEqual(config["mutate"], ["**/*.cs"])
+        # Wiring and DTO surfaces are out of scope: their mutants run the slow hosted tests and a
+        # survivor changes no engineering decision. Scope keeps the lane inside its 30 minute cap.
+        self.assertEqual(
+            config["mutate"],
+            ["**/*.cs", "!**/Program.cs", "!**/Worker.cs", "!**/Transport/**", "!**/Hubs/WebHub.cs", "!**/Hubs/DiagnosticHub.cs"],
+        )
+        self.assertEqual(config["concurrency"], 4)
 
 
 if __name__ == "__main__":

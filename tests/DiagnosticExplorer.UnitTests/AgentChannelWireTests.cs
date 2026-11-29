@@ -1,4 +1,4 @@
-﻿using AwesomeAssertions;
+using AwesomeAssertions;
 using MessagePack;
 using MessagePack.Resolvers;
 

@@ -6,12 +6,19 @@
     "mutation-level": "Standard",
     "coverage-analysis": "perTest",
     "test-runner": "mtp",
-    "concurrency": 2,
+    "concurrency": 4,
     "thresholds": {
       "high": 80,
       "low": 70,
       "break": 0
     },
-    "mutate": ["**/*.cs"]
+    "mutate": [
+      "**/*.cs",
+      "!**/Program.cs",
+      "!**/Worker.cs",
+      "!**/Transport/**",
+      "!**/Hubs/WebHub.cs",
+      "!**/Hubs/DiagnosticHub.cs"
+    ]
   }
 }

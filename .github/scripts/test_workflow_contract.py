@@ -34,7 +34,7 @@ class WorkflowContractTests(unittest.TestCase):
         publish = job_block(self.lines, self.jobs, "build-and-push")
         self.assertFalse(any(line.startswith("    if:") for line in publish))
         self.assertFalse((ROOT / ".github/workflows/publish-docker-image.yml").exists())
-        self.assertIn("  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}\n", self.lines)
+        self.assertIn("  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/main') && !startsWith(github.ref, 'refs/tags/') }}\n", self.lines)
 
     def test_web_mutation_partitions_preserve_the_configured_scope(self):
         workflow = (ROOT / ".github/workflows/mutation-web.yml").read_text()

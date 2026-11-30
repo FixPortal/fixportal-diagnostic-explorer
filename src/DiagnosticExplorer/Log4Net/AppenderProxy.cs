@@ -357,6 +357,8 @@ public class SmtpAppenderProxy : AppenderProxyBase
 
             // Require TLS when sending Basic-auth credentials so username/password don't traverse
             // the wire in clear; otherwise honour the configured EnableSsl. (M13)
+            // log4net 3.6 marks its SmtpAppender obsolete; only its SmtpAuthentication enum is used.
+#pragma warning disable CS0618
             smtpClient.EnableSsl =
                 _appender.EnableSsl
                 || _appender.Authentication == log4net.Appender.SmtpAppender.SmtpAuthentication.Basic;
@@ -371,6 +373,7 @@ public class SmtpAppenderProxy : AppenderProxyBase
                 // Perform integrated authentication (NTLM)
                 smtpClient.Credentials = CredentialCache.DefaultNetworkCredentials;
             }
+#pragma warning restore CS0618
 
             smtpClient.Send(message);
             return new AppendResult(true);

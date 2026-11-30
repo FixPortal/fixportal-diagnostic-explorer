@@ -25,16 +25,12 @@ public class AsyncProcessorTests
         var releaseForward = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var received = new ConcurrentQueue<LoggingEvent>();
 
-        using var processor = new AsyncProcessor(
-            BufferOverflowMode.Discard,
-            bufferSize: 1,
-            e =>
-            {
-                forwardStarted.TrySetResult();
-                releaseForward.Task.GetAwaiter().GetResult();
-                received.Enqueue(e);
-            }
-        );
+        using var processor = new AsyncProcessor(BufferOverflowMode.Discard, bufferSize: 1, e =>
+        {
+            forwardStarted.TrySetResult();
+            releaseForward.Task.GetAwaiter().GetResult();
+            received.Enqueue(e);
+        });
         processor.Start();
 
         var first = TestLoggingEvents.NewEvent("first");
@@ -63,16 +59,12 @@ public class AsyncProcessorTests
         var releaseForward = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var received = new ConcurrentQueue<LoggingEvent>();
 
-        using var processor = new AsyncProcessor(
-            BufferOverflowMode.Block,
-            bufferSize: 1,
-            e =>
-            {
-                forwardStarted.TrySetResult();
-                releaseForward.Task.GetAwaiter().GetResult();
-                received.Enqueue(e);
-            }
-        );
+        using var processor = new AsyncProcessor(BufferOverflowMode.Block, bufferSize: 1, e =>
+        {
+            forwardStarted.TrySetResult();
+            releaseForward.Task.GetAwaiter().GetResult();
+            received.Enqueue(e);
+        });
         processor.Start();
 
         var first = TestLoggingEvents.NewEvent("first");

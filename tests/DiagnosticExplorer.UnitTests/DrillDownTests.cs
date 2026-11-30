@@ -321,10 +321,8 @@ public sealed class DrillDownTests : IDisposable
         {
             c.Configure<Host>(t => t.Property(h => h.Engine).WithDrillDown());
             c.ConfigureDrillDown<Engine>(t =>
-                t.Route(
-                    "App.Engine",
-                    LoggerNameMatchMode.Prefix,
-                    r => r.To("Engine", "Activity").AtLeast(LogLevel.Warning)
+                t.Route("App.Engine", LoggerNameMatchMode.Prefix, r =>
+                    r.To("Engine", "Activity").AtLeast(LogLevel.Warning)
                 )
             );
         });

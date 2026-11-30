@@ -26,12 +26,10 @@ public class DiagnosticHostingServiceTests
 
         try
         {
-            services.ConfigureDiagnosticExplorer(
-                configuration,
-                configure =>
-                    configure.RegisterObjects(registrar =>
-                        registrar.RegisterService<ConfiguredWidget>("Configured", "Widget")
-                    )
+            services.ConfigureDiagnosticExplorer(configuration, configure =>
+                configure.RegisterObjects(registrar =>
+                    registrar.RegisterService<ConfiguredWidget>("Configured", "Widget")
+                )
             );
 
             using ServiceProvider provider = services.BuildServiceProvider();

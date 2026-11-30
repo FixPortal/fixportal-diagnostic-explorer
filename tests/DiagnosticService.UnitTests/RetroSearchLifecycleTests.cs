@@ -219,9 +219,8 @@ public class RetroSearchLifecycleTests
 
             using var subscription = subject.Subscribe(observer);
 
-            var publishes = StartConcurrentPublishes(
-                24,
-                index => manager.LogEvents([new DiagnosticMsg { Message = $"msg-{index}" }])
+            var publishes = StartConcurrentPublishes(24, index =>
+                manager.LogEvents([new DiagnosticMsg { Message = $"msg-{index}" }])
             );
 
             try

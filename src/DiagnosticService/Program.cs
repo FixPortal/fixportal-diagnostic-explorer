@@ -49,8 +49,9 @@ public class Program
         // GetValue over a hand-built key path) so the registration mode and the pipeline below read
         // the same value — no drift, and an unparseable AuthMode throws here instead of silently
         // defaulting to None (fail closed, not open).
-        var configuredSettings =
-            builder.Configuration.GetSection(nameof(DiagServiceSettings)).Get<DiagServiceSettings>()
+        var configuredSettings = builder
+            .Configuration.GetSection(nameof(DiagServiceSettings))
+            .Get<DiagServiceSettings>()
             ?? new DiagServiceSettings();
         var authMode = configuredSettings.Security.AuthMode;
 

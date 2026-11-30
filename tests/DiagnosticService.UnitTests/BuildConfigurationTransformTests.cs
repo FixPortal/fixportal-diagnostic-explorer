@@ -186,8 +186,8 @@ public sealed class BuildConfigurationTransformTests
             TestContext.Current.CancellationToken
         );
         deadline.CancelAfter(TimeSpan.FromSeconds(120));
-        using var process =
-            Process.Start(startInfo) ?? throw new InvalidOperationException("The owned dotnet build did not start.");
+        using var process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("The owned dotnet build did not start.");
         Task<string> stdoutTask = DrainBounded(process.StandardOutput);
         Task<string> stderrTask = DrainBounded(process.StandardError);
         Exception? primary = null;

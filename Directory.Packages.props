@@ -20,21 +20,21 @@
         <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client.Core" Version="11.0.0" />
         <PackageVersion Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.0" />
         <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
-        <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.8.0" />
+        <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
         <PackageVersion Include="Microsoft.AspNetCore.SpaProxy" Version="10.0.15" />
         <PackageVersion Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="10.0.15" />
         <!-- Microsoft.Extensions -->
         <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
         <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="11.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="6.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="8.0.1" />
-        <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
         <PackageVersion Include="Microsoft.Extensions.Hosting" Version="6.0.1" />
-        <PackageVersion Include="Microsoft.Extensions.Logging" Version="8.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
-        <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
-        <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="6.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
         <PackageVersion Include="Microsoft.Net.Compilers.Toolset" Version="5.12.0" />
         <PackageVersion Include="Microsoft.VisualStudio.SlowCheetah" Version="4.0.50" />
         <!-- Data / serialisation -->
@@ -43,7 +43,7 @@
         <PackageVersion Include="MessagePack" Version="2.5.303" />
         <PackageVersion Include="MongoDB.Driver" Version="3.14.1" />
         <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageVersion Include="NLog" Version="5.4.0" />
+        <PackageVersion Include="NLog" Version="6.2.2" />
         <PackageVersion Include="Serilog" Version="4.4.1" />
         <PackageVersion Include="log4net" Version="3.3.1" />
         <PackageVersion Include="SharpCompress" Version="0.48.1" />

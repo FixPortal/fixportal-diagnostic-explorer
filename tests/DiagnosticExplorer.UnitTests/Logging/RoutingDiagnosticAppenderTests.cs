@@ -31,9 +31,8 @@ public class RoutingDiagnosticAppenderTests
     public void Append_RoutesAMatchingEventIntoTheStore()
     {
         var store = new LogEventStore();
-        var options = new EventSinkRouteOptions().Route(
-            "Widgets",
-            route => route.AtLeast(LogLevel.Warning).To("Widgets", "Widget Events")
+        var options = new EventSinkRouteOptions().Route("Widgets", route =>
+            route.AtLeast(LogLevel.Warning).To("Widgets", "Widget Events")
         );
         var appender = new TestAppender(store) { RoutingOptions = options };
         appender.ActivateOptions();
@@ -50,9 +49,8 @@ public class RoutingDiagnosticAppenderTests
     public void Append_WhenNoRouteMatches_PublishesNothing()
     {
         var store = new LogEventStore();
-        var options = new EventSinkRouteOptions().Route(
-            "Widgets",
-            route => route.AtLeast(LogLevel.Error).To("Widgets", "Widget Events")
+        var options = new EventSinkRouteOptions().Route("Widgets", route =>
+            route.AtLeast(LogLevel.Error).To("Widgets", "Widget Events")
         );
         var appender = new TestAppender(store) { RoutingOptions = options };
         appender.ActivateOptions();
@@ -73,9 +71,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
 
@@ -94,9 +91,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();
@@ -115,9 +111,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();
@@ -193,9 +188,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();
@@ -214,9 +208,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();
@@ -232,9 +225,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new TestAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();
@@ -250,9 +242,8 @@ public class RoutingDiagnosticAppenderTests
         var store = new LogEventStore();
         var appender = new RoutingDiagnosticAppender(store)
         {
-            RoutingOptions = new EventSinkRouteOptions().Route(
-                "Widgets",
-                route => route.To("Widgets", "Widget Events")
+            RoutingOptions = new EventSinkRouteOptions().Route("Widgets", route =>
+                route.To("Widgets", "Widget Events")
             ),
         };
         appender.ActivateOptions();

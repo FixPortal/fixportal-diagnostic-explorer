@@ -152,11 +152,8 @@ public class DiagnosticClientHandlerTests
 
         using var subscription = handler.LogStreamInitialized.Subscribe(observer);
 
-        var publishes = StartConcurrentPublishes(
-            24,
-            handler,
-            static (target, index) =>
-                target.InitializeLogStream(new LogStreamInitialization { StreamId = $"set-{index}" })
+        var publishes = StartConcurrentPublishes(24, handler, static (target, index) =>
+            target.InitializeLogStream(new LogStreamInitialization { StreamId = $"set-{index}" })
         );
 
         try
@@ -188,11 +185,8 @@ public class DiagnosticClientHandlerTests
 
         using var subscription = handler.LogStreamEvents.Subscribe(observer);
 
-        var publishes = StartConcurrentPublishes(
-            24,
-            handler,
-            static (target, index) =>
-                target.StreamLogEvents(new[] { new LogStreamEvent { StreamId = $"stream-{index}" } })
+        var publishes = StartConcurrentPublishes(24, handler, static (target, index) =>
+            target.StreamLogEvents(new[] { new LogStreamEvent { StreamId = $"stream-{index}" } })
         );
 
         try

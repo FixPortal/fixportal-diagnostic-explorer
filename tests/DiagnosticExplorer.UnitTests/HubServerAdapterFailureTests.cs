@@ -25,9 +25,9 @@ namespace DiagnosticExplorer.UnitTests;
 public class HubServerAdapterFailureTests
 {
     private static readonly TimeSpan SignalTimeout = TimeSpan.FromSeconds(10);
-    private static readonly Type AdapterType =
-        typeof(RegistrationHandler).Assembly.GetType("DiagnosticExplorer.HubServerAdapter")
-        ?? throw new InvalidOperationException("DiagnosticExplorer.HubServerAdapter not found");
+    private static readonly Type AdapterType = typeof(RegistrationHandler).Assembly.GetType(
+        "DiagnosticExplorer.HubServerAdapter"
+    ) ?? throw new InvalidOperationException("DiagnosticExplorer.HubServerAdapter not found");
 
     /// <summary>
     ///     A failed RpcResult from the hub must throw InvalidOperationException carrying the

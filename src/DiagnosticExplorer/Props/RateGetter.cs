@@ -22,6 +22,7 @@
 
 #endregion
 
+using System.Globalization;
 using System.Reflection;
 
 namespace DiagnosticExplorer;
@@ -87,7 +88,7 @@ internal class RateGetter : PropertyGetter
         if (_exposeRate)
         {
             var rate = rateCounter?.Rate;
-            var val = rate == null ? "" : rate.Value.ToString("N2");
+            var val = rate == null ? "" : rate.Value.ToString("N2", CultureInfo.CurrentCulture);
             var property = new Property(Name + "/sec", val, Description)
             {
                 SourceProperty = PropInfo,

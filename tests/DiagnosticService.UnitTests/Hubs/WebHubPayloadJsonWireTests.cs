@@ -30,9 +30,8 @@ public sealed class WebHubPayloadJsonWireTests
         TaskCompletionSource<(string Id, JsonElement Payload)> received = new(
             TaskCreationOptions.RunContinuationsAsynchronously
         );
-        using var callback = connection.On<string, JsonElement>(
-            "ShowDiagnostics",
-            (callbackId, callbackPayload) => received.TrySetResult((callbackId, callbackPayload.Clone()))
+        using var callback = connection.On<string, JsonElement>("ShowDiagnostics", (callbackId, callbackPayload) =>
+            received.TrySetResult((callbackId, callbackPayload.Clone()))
         );
         await StartReadyAsync(connection);
 
@@ -116,9 +115,8 @@ public sealed class WebHubPayloadJsonWireTests
         TaskCompletionSource<(string Id, JsonElement Payload)> received = new(
             TaskCreationOptions.RunContinuationsAsynchronously
         );
-        using var callback = connection.On<string, JsonElement>(
-            "InitializeLogStream",
-            (callbackId, callbackPayload) => received.TrySetResult((callbackId, callbackPayload.Clone()))
+        using var callback = connection.On<string, JsonElement>("InitializeLogStream", (callbackId, callbackPayload) =>
+            received.TrySetResult((callbackId, callbackPayload.Clone()))
         );
         await StartReadyAsync(connection);
 
@@ -201,9 +199,8 @@ public sealed class WebHubPayloadJsonWireTests
         TaskCompletionSource<(string Id, JsonElement Payload)> received = new(
             TaskCreationOptions.RunContinuationsAsynchronously
         );
-        using var callback = connection.On<string, JsonElement>(
-            "StreamLogEvents",
-            (callbackId, callbackPayload) => received.TrySetResult((callbackId, callbackPayload.Clone()))
+        using var callback = connection.On<string, JsonElement>("StreamLogEvents", (callbackId, callbackPayload) =>
+            received.TrySetResult((callbackId, callbackPayload.Clone()))
         );
         await StartReadyAsync(connection);
         await Client(factory, connection)
@@ -230,9 +227,8 @@ public sealed class WebHubPayloadJsonWireTests
         using var factory = CreateProtocolFactory(owner);
         await using var connection = CreateConnection(factory);
         TaskCompletionSource<JsonElement> received = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var callback = connection.On<JsonElement>(
-            "ProcessSearchResults",
-            payload => received.TrySetResult(payload.Clone())
+        using var callback = connection.On<JsonElement>("ProcessSearchResults", payload =>
+            received.TrySetResult(payload.Clone())
         );
         await StartReadyAsync(connection);
         await Client(factory, connection)
@@ -355,9 +351,8 @@ public sealed class WebHubPayloadJsonWireTests
     private static async Task StartReadyAsync(HubConnection connection)
     {
         TaskCompletionSource<JsonElement> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var registration = connection.On<JsonElement>(
-            "SetProcesses",
-            payload => ready.TrySetResult(payload.Clone())
+        using var registration = connection.On<JsonElement>("SetProcesses", payload =>
+            ready.TrySetResult(payload.Clone())
         );
         await connection.StartAsync(TestContext.Current.CancellationToken);
         (await ReceiveAsync(ready.Task)).ValueKind.Should().Be(JsonValueKind.Array);
@@ -392,9 +387,8 @@ public sealed class WebHubPayloadJsonWireTests
 
     private static HubConnection CreateConnection(WebApplicationFactory<Diagnostic.Service.Program> factory) =>
         new HubConnectionBuilder()
-            .WithUrl(
-                new Uri(factory.Server.BaseAddress, "/web-hub"),
-                options => options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
+            .WithUrl(new Uri(factory.Server.BaseAddress, "/web-hub"), options =>
+                options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
             )
             .Build();
 }

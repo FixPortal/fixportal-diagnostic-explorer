@@ -154,9 +154,8 @@ public sealed class WebHubJsonWireTests
         await using HubConnection connection = CreateWebConnection(factory);
         TaskCompletionSource<JsonElement> removed = new(TaskCreationOptions.RunContinuationsAsynchronously);
         TaskCompletionSource<JsonElement> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var readyRegistration = connection.On<JsonElement>(
-            "SetProcesses",
-            element => ready.TrySetResult(element)
+        using var readyRegistration = connection.On<JsonElement>("SetProcesses", element =>
+            ready.TrySetResult(element)
         );
         using var registration = connection.On<JsonElement>("RemoveProcess", element => removed.TrySetResult(element));
         await connection.StartAsync(TestContext.Current.CancellationToken);
@@ -209,9 +208,8 @@ public sealed class WebHubJsonWireTests
     {
         var baseAddress = factory.Server.BaseAddress;
         return new HubConnectionBuilder()
-            .WithUrl(
-                new Uri(baseAddress, "/web-hub"),
-                options => options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
+            .WithUrl(new Uri(baseAddress, "/web-hub"), options =>
+                options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
             )
             .AddJsonProtocol(options =>
             {

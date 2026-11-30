@@ -28,9 +28,9 @@ namespace DiagnosticExplorer.UnitTests;
 [Collection(DiagnosticConfigurationCollection.Name)]
 public sealed class HubServerAdapterDeduplicationTests : IDisposable
 {
-    private static readonly Type AdapterType =
-        typeof(RegistrationHandler).Assembly.GetType("DiagnosticExplorer.HubServerAdapter")
-        ?? throw new InvalidOperationException("DiagnosticExplorer.HubServerAdapter not found");
+    private static readonly Type AdapterType = typeof(RegistrationHandler).Assembly.GetType(
+        "DiagnosticExplorer.HubServerAdapter"
+    ) ?? throw new InvalidOperationException("DiagnosticExplorer.HubServerAdapter not found");
 
     private static readonly TimeSpan SignalTimeout = TimeSpan.FromSeconds(30);
 

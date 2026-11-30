@@ -226,8 +226,7 @@ internal class PropertyGetter
             }
 
             ParameterExpression objParam = Expression.Parameter(typeof(object), "obj");
-            Type declaringType =
-                propInfo.DeclaringType
+            Type declaringType = propInfo.DeclaringType
                 ?? throw new ArgumentException("Property must have a declaring type.", nameof(propInfo));
             UnaryExpression objToType = Expression.Convert(objParam, declaringType);
             Expression propExp = Expression.Property(objToType, propInfo);

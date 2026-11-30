@@ -52,9 +52,8 @@ public class EventSinkRouterTests
     [InlineData(LogLevel.Critical, false)]
     public void IsEnabled_RespectsMinimumAndMaximumLevels(LogLevel level, bool expected)
     {
-        var options = new EventSinkRouteOptions().Route(
-            "App",
-            route => route.AtLeast(LogLevel.Warning).AtMost(LogLevel.Error).To("Logs", "App")
+        var options = new EventSinkRouteOptions().Route("App", route =>
+            route.AtLeast(LogLevel.Warning).AtMost(LogLevel.Error).To("Logs", "App")
         );
         var router = new EventSinkRouter(options, new LogEventStore());
 
@@ -206,9 +205,8 @@ public class EventSinkRouterTests
     [Fact]
     public void Constructor_WithMinimumLevelAboveMaximum_Throws()
     {
-        var options = new EventSinkRouteOptions().Route(
-            "App",
-            route => route.AtLeast(LogLevel.Error).AtMost(LogLevel.Debug).To("Logs", "App")
+        var options = new EventSinkRouteOptions().Route("App", route =>
+            route.AtLeast(LogLevel.Error).AtMost(LogLevel.Debug).To("Logs", "App")
         );
 
         var act = () => new EventSinkRouter(options, new LogEventStore());

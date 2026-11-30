@@ -44,15 +44,11 @@ internal static class GenericObjectCache
             string.Join(", ", typeArguments.Select(x => x.AssemblyQualifiedName).ToArray())
         );
 
-        return (T)
-            _objectCache.GetOrAdd(
-                key,
-                _ =>
-                {
-                    var type = genericType.MakeGenericType(typeArguments);
-                    return Activator.CreateInstance(type)
-                        ?? throw new InvalidOperationException($"Could not create {type}");
-                }
-            );
+        return (T)_objectCache.GetOrAdd(key, _ =>
+            {
+                var type = genericType.MakeGenericType(typeArguments);
+                return Activator.CreateInstance(type)
+                    ?? throw new InvalidOperationException($"Could not create {type}");
+            });
     }
 }

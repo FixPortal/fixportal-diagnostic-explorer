@@ -5,7 +5,7 @@
     <ItemGroup>
         <!-- FixPortal -->
         <PackageVersion Include="FixPortal.CodeStyle" Version="0.1.13" />
-        <PackageVersion Include="FixPortal.CodeStyle.ArchRules" Version="0.1.12" />
+        <PackageVersion Include="FixPortal.CodeStyle.ArchRules" Version="0.1.13" />
         <!-- Test -->
         <PackageVersion Include="xunit.v3" Version="4.0.3" />
         <PackageVersion Include="NSubstitute" Version="6.2.0" />

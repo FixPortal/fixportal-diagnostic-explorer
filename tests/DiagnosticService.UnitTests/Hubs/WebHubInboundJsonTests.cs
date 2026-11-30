@@ -346,9 +346,8 @@ public sealed class WebHubInboundJsonTests
                 })
             );
             Connection = new HubConnectionBuilder()
-                .WithUrl(
-                    new Uri(_factory.Server.BaseAddress, "/web-hub"),
-                    options => options.HttpMessageHandlerFactory = _ => _factory.Server.CreateHandler()
+                .WithUrl(new Uri(_factory.Server.BaseAddress, "/web-hub"), options =>
+                    options.HttpMessageHandlerFactory = _ => _factory.Server.CreateHandler()
                 )
                 .Build();
         }

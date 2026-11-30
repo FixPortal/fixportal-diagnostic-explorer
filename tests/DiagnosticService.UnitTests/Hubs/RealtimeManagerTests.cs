@@ -298,12 +298,10 @@ public sealed class RealtimeManagerTests
     public async Task SetProperty_DiagnosticClientThrows_ReturnsErrorResponse()
     {
         RealtimeManager manager = new(TimeProvider.System);
-        var processId = await RegisterProcessWithClient(
-            manager,
-            client =>
-                client
-                    .SetProperty(Arg.Any<string>(), Arg.Any<string[]>(), Arg.Any<string>(), Arg.Any<string?>())
-                    .Returns(Task.FromException<OperationResponse>(new InvalidOperationException("client exploded")))
+        var processId = await RegisterProcessWithClient(manager, client =>
+            client
+                .SetProperty(Arg.Any<string>(), Arg.Any<string[]>(), Arg.Any<string>(), Arg.Any<string?>())
+                .Returns(Task.FromException<OperationResponse>(new InvalidOperationException("client exploded")))
         );
 
         OperationResponse response = await manager.SetProperty(
@@ -323,18 +321,16 @@ public sealed class RealtimeManagerTests
     public async Task ExecuteOperation_DiagnosticClientThrows_ReturnsErrorResponse()
     {
         RealtimeManager manager = new(TimeProvider.System);
-        var processId = await RegisterProcessWithClient(
-            manager,
-            client =>
-                client
-                    .ExecuteOperation(
-                        Arg.Any<string>(),
-                        Arg.Any<string[]>(),
-                        Arg.Any<string>(),
-                        Arg.Any<string>(),
-                        Arg.Any<string[]>()
-                    )
-                    .Returns(Task.FromException<OperationResponse>(new InvalidOperationException("client exploded")))
+        var processId = await RegisterProcessWithClient(manager, client =>
+            client
+                .ExecuteOperation(
+                    Arg.Any<string>(),
+                    Arg.Any<string[]>(),
+                    Arg.Any<string>(),
+                    Arg.Any<string>(),
+                    Arg.Any<string[]>()
+                )
+                .Returns(Task.FromException<OperationResponse>(new InvalidOperationException("client exploded")))
         );
 
         OperationResponse response = await manager.ExecuteOperation(
@@ -620,12 +616,10 @@ public sealed class RealtimeManagerTests
     public async Task GetDrillDown_DiagnosticClientThrows_ReturnsErrorResponse()
     {
         RealtimeManager manager = new(TimeProvider.System);
-        var processId = await RegisterProcessWithClient(
-            manager,
-            client =>
-                client
-                    .GetDrillDown(Arg.Any<DrillDownRequest>())
-                    .Returns(Task.FromException<DrillDownResponse>(new InvalidOperationException("client exploded")))
+        var processId = await RegisterProcessWithClient(manager, client =>
+            client
+                .GetDrillDown(Arg.Any<DrillDownRequest>())
+                .Returns(Task.FromException<DrillDownResponse>(new InvalidOperationException("client exploded")))
         );
 
         DrillDownResponse response = await manager.GetDrillDown(

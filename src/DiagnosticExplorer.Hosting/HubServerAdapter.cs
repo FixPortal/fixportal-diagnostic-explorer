@@ -87,9 +87,8 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         // the SERVICE's wait; the agent always runs the work to completion.
         _hubConn.On(nameof(IDiagnosticHubClient.GetDiagnostics), () => GetDiagnostics(CancellationToken.None));
 
-        _hubConn.On<DrillDownRequest, DrillDownResponse>(
-            nameof(IDiagnosticHubClient.GetDrillDown),
-            request => GetDrillDown(request, CancellationToken.None)
+        _hubConn.On<DrillDownRequest, DrillDownResponse>(nameof(IDiagnosticHubClient.GetDrillDown), request =>
+            GetDrillDown(request, CancellationToken.None)
         );
 
         _hubConn.On<string, string[], string, string, OperationResponse>(
@@ -163,15 +162,13 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         CancellationToken cancel
     )
     {
-        return RunOnce(
-            requestId,
-            () =>
-                DiagnosticManager.SetProperty(
-                    DiagnosticManager.GetRegisteredObjects(_serviceProvider),
-                    objectPaths,
-                    path,
-                    value
-                )
+        return RunOnce(requestId, () =>
+            DiagnosticManager.SetProperty(
+                DiagnosticManager.GetRegisteredObjects(_serviceProvider),
+                objectPaths,
+                path,
+                value
+            )
         );
     }
 
@@ -184,16 +181,14 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         CancellationToken cancel
     )
     {
-        return RunOnce(
-            requestId,
-            () =>
-                DiagnosticManager.ExecuteOperation(
-                    DiagnosticManager.GetRegisteredObjects(_serviceProvider),
-                    objectPaths,
-                    path,
-                    operation,
-                    arguments
-                )
+        return RunOnce(requestId, () =>
+            DiagnosticManager.ExecuteOperation(
+                DiagnosticManager.GetRegisteredObjects(_serviceProvider),
+                objectPaths,
+                path,
+                operation,
+                arguments
+            )
         );
     }
 
@@ -245,13 +240,10 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         // Lazy with ExecutionAndPublication, not a bare Task: GetOrAdd may run its factory more
         // than once under contention, and a factory that started the work would then have started
         // it twice - the exact thing being prevented.
-        DeduplicatedRequest request = _requests.GetOrAdd(
-            key,
-            _ => new DeduplicatedRequest(
-                new Lazy<Task<OperationResponse>>(() => Run(work), LazyThreadSafetyMode.ExecutionAndPublication),
-                _clock.ElapsedMilliseconds
-            )
-        );
+        DeduplicatedRequest request = _requests.GetOrAdd(key, _ => new DeduplicatedRequest(
+            new Lazy<Task<OperationResponse>>(() => Run(work), LazyThreadSafetyMode.ExecutionAndPublication),
+            _clock.ElapsedMilliseconds
+        ));
 
         return request.Work.Value;
     }

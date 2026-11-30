@@ -23,7 +23,10 @@ public class DiagnosticPropertyAttributeTests
     private static Property[] BagProperties(object obj)
     {
         PropertyBag bag = DiagnosticManager.ObjectToPropertyBag(obj, "svc", null);
-        return bag.Categories.SelectMany(c => c.Properties).OrderBy(p => p.Name).ToArray();
+        return bag
+            .Categories.SelectMany(c => c.Properties)
+            .OrderBy(p => p.Name, StringComparer.CurrentCulture)
+            .ToArray();
     }
 
     /// <summary>

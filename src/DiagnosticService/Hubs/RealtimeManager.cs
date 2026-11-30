@@ -449,7 +449,7 @@ public class RealtimeManager : IHostedService
         DiagProcess[][] procs = (
             from x in Processes
             where x.RegistrationMode != RegistrationMode.Manual
-            group x by new { x.ProcessName, Host = x.MachineName?.ToLower() } into grp
+            group x by new { x.ProcessName, Host = x.MachineName?.ToLowerInvariant() } into grp
             select grp.ToArray()
         ).ToArray();
 

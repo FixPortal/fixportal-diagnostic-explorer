@@ -294,9 +294,8 @@ public sealed class WebDisconnectCompositionTests
         private static async Task Ready(HubConnection connection)
         {
             TaskCompletionSource<bool> ready = NewCompletion();
-            using var callback = connection.On<System.Text.Json.JsonElement>(
-                "SetProcesses",
-                _ => ready.TrySetResult(true)
+            using var callback = connection.On<System.Text.Json.JsonElement>("SetProcesses", _ =>
+                ready.TrySetResult(true)
             );
             await connection.StartAsync(TestContext.Current.CancellationToken);
             await Within(ready.Task);
@@ -304,9 +303,8 @@ public sealed class WebDisconnectCompositionTests
 
         private HubConnection CreateConnection() =>
             new HubConnectionBuilder()
-                .WithUrl(
-                    new Uri(_factory.Server.BaseAddress, "/web-hub"),
-                    options => options.HttpMessageHandlerFactory = _ => _factory.Server.CreateHandler()
+                .WithUrl(new Uri(_factory.Server.BaseAddress, "/web-hub"), options =>
+                    options.HttpMessageHandlerFactory = _ => _factory.Server.CreateHandler()
                 )
                 .Build();
 

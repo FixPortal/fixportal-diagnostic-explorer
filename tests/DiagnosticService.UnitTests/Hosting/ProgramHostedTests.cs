@@ -441,14 +441,11 @@ public sealed class ProgramHostedTests
     {
         var baseAddress = factory.Server.BaseAddress;
         return new HubConnectionBuilder()
-            .WithUrl(
-                new Uri(baseAddress, hubPath),
-                options =>
-                {
-                    options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
-                    options.AccessTokenProvider = apiKey == null ? null : () => Task.FromResult<string?>(apiKey);
-                }
-            )
+            .WithUrl(new Uri(baseAddress, hubPath), options =>
+            {
+                options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
+                options.AccessTokenProvider = apiKey == null ? null : () => Task.FromResult<string?>(apiKey);
+            })
             .Build();
     }
 
@@ -460,14 +457,11 @@ public sealed class ProgramHostedTests
     {
         var baseAddress = factory.Server.BaseAddress;
         return new HubConnectionBuilder()
-            .WithUrl(
-                new Uri(baseAddress, hubPath),
-                options =>
-                {
-                    options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
-                    options.Headers["X-Diag-ApiKey"] = apiKey;
-                }
-            )
+            .WithUrl(new Uri(baseAddress, hubPath), options =>
+            {
+                options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler();
+                options.Headers["X-Diag-ApiKey"] = apiKey;
+            })
             .Build();
     }
 

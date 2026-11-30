@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using AwesomeAssertions;
 using MessagePack;
 using MessagePack.Resolvers;
@@ -440,7 +441,7 @@ public class PropertyGetterTests
         _output.WriteLine(
             $"items={itemCount}; measuredIterations={elapsed.Count}; medianMs={median.TotalMilliseconds:F1}; "
                 + $"itemsPerSecond={itemCount / median.TotalSeconds:F1}; wireBytes={payload.Length}; "
-                + $"runsMs=[{string.Join(", ", elapsed.Select(run => run.TotalMilliseconds.ToString("F1")))}]"
+                + $"runsMs=[{string.Join(", ", elapsed.Select(run => run.TotalMilliseconds.ToString("F1", CultureInfo.CurrentCulture)))}]"
         );
 
         payload.Should().NotBeEmpty("the wire workload exercises the MessagePack framing path");

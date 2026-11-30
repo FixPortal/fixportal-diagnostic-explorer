@@ -70,7 +70,7 @@ public sealed class DiagnosticExplorerTarget : TargetWithLayout
         {
             return;
         }
-        string category = string.IsNullOrWhiteSpace(logEvent.LoggerName) ? FallbackCategory : logEvent.LoggerName!;
+        string category = string.IsNullOrWhiteSpace(logEvent.LoggerName) ? FallbackCategory : logEvent.LoggerName;
         MicrosoftLogLevel level = ToLogLevel(logEvent.Level);
         if (!router.IsEnabled(category, level))
         {
@@ -156,7 +156,7 @@ public sealed class DiagnosticExplorerTarget : TargetWithLayout
         // dictionary from being allocated for the common case of an event carrying none.
         if (logEvent.HasProperties)
         {
-            foreach (KeyValuePair<object, object> property in logEvent.Properties)
+            foreach (KeyValuePair<object, object?> property in logEvent.Properties)
             {
                 detail.Append("Property.").Append(property.Key).Append(": ").AppendLine(property.Value?.ToString());
             }

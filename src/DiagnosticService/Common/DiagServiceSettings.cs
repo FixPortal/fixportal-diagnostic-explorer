@@ -15,7 +15,7 @@ public class DiagServiceSettings
 
     public IRetroLogger CreateRetroLogger()
     {
-        return RetroType.ToLower() switch
+        return RetroType.ToLowerInvariant() switch
         {
             "mongo" => new MongoRetroLogger(RetroConnection),
             "loganalytics" => new LogAnalyticsRetroLogger(LogAnalytics),

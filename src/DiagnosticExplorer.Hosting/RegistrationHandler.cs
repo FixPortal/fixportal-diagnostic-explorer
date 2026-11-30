@@ -82,8 +82,8 @@ public class RegistrationHandler
             }
         );
 
-        ISubject<DiagnosticMsg> logSubject =
-            _logSubject ?? throw new InvalidOperationException("Registration handler has already stopped.");
+        ISubject<DiagnosticMsg> logSubject = _logSubject
+            ?? throw new InvalidOperationException("Registration handler has already stopped.");
         _logSubscription = logSubject
             .Buffer(TimeSpan.FromSeconds(2), 50)
             .Where(evts => evts.Count != 0)
@@ -97,8 +97,8 @@ public class RegistrationHandler
 
     private async Task RunLoggingProcess(CancellationToken cancel)
     {
-        Channel<IList<DiagnosticMsg>> logChannel =
-            _logChannel ?? throw new InvalidOperationException("Registration handler has not started.");
+        Channel<IList<DiagnosticMsg>> logChannel = _logChannel
+            ?? throw new InvalidOperationException("Registration handler has not started.");
 
         // Loop until the channel writer is completed (Stop() completes it before cancelling the
         // stop token so queued messages are not dropped). ReadAsync(None) throws ChannelClosedException
@@ -234,26 +234,23 @@ public class RegistrationHandler
 
         Debug.WriteLine("Diagnostic RegistrationHandler constructing connection");
         HubConnection connection = new HubConnectionBuilder()
-            .WithUrl(
-                _url,
-                options =>
-                {
-                    // Apply the caller's HTTP customisation first (e.g. M23 opt-in integrated auth via
-                    // UseDefaultCredentials), THEN layer the API key on top so the required credential
-                    // always wins — a caller configureHttp that incidentally sets AccessTokenProvider
-                    // can no longer silently drop the key. (M23 / F4)
-                    _configureHttp?.Invoke(options);
+            .WithUrl(_url, options =>
+            {
+                // Apply the caller's HTTP customisation first (e.g. M23 opt-in integrated auth via
+                // UseDefaultCredentials), THEN layer the API key on top so the required credential
+                // always wins — a caller configureHttp that incidentally sets AccessTokenProvider
+                // can no longer silently drop the key. (M23 / F4)
+                _configureHttp?.Invoke(options);
 
-                    // H1: when an API key is configured, send it via the access-token mechanism —
-                    // "Authorization: Bearer <key>" on negotiate and "access_token" on the WS upgrade.
-                    if (!string.IsNullOrEmpty(_apiKey))
-                    {
-                        // ReSharper disable once RedundantTypeArgumentsOfMethod
-                        // The type argument states the nullable delegate return type; inferring it gives Task<string>, which the compiler rejects.
-                        options.AccessTokenProvider = () => Task.FromResult<string?>(_apiKey);
-                    }
+                // H1: when an API key is configured, send it via the access-token mechanism —
+                // "Authorization: Bearer <key>" on negotiate and "access_token" on the WS upgrade.
+                if (!string.IsNullOrEmpty(_apiKey))
+                {
+                    // ReSharper disable once RedundantTypeArgumentsOfMethod
+                    // The type argument states the nullable delegate return type; inferring it gives Task<string>, which the compiler rejects.
+                    options.AccessTokenProvider = () => Task.FromResult<string?>(_apiKey);
                 }
-            )
+            })
             // The agent channel speaks MessagePack, which is what replaces the protobuf-plus-gzip
             // framing this transport used to apply by hand. Contractless keeps the DTOs free of
             // serialization attributes; the resolver and security profile must match the service's

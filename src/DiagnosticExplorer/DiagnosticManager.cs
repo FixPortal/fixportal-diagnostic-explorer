@@ -373,18 +373,16 @@ public static class DiagnosticManager
 
         if (sourceObject is Type type)
         {
-            Lazy<OperationSet> lazy = _staticOperationLookup.GetOrAdd(
-                type,
-                t => new Lazy<OperationSet>(() => BuildStaticOperationSet(t))
-            );
+            Lazy<OperationSet> lazy = _staticOperationLookup.GetOrAdd(type, t => new Lazy<OperationSet>(() =>
+                BuildStaticOperationSet(t)
+            ));
             return lazy.Value;
         }
 
         Type propType = sourceObject.GetType();
-        Lazy<OperationSet> lazyInstance = _operationLookup.GetOrAdd(
-            propType,
-            t => new Lazy<OperationSet>(() => BuildOperationSet(t))
-        );
+        Lazy<OperationSet> lazyInstance = _operationLookup.GetOrAdd(propType, t => new Lazy<OperationSet>(() =>
+            BuildOperationSet(t)
+        ));
         return lazyInstance.Value;
     }
 
@@ -424,7 +422,7 @@ public static class DiagnosticManager
             MethodInfo method in propType
                 .GetMethods(PublicMethods)
                 .Where(IsMethodValidOperationTarget)
-                .OrderBy(x => x.Name)
+                .OrderBy(x => x.Name, StringComparer.CurrentCulture)
         )
         {
             operationSet.Operations.Add(new Operation(method));
@@ -453,7 +451,7 @@ public static class DiagnosticManager
             MethodInfo method in propType
                 .GetMethods(PublicStaticMethods)
                 .Where(IsMethodValidOperationTarget)
-                .OrderBy(x => x.Name)
+                .OrderBy(x => x.Name, StringComparer.CurrentCulture)
         )
         {
             operationSet.Operations.Add(new Operation(method));
@@ -1927,7 +1925,12 @@ public static class DiagnosticManager
                 AddEventView(views, route, target);
             }
         }
-        return [.. views.Values.OrderBy(view => view.Category).ThenBy(view => view.Name)];
+        return
+        [
+            .. views
+                .Values.OrderBy(view => view.Category, StringComparer.CurrentCulture)
+                .ThenBy(view => view.Name, StringComparer.CurrentCulture),
+        ];
     }
 
     private static void AddEventView(

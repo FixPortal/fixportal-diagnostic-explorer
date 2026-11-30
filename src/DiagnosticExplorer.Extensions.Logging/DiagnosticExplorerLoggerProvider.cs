@@ -30,10 +30,10 @@ public sealed class DiagnosticExplorerLoggerProvider : ILoggerProvider, ISupport
 
     public ILogger CreateLogger(string categoryName)
     {
-        return _loggers.GetOrAdd(
-            categoryName ?? string.Empty,
-            category => new DiagnosticExplorerLogger(category, this)
-        );
+        return _loggers.GetOrAdd(categoryName ?? string.Empty, category => new DiagnosticExplorerLogger(
+            category,
+            this
+        ));
     }
 
     public void SetScopeProvider(IExternalScopeProvider scopeProvider)

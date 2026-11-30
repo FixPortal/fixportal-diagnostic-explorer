@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
@@ -579,10 +580,8 @@ internal sealed class TypeConfigurator<T> : ITypeConfigurator<T>
             throw new ArgumentNullException(nameof(value));
         }
 
-        PropertyConfiguration configuration = _configuration.AddDelegateProperty(
-            name,
-            valueType,
-            item => value((T)item)
+        PropertyConfiguration configuration = _configuration.AddDelegateProperty(name, valueType, item =>
+            value((T)item)
         );
         configuration.Strategy = strategy;
         ApplyCategoryScope(configuration);
@@ -931,12 +930,12 @@ internal sealed class PropertyConfigurator<T, TProperty>
         {
             if (value is DateTime date)
             {
-                return date.ToString("d");
+                return date.ToString("d", CultureInfo.CurrentCulture);
             }
 
             if (value is DateTimeOffset dateTimeOffset)
             {
-                return dateTimeOffset.ToString("d");
+                return dateTimeOffset.ToString("d", CultureInfo.CurrentCulture);
             }
 
             return null;

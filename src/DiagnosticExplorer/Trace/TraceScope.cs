@@ -24,6 +24,7 @@
 
 using System.CodeDom.Compiler;
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -282,7 +283,12 @@ public sealed class TraceScope : IDisposable
         string message = $"BEGIN {Name}";
         if (_disposed != null)
         {
-            message = string.Format("{0} ({1:N3} seconds)", message, _disposed.Value.Subtract(_created).TotalSeconds);
+            message = string.Format(
+                CultureInfo.CurrentCulture,
+                "{0} ({1:N3} seconds)",
+                message,
+                _disposed.Value.Subtract(_created).TotalSeconds
+            );
         }
 
         WriteString(writer, message, _created, scopeStart, ref lastMessage);
@@ -301,6 +307,7 @@ public sealed class TraceScope : IDisposable
         }
 
         string message = string.Format(
+            CultureInfo.CurrentCulture,
             "END {0} ({1:N3} seconds)",
             Name,
             _disposed.Value.Subtract(_created).TotalSeconds
@@ -330,6 +337,7 @@ public sealed class TraceScope : IDisposable
         TimeSpan duration = scope._disposed.Value.Subtract(scope._created);
 
         string message = string.Format(
+            CultureInfo.CurrentCulture,
             "BEGIN/END{0} {1} ({2:N3} seconds)",
             suppressed ? "*" : "",
             scope.Name,

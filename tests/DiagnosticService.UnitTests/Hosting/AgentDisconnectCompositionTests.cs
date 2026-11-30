@@ -154,7 +154,9 @@ public sealed class AgentDisconnectCompositionTests(ITestOutputHelper output)
             }
             finally
             {
-                _connections.TryRemove(context.Context.ConnectionId, out _);
+                _connections.TryRemove(
+                    new KeyValuePair<string, ConnectionObservation>(context.Context.ConnectionId, observation)
+                );
                 await observation.Registration.DisposeAsync();
             }
         }
@@ -213,20 +215,15 @@ public sealed class AgentDisconnectCompositionTests(ITestOutputHelper output)
             _manager = _factory.Services.GetRequiredService<RealtimeManager>();
             _a = ConnectTo(_factory);
             _b = ConnectTo(_factory);
-            _aCallback = _a.On(
-                "GetDiagnostics",
-                () =>
-                {
-                    ACallEntered.TrySetResult(true);
-                    return _releaseA.Task;
-                }
-            );
-            _bCallback = _b.On(
-                "GetDiagnostics",
-                () =>
-                    Task.FromResult(
-                        new DiagnosticResponse { PropertyBags = [new PropertyBag("sibling-B", "disconnect-control")] }
-                    )
+            _aCallback = _a.On("GetDiagnostics", () =>
+            {
+                ACallEntered.TrySetResult(true);
+                return _releaseA.Task;
+            });
+            _bCallback = _b.On("GetDiagnostics", () =>
+                Task.FromResult(
+                    new DiagnosticResponse { PropertyBags = [new PropertyBag("sibling-B", "disconnect-control")] }
+                )
             );
             _a.Closed += OnAClosed;
         }
@@ -365,9 +362,8 @@ public sealed class AgentDisconnectCompositionTests(ITestOutputHelper output)
 
         private static HubConnection ConnectTo(WebApplicationFactory<Program> factory) =>
             new HubConnectionBuilder()
-                .WithUrl(
-                    new Uri(factory.Server.BaseAddress, "/diagnostics"),
-                    options => options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
+                .WithUrl(new Uri(factory.Server.BaseAddress, "/diagnostics"), options =>
+                    options.HttpMessageHandlerFactory = _ => factory.Server.CreateHandler()
                 )
                 .AddMessagePackProtocol(options =>
                     options.SerializerOptions = MessagePackSerializerOptions

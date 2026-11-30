@@ -38,7 +38,7 @@
         <PackageVersion Include="Microsoft.Net.Compilers.Toolset" Version="4.11.0" />
         <PackageVersion Include="Microsoft.VisualStudio.SlowCheetah" Version="4.0.50" />
         <!-- Data / serialisation -->
-        <PackageVersion Include="Google.Protobuf" Version="3.28.2" />
+        <PackageVersion Include="Google.Protobuf" Version="3.36.2" />
         <PackageVersion Include="Grpc.Net.Client" Version="2.85.0" />
         <PackageVersion Include="MessagePack" Version="2.5.303" />
         <PackageVersion Include="MongoDB.Driver" Version="2.29.0" />

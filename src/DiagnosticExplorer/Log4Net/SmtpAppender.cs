@@ -3,6 +3,9 @@ using log4net.Appender;
 using log4net.Core;
 using log4net.Layout;
 
+// log4net 3.6 marks its SmtpAppender obsolete; only its SmtpAuthentication enum is used here.
+#pragma warning disable CS0618
+
 namespace DiagnosticExplorer.Log4Net;
 
 public class SmtpAppender : AppenderSkeleton

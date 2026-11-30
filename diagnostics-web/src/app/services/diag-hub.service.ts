@@ -43,7 +43,6 @@ export class DiagHubService {
                     if (window.location.protocol === 'https:') {
                         cookieString += '; Secure';
                     }
-                    // eslint-disable-next-line sonarjs/cookies -- deliberate H1 design: 60s, SameSite=Strict, Secure on https; cleared below.
                     document.cookie = cookieString;
                 }
 
@@ -60,7 +59,6 @@ export class DiagHubService {
 
                 // Clear the short-lived auth cookie once successfully connected.
                 if (this.apiKey) {
-                    // eslint-disable-next-line sonarjs/cookies -- expiry write for the H1 cookie above.
                     document.cookie = 'Diag-Hub-Auth=; path=/; max-age=0; SameSite=Strict';
                 }
 

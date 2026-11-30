@@ -74,6 +74,10 @@ updates:
       # this ignore. Drop this entry then.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # Tailwind 4 is a migration (PostCSS plugin split, CSS-first config) that the
+      # Angular webpack builder here does not support; staying on 3.4 by decision.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -88,3 +92,7 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    ignore:
+      # trufflehog is pinned only inside the canonical secret-sweep.yml, which is
+      # re-synced verbatim from fixportal-agents-skills; bumps land there, not here.
+      - dependency-name: "trufflesecurity/trufflehog"

@@ -59,7 +59,7 @@
     "@angular/cli": "^22.2.1",
     "@angular/compiler-cli": "^22.2.1",
     "@stryker-mutator/core": "^9.6.1",
-    "@stryker-mutator/jest-runner": "^9.6.1",
+    "@stryker-mutator/jest-runner": "^10.1.1",
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.14.178",
     "@types/node": "^12.20.37",

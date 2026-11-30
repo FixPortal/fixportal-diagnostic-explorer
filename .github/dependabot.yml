@@ -12,8 +12,7 @@ updates:
     directory: /
     registries: [fixportal]
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Europe/London
     open-pull-requests-limit: 10
@@ -41,8 +40,7 @@ updates:
   - package-ecosystem: npm
     directory: /diagnostics-web
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Europe/London
     open-pull-requests-limit: 10
@@ -80,8 +78,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Europe/London
     open-pull-requests-limit: 5

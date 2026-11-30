@@ -5,7 +5,7 @@ registries:
     type: nuget-feed
     url: https://nuget.pkg.github.com/FixPortal/index.json
     username: FixPortal
-    password: ${{secrets.DEPENDABOT_PACKAGE_READ}}
+    password: ${{secrets.FIXPORTAL_PACKAGES_TOKEN}}
 
 updates:
   - package-ecosystem: nuget

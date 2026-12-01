@@ -52,6 +52,6 @@
         <PackageVersion Include="System.Reactive" Version="7.0.0" />
         <PackageVersion Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" />
         <PackageVersion Include="System.Text.Json" Version="11.0.0" />
-        <PackageVersion Include="System.Threading.Channels" Version="6.0.0" />
+        <PackageVersion Include="System.Threading.Channels" Version="11.0.0" />
     </ItemGroup>
 </Project>

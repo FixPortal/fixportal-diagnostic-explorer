@@ -20,12 +20,12 @@ export class ExecOperationsModel {
     executeDate: Null<Date> = null;
 
     /**
-     * The last attempt whose outcome the operator never saw: the hub call threw, which for a timeout
-     * means the agent may still be running it. Retrying the same action must reuse its id so the
-     * agent joins that run instead of starting a second; a definitive answer, or a different action,
-     * gets a new id.
+     * Request ids of attempts whose outcome the operator never saw, by action: the hub call threw, or
+     * the service answered "outcome unknown" (its own timeout, or the agent dropped). The agent may
+     * still be running such an action, so retrying it must reuse its id and join that run; a definitive
+     * answer, or a different action, gets a new id.
      */
-    private unresolved?: { key: string; requestId: string };
+    private readonly unresolved = new Map<string, string>();
 
     constructor(readonly realtimeModel: RealtimeModel,
                 readonly target: {operationSet: string; getPropertyPath(): string},
@@ -78,11 +78,12 @@ export class ExecOperationsModel {
             request.arguments = operation.parameters.map(p => p.value);
 
             const key = JSON.stringify([request.id, request.objectPaths, request.path, request.operation, request.arguments]);
-            request.requestId = this.unresolved?.key === key ? this.unresolved.requestId : newRequestId();
+            request.requestId = this.unresolved.get(key) ?? newRequestId();
             attempt = {key, requestId: request.requestId};
 
             const result: OperationResponse = await this.realtimeModel.hubService.executeOperation(request);
-            this.unresolved = undefined;
+            if (result.outcomeUnknown) this.unresolved.set(key, request.requestId);
+            else this.unresolved.delete(key);
 
             if (result.isSuccess) {
                 this.results = result.result ?? 'Success';
@@ -90,7 +91,7 @@ export class ExecOperationsModel {
                 this.results = result.errorMessage;
         } catch (err) {
             console.log(err);
-            this.unresolved = attempt;
+            if (attempt) this.unresolved.set(attempt.key, attempt.requestId);
             this.results = getErrorMessage(err);
         } finally {
             this.executing = false;

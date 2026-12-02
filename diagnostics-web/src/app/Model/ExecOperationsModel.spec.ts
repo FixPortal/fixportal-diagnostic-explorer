@@ -43,6 +43,20 @@ describe('ExecOperationsModel request ids', () => {
         expect(second).toBe(first);
     });
 
+    it('reuses the id when the service answers that the outcome is unknown', async () => {
+        const executeOperation = jest.fn()
+            .mockResolvedValueOnce({isSuccess: false, errorMessage: 'The agent did not answer', outcomeUnknown: true})
+            .mockResolvedValue({isSuccess: true, result: 'ok'});
+        const model = makeModel(executeOperation);
+
+        await model.execute();
+        await model.execute();
+
+        const [first, second] = sentIds(executeOperation);
+        expect(first).toBeTruthy();
+        expect(second).toBe(first);
+    });
+
     it('mints a new id once an attempt has produced an answer, even a failed one', async () => {
         const executeOperation = jest.fn().mockResolvedValue({isSuccess: false, errorMessage: 'refused'});
         const model = makeModel(executeOperation);

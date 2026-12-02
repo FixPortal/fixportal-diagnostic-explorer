@@ -46,7 +46,7 @@ export class RealtimeModel {
     private sentSubscriptionVersion = -1;
     private subscriptionChain = Promise.resolve();
     /** The last property edit whose outcome the operator never saw; see ExecOperationsModel.unresolved. */
-    private unresolvedSet?: { key: string; requestId: string };
+    private readonly unresolvedSet = new Map<string, string>();
 
     get logStreamEvents(): LogStreamEvent[] {
         return this.activeProcess ? this.processEventStores.get(this.activeProcess.id)?.events ?? [] : [];
@@ -368,11 +368,12 @@ export class RealtimeModel {
             request.value = value;
 
             const key = JSON.stringify([request.id, request.objectPaths, request.path, request.value]);
-            request.requestId = this.unresolvedSet?.key === key ? this.unresolvedSet.requestId : newRequestId();
+            request.requestId = this.unresolvedSet.get(key) ?? newRequestId();
             attempt = {key, requestId: request.requestId};
 
             const result = await this.hubService.setPropertyValue(request);
-            this.unresolvedSet = undefined;
+            if (result.outcomeUnknown) this.unresolvedSet.set(key, request.requestId);
+            else this.unresolvedSet.delete(key);
             if (!result.isSuccess) {
                 console.log(result);
                 this.showError('Error setting property', result.errorMessage || 'Property was not set');
@@ -382,7 +383,7 @@ export class RealtimeModel {
             }
         } catch (err: any) {
             console.log(err);
-            this.unresolvedSet = attempt;
+            if (attempt) this.unresolvedSet.set(attempt.key, attempt.requestId);
             this.showError('Error setting property', 'See console for details');
         }
         return false;

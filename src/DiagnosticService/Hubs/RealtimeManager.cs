@@ -268,7 +268,13 @@ public class RealtimeManager : IHostedService
         }
         catch (Exception ex)
         {
-            return OperationResponse.Error(ex.Message);
+            // The request was sent (a timeout, or the agent dropped), so the action may still be running.
+            return new OperationResponse
+            {
+                IsSuccess = false,
+                ErrorMessage = ex.Message,
+                OutcomeUnknown = true,
+            };
         }
     }
 
@@ -298,7 +304,13 @@ public class RealtimeManager : IHostedService
         }
         catch (Exception ex)
         {
-            return OperationResponse.Error(ex.Message);
+            // The request was sent (a timeout, or the agent dropped), so the action may still be running.
+            return new OperationResponse
+            {
+                IsSuccess = false,
+                ErrorMessage = ex.Message,
+                OutcomeUnknown = true,
+            };
         }
     }
 

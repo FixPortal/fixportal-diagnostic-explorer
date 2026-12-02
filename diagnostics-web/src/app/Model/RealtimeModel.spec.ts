@@ -984,6 +984,58 @@ describe('RealtimeModel', () => {
                 expect(second).toBe(first);
             });
 
+            it('reuses the id when the service answers that the outcome is unknown', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue
+                    .mockResolvedValueOnce({isSuccess: false, errorMessage: 'The agent did not answer', outcomeUnknown: true})
+                    .mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+
+                const [first, second] = sentIds(hub);
+                expect(first).toBeTruthy();
+                expect(second).toBe(first);
+            });
+
+            it('keeps each property edit\'s unresolved id apart when another edit succeeds in between', async () => {
+                const hub = makeHub();
+                const other = {getPropertyPath: () => 'Config.Other'} as any;
+                hub.setPropertyValue
+                    .mockRejectedValueOnce(new Error('timed out'))
+                    .mockResolvedValueOnce({isSuccess: true})
+                    .mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(other, '1');
+                await model.setPropertyValue(prop, '15');
+
+                const [firstEdit, , retry] = sentIds(hub);
+                expect(retry).toBe(firstEdit);
+            });
+
+            it('keeps each property edit\'s unresolved id apart when two edits both time out', async () => {
+                const hub = makeHub();
+                const other = {getPropertyPath: () => 'Config.Other'} as any;
+                hub.setPropertyValue.mockRejectedValueOnce(new Error('a')).mockRejectedValueOnce(new Error('b'))
+                    .mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(other, '1');
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(other, '1');
+
+                const [firstEdit, secondEdit, retryFirst, retrySecond] = sentIds(hub);
+                expect(retryFirst).toBe(firstEdit);
+                expect(retrySecond).toBe(secondEdit);
+            });
+
             it('mints a new id once an attempt has produced an answer', async () => {
                 const hub = makeHub();
                 hub.setPropertyValue.mockResolvedValue({isSuccess: true});

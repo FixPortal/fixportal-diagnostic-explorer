@@ -10,8 +10,51 @@ namespace DiagnosticExplorer;
 /// </summary>
 internal sealed class RequestLedger : ConcurrentDictionary<string, DeduplicatedRequest>
 {
+    private readonly Func<long> _nowMs;
+
     public RequestLedger()
-        : base(StringComparer.Ordinal) { }
+        : this(() => DeduplicatedRequest.Clock.ElapsedMilliseconds) { }
+
+    /// <param name="nowMs">Milliseconds on a monotonic clock; injected so retention is testable without waiting.</param>
+    public RequestLedger(Func<long> nowMs)
+        : base(StringComparer.Ordinal)
+    {
+        _nowMs = nowMs;
+    }
+
+    public long NowMs => _nowMs();
+
+    public void Prune()
+    {
+        long now = NowMs;
+        foreach (
+            KeyValuePair<string, DeduplicatedRequest> entry in this.Where(candidate => candidate.Value.IsPrunable(now))
+        )
+        {
+            Remove(entry);
+        }
+
+        if (Count <= DeduplicatedRequest.MaxRetained)
+        {
+            return;
+        }
+
+        // A host driven hard enough to hold more than this many ids has already had every retry
+        // window it was promised for the oldest of them.
+        foreach (
+            KeyValuePair<string, DeduplicatedRequest> entry in this.Where(candidate => candidate.Value.IsComplete)
+                .OrderBy(candidate => candidate.Value.CreatedMs)
+                .Take(Count - DeduplicatedRequest.MaxRetained)
+                .ToList()
+        )
+        {
+            Remove(entry);
+        }
+    }
+
+    // Key AND value: a concurrent prune must not evict a fresh entry that was re-added under the same key.
+    private void Remove(KeyValuePair<string, DeduplicatedRequest> entry) =>
+        ((ICollection<KeyValuePair<string, DeduplicatedRequest>>)this).Remove(entry);
 }
 
 internal sealed class DeduplicatedRequest
@@ -30,9 +73,12 @@ internal sealed class DeduplicatedRequest
     /// cannot make a retained entry look older or younger than it is.</summary>
     public static readonly Stopwatch Clock = Stopwatch.StartNew();
 
-    public DeduplicatedRequest(Lazy<Task<OperationResponse>> work, long createdMs)
+    /// <param name="start">Begins the action; handed this entry so it can stamp its own completion.</param>
+    public DeduplicatedRequest(Func<DeduplicatedRequest, Task<OperationResponse>> start, long createdMs)
     {
-        Work = work;
+        // Lazy with ExecutionAndPublication: a racing GetOrAdd may build two entries, but only the
+        // published one is ever started.
+        Work = new Lazy<Task<OperationResponse>>(() => start(this), LazyThreadSafetyMode.ExecutionAndPublication);
         CreatedMs = createdMs;
     }
 
@@ -41,7 +87,18 @@ internal sealed class DeduplicatedRequest
 
     public bool IsComplete => Work.IsValueCreated && Work.Value.IsCompleted;
 
-    // Never while the work is still running: dropping it there would let a retry start a
-    // second copy of the very thing the entry exists to prevent.
-    public bool IsPrunable(long now) => IsComplete && now - CreatedMs > RetentionMs;
+    /// <summary>When the action finished on the ledger's clock; negative while it is still queued or running.</summary>
+    private long _completedMs = -1;
+
+    public void MarkCompleted(long nowMs) => Interlocked.Exchange(ref _completedMs, nowMs);
+
+    // Never while the work is still queued or running, and aged from its COMPLETION: an action that
+    // waited on the gate or ran for minutes must still be answerable for the full window after it
+    // finishes, because the operator only learns the outcome then. Dropping it earlier would let a
+    // retry start a second copy of the very thing the entry exists to prevent.
+    public bool IsPrunable(long now)
+    {
+        long completed = Interlocked.Read(ref _completedMs);
+        return IsComplete && completed >= 0 && now - completed > RetentionMs;
+    }
 }

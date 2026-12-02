@@ -205,10 +205,12 @@ describe('DiagHubService', () => {
             await expect(service().setPropertyValue({} as any)).resolves.toMatchObject({
                 isSuccess: false,
                 errorMessage: 'Not connected to service',
+                notSent: true,
             });
             await expect(service().executeOperation({} as any)).resolves.toMatchObject({
                 isSuccess: false,
                 errorMessage: 'Not connected to service',
+                notSent: true,
             });
             await expect(service().getDrillDown({} as any)).resolves.toMatchObject({
                 errorMessage: 'Not connected to service',

@@ -1036,6 +1036,53 @@ describe('RealtimeModel', () => {
                 expect(retrySecond).toBe(secondEdit);
             });
 
+            it('mints a new id for a repeated edit after another edit of the same property was answered', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue
+                    .mockRejectedValueOnce(new Error('timed out'))
+                    .mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '30');
+                await model.setPropertyValue(prop, '15');
+
+                const [first, , third] = sentIds(hub);
+                expect(third).not.toBe(first);
+            });
+
+            it('keeps the id across a refusal that never reached the agent', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue
+                    .mockRejectedValueOnce(new Error('timed out'))
+                    .mockResolvedValueOnce({isSuccess: false, errorMessage: 'Process p-1 is not connected', notSent: true})
+                    .mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+
+                const ids = sentIds(hub);
+                expect(ids[1]).toBe(ids[0]);
+                expect(ids[2]).toBe(ids[0]);
+            });
+
+            it('mints a new id when the edit is made after the same target was retired by another value', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue.mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+
+                const [first, second] = sentIds(hub);
+                expect(second).not.toBe(first);
+            });
+
             it('mints a new id once an attempt has produced an answer', async () => {
                 const hub = makeHub();
                 hub.setPropertyValue.mockResolvedValue({isSuccess: true});

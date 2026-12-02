@@ -16,7 +16,8 @@ import {DialogService} from 'primeng/dynamicdialog';
 import {InfoDialogComponent} from '../info-dialog/info-dialog.component';
 import {MessageService} from 'primeng/api';
 import {plainToInstance} from 'class-transformer';
-import {DiagHubService, newRequestId} from '../services/diag-hub.service';
+import {DiagHubService} from '../services/diag-hub.service';
+import {ActionAttempt, UnresolvedActions} from './UnresolvedActions';
 import {DatePipe} from '@angular/common';
 import {strEqCI} from '../util/util';
 import {DrillDownRequest} from './DrillDownRequest';
@@ -45,8 +46,8 @@ export class RealtimeModel {
     private desiredSubscriptionVersion = 0;
     private sentSubscriptionVersion = -1;
     private subscriptionChain = Promise.resolve();
-    /** The last property edit whose outcome the operator never saw; see ExecOperationsModel.unresolved. */
-    private readonly unresolvedSet = new Map<string, string>();
+    /** Ids of actions (edits and operations) whose outcome the operator never saw; shared with every dialog. */
+    readonly unresolvedActions = new UnresolvedActions();
 
     get logStreamEvents(): LogStreamEvent[] {
         return this.activeProcess ? this.processEventStores.get(this.activeProcess.id)?.events ?? [] : [];
@@ -359,7 +360,7 @@ export class RealtimeModel {
 
     async setPropertyValue(prop: PropModel, value: string,
                            context?: Pick<DrillDownRequest, 'id' | 'objectPaths'>): Promise<boolean> {
-        let attempt: { key: string; requestId: string } | undefined;
+        let attempt: ActionAttempt | undefined;
         try {
             const request = new SetPropertyRequest();
             request.id = context?.id ?? this.activeProcess!.id;
@@ -367,13 +368,13 @@ export class RealtimeModel {
             request.path = prop.getPropertyPath();
             request.value = value;
 
-            const key = JSON.stringify([request.id, request.objectPaths, request.path, request.value]);
-            request.requestId = this.unresolvedSet.get(key) ?? newRequestId();
-            attempt = {key, requestId: request.requestId};
+            attempt = this.unresolvedActions.begin(
+                JSON.stringify([request.id, request.objectPaths, request.path]),
+                JSON.stringify(['set', request.value]));
+            request.requestId = attempt.requestId;
 
             const result = await this.hubService.setPropertyValue(request);
-            if (result.outcomeUnknown) this.unresolvedSet.set(key, request.requestId);
-            else this.unresolvedSet.delete(key);
+            this.unresolvedActions.answered(attempt, result);
             if (!result.isSuccess) {
                 console.log(result);
                 this.showError('Error setting property', result.errorMessage || 'Property was not set');
@@ -383,7 +384,7 @@ export class RealtimeModel {
             }
         } catch (err: any) {
             console.log(err);
-            if (attempt) this.unresolvedSet.set(attempt.key, attempt.requestId);
+            if (attempt) this.unresolvedActions.threw(attempt);
             this.showError('Error setting property', 'See console for details');
         }
         return false;

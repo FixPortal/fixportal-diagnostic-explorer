@@ -53,16 +53,174 @@ describe('DiagHubService', () => {
         });
 
         it('retries until a connection starts successfully', async () => {
-            const failing = fakeConnection(jest.fn().mockRejectedValue(new Error('refused')));
-            const working = fakeConnection();
-            stubBuilder(failing, working);
+            jest.useFakeTimers();
+            jest.spyOn(console, 'log').mockImplementation(() => undefined);
+            try {
+                const failing = fakeConnection(jest.fn().mockRejectedValue(new Error('refused')));
+                const working = fakeConnection();
+                stubBuilder(failing, working);
+                const service = new DiagHubService('/diagnostics', '');
+
+                const connected = service.connect();
+                await jest.advanceTimersByTimeAsync(1000);
+                await connected;
+
+                expect(failing.start).toHaveBeenCalledTimes(1);
+                expect(working.start).toHaveBeenCalledTimes(1);
+                expect(service.connection).toBe(working as any);
+            } finally {
+                jest.useRealTimers();
+            }
+        });
+
+        it('ignores a second connect() while one is already in flight', async () => {
+            const connection = fakeConnection();
+            const build = stubBuilder(connection);
+            const service = new DiagHubService('/diagnostics', '');
+
+            await Promise.all([service.connect(), service.connect()]);
+
+            expect(build).toHaveBeenCalledTimes(1);
+            expect(connection.start).toHaveBeenCalledTimes(1);
+        });
+
+        it('drops the dead connection and reconnects when the connection closes', async () => {
+            const first = fakeConnection();
+            const second = fakeConnection();
+            stubBuilder(first, second);
+            const service = new DiagHubService('/diagnostics', '');
+            await service.connect();
+            const onClose: (err?: Error) => Promise<void> = first.onclose.mock.calls[0][0];
+
+            await onClose(new Error('lost'));
+
+            expect(second.start).toHaveBeenCalledTimes(1);
+            expect(service.connection).toBe(second as any);
+        });
+
+        it('reconnects when the connection reports it is reconnecting', async () => {
+            const first = fakeConnection();
+            const second = fakeConnection();
+            stubBuilder(first, second);
+            const service = new DiagHubService('/diagnostics', '');
+            await service.connect();
+            const onReconnecting: (err?: Error) => Promise<void> = first.onreconnecting.mock.calls[0][0];
+
+            await onReconnecting(new Error('lost'));
+
+            expect(service.connection).toBe(second as any);
+        });
+    });
+
+    // A2: the SPA's credential route. The server checks this cookie before any header, so a
+    // regression here locks every browser out while the header-based tests stay green.
+    describe('browser API-key cookie', () => {
+        const cookieWrites: string[] = [];
+        let cookieAtStart = '';
+
+        beforeEach(() => {
+            cookieWrites.length = 0;
+            cookieAtStart = '';
+            const jar = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!;
+            Object.defineProperty(document, 'cookie', {
+                configurable: true,
+                get: () => jar.get!.call(document),
+                set: (value: string) => {
+                    cookieWrites.push(value);
+                    jar.set!.call(document, value);
+                },
+            });
+        });
+
+        afterEach(() => {
+            delete (document as any).cookie;
+            document.cookie = 'Diag-Hub-Auth=; path=/; max-age=0';
+        });
+
+        function startReadingCookie(): jest.Mock {
+            return jest.fn().mockImplementation(async () => {
+                cookieAtStart = document.cookie;
+            });
+        }
+
+        it('has the percent-encoded key in the cookie jar at the moment start() is called', async () => {
+            stubBuilder(fakeConnection(startReadingCookie()));
+            const service = new DiagHubService('/diagnostics', 'k&y 1/z');
+
+            await service.connect();
+
+            expect(cookieAtStart).toContain('Diag-Hub-Auth=k%26y%201%2Fz');
+        });
+
+        it('writes the cookie SameSite=Strict, short-lived and without Secure over http', async () => {
+            stubBuilder(fakeConnection());
+            const service = new DiagHubService('/diagnostics', 'secret');
+
+            await service.connect();
+
+            expect(cookieWrites[0]).toBe('Diag-Hub-Auth=secret; path=/; max-age=60; SameSite=Strict');
+        });
+
+        it('clears the cookie once the connection has started', async () => {
+            stubBuilder(fakeConnection());
+            const service = new DiagHubService('/diagnostics', 'secret');
+
+            await service.connect();
+
+            expect(cookieWrites).toHaveLength(2);
+            expect(cookieWrites[1]).toContain('Diag-Hub-Auth=;');
+            expect(cookieWrites[1]).toContain('max-age=0');
+            expect(document.cookie).not.toContain('Diag-Hub-Auth=secret');
+        });
+
+        it('sends the key as the access token and with credentials', async () => {
+            const withUrl = jest.fn().mockReturnThis();
+            const connection = fakeConnection();
+            jest.spyOn(signalR, 'HubConnectionBuilder').mockImplementation(
+                () => ({withUrl, build: jest.fn().mockReturnValue(connection)}) as any,
+            );
+            const service = new DiagHubService('/diagnostics', 'secret');
+
+            await service.connect();
+
+            const options = withUrl.mock.calls[0][1];
+            expect(options.withCredentials).toBe(true);
+            expect(options.accessTokenFactory()).toBe('secret');
+        });
+
+        it('writes no cookie when no key is configured', async () => {
+            stubBuilder(fakeConnection());
             const service = new DiagHubService('/diagnostics', '');
 
             await service.connect();
 
-            expect(failing.start).toHaveBeenCalledTimes(1);
-            expect(working.start).toHaveBeenCalledTimes(1);
-            expect(service.connection).toBe(working as any);
+            expect(cookieWrites).toHaveLength(0);
+        });
+    });
+
+    describe('when not connected', () => {
+        const service = () => new DiagHubService('/diagnostics', '');
+
+        it('reports a failed operation instead of throwing', async () => {
+            await expect(service().setPropertyValue({} as any)).resolves.toMatchObject({
+                isSuccess: false,
+                errorMessage: 'Not connected to service',
+            });
+            await expect(service().executeOperation({} as any)).resolves.toMatchObject({
+                isSuccess: false,
+                errorMessage: 'Not connected to service',
+            });
+            await expect(service().getDrillDown({} as any)).resolves.toMatchObject({
+                errorMessage: 'Not connected to service',
+            });
+        });
+
+        it('returns neutral values for the retro helpers and rejects a search', async () => {
+            await expect(service().deleteRecords(['m-1'])).resolves.toBe(0);
+            await expect(service().retroSupportsDelete()).resolves.toBe(false);
+            await expect(service().removeProcess('p-1')).resolves.toBeUndefined();
+            await expect(service().cancelRetroSearch(1)).resolves.toBeUndefined();
+            await expect(service().startRetroSearch({} as any)).rejects.toThrow('Not connected to service');
         });
     });
 

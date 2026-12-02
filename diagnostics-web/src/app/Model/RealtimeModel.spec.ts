@@ -963,6 +963,55 @@ describe('RealtimeModel', () => {
             expect(dialog.open).not.toHaveBeenCalled();
         });
 
+        // D4: the agent deduplicates on the request id, so a retry of an edit whose outcome the
+        // operator never saw (the call threw) must carry the id of the attempt it repeats.
+        describe('request ids', () => {
+            const prop = {getPropertyPath: () => 'Config.Timeout'} as any;
+            const sentIds = (hub: ReturnType<typeof makeHub>) =>
+                hub.setPropertyValue.mock.calls.map((call: any[]) => call[0].requestId);
+
+            it('reuses the id when the previous attempt threw and the edit is repeated', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue.mockRejectedValueOnce(new Error('timed out')).mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+
+                const [first, second] = sentIds(hub);
+                expect(first).toBeTruthy();
+                expect(second).toBe(first);
+            });
+
+            it('mints a new id once an attempt has produced an answer', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue.mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '15');
+
+                const [first, second] = sentIds(hub);
+                expect(second).toBeTruthy();
+                expect(second).not.toBe(first);
+            });
+
+            it('mints a new id when the operator changes the value after a failed attempt', async () => {
+                const hub = makeHub();
+                hub.setPropertyValue.mockRejectedValueOnce(new Error('timed out')).mockResolvedValue({isSuccess: true});
+                const {model} = makeModel(hub);
+                model.activeProcess = proc('p-1', 'Worker');
+
+                await model.setPropertyValue(prop, '15');
+                await model.setPropertyValue(prop, '30');
+
+                const [first, second] = sentIds(hub);
+                expect(second).not.toBe(first);
+            });
+        });
+
         it('asks the hub to delete a process', async () => {
             const {model, hub} = makeModel();
 

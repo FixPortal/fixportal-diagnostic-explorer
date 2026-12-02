@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <None Update="Fixtures/retro-loganalytics.compiled.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\contracts\web-hub-contract.json" Link="Fixtures/web-hub-contract.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

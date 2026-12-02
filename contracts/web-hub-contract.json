@@ -1,0 +1,30 @@
+{
+  "$comment": "The single list of SignalR names shared by the SPA and the service. DiagnosticService.UnitTests (WebHubContractTests) pins the server to it; diagnostics-web (hub-contract.spec.ts) pins the SPA's string literals to it. Change a name here and both suites say what else must change.",
+  "serverMethods": [
+    "CancelRetroSearch",
+    "ExecuteOperation",
+    "GetDrillDown",
+    "RemoveProcess",
+    "RetroDelete",
+    "RetroSupportsDelete",
+    "SetProperty",
+    "SetSubscriptions",
+    "StartRetroSearch",
+    "Subscribe"
+  ],
+  "serverMethodsNotInvokedBySpa": [
+    "Subscribe"
+  ],
+  "clientCallbacks": [
+    "InitializeLogStream",
+    "ProcessSearchEnd",
+    "ProcessSearchError",
+    "ProcessSearchResults",
+    "RemoveProcess",
+    "SetProcesses",
+    "ShowDiagnostics",
+    "ShowDiagnosticsError",
+    "StreamLogEvents",
+    "UpdateProcess"
+  ]
+}

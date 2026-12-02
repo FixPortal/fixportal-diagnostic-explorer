@@ -157,7 +157,7 @@ function withRequestId<T extends { requestId: string }>(request: T): T {
     return request.requestId ? request : {...request, requestId: newRequestId()};
 }
 
-function newRequestId(): string {
+export function newRequestId(): string {
     // randomUUID needs a secure context; the fallback keeps a plain-http deployment working
     // rather than silently sending an empty id, which the agent treats as "run unguarded".
     const cryptoApi = globalThis.crypto as Crypto | undefined;

@@ -115,6 +115,7 @@ public sealed class DiagnosticSubscriptionInitializationTests
         private readonly ConcurrentQueue<string> _sends = new();
         private readonly ConcurrentQueue<int> _initializationReplayCounts = new();
         private readonly ConcurrentQueue<int> _frameSizes = new();
+        private readonly List<(int Count, TaskCompletionSource Reached)> _waiters = [];
 
         public string[] Sends => [.. _sends];
         public int[] InitializationReplayCounts => [.. _initializationReplayCounts];
@@ -127,13 +128,34 @@ public sealed class DiagnosticSubscriptionInitializationTests
             _frameSizes.Clear();
         }
 
-        public async Task WaitForSends(int count, TimeSpan timeout)
+        public Task WaitForSends(int count, TimeSpan timeout)
         {
-            var deadline = DateTime.UtcNow.Add(timeout);
-            while (_sends.Count < count)
+            TaskCompletionSource reached = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            lock (_waiters)
             {
-                DateTime.UtcNow.Should().BeBefore(deadline, "expected {0} sends, saw {1}", count, _sends.Count);
-                await Task.Delay(TimeSpan.FromMilliseconds(10), TestContext.Current.CancellationToken);
+                if (_sends.Count >= count)
+                {
+                    reached.TrySetResult();
+                }
+                else
+                {
+                    _waiters.Add((count, reached));
+                }
+            }
+
+            return reached.Task.WaitAsync(timeout, TestContext.Current.CancellationToken);
+        }
+
+        private void Record(string send)
+        {
+            _sends.Enqueue(send);
+            lock (_waiters)
+            {
+                foreach (var waiter in _waiters.Where(candidate => _sends.Count >= candidate.Count).ToList())
+                {
+                    waiter.Reached.TrySetResult();
+                    _waiters.Remove(waiter);
+                }
             }
         }
 
@@ -143,14 +165,14 @@ public sealed class DiagnosticSubscriptionInitializationTests
             // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract
             // ReplayEvents has a public setter, and the point of this stub is to record what actually arrived on the wire.
             _initializationReplayCounts.Enqueue(initialization.ReplayEvents?.Length ?? 0);
-            _sends.Enqueue($"init:{id}");
+            Record($"init:{id}");
             return Task.CompletedTask;
         }
 
         public Task StreamLogEvents(string id, LogStreamEvent[] events)
         {
             _frameSizes.Enqueue(events.Length);
-            _sends.Enqueue($"events:{id}");
+            Record($"events:{id}");
             return Task.CompletedTask;
         }
 

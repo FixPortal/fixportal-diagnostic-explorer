@@ -50,4 +50,31 @@ public class JsonConverterTests
         json.Should().Be("\"Medium\"");
         JsonSerializer.Deserialize<EventSeverity>(json, options).Should().Be(EventSeverity.Medium);
     }
+
+    /// <summary>
+    ///     Null or malformed input is rejected rather than read as zero: a consumer that sends a bad
+    ///     TimeSpan or an unknown enum name must hear about it (F9).
+    /// </summary>
+    [Fact]
+    public void TimeSpanConverter_RejectsNullAndMalformedInput()
+    {
+        var options = Options(new JsonTimeSpanConverter());
+
+        Action fromNull = () => JsonSerializer.Deserialize<TimeSpan>("null", options);
+        Action fromGarbage = () => JsonSerializer.Deserialize<TimeSpan>("\"not-a-time\"", options);
+
+        fromNull.Should().Throw<Exception>();
+        fromGarbage.Should().Throw<FormatException>();
+    }
+
+    [Fact]
+    public void EnumConverter_RejectsAnUnknownMemberName_AndAcceptsAnyCase()
+    {
+        var options = Options(new JsonEnumConverter<EventSeverity>());
+
+        Action unknown = () => JsonSerializer.Deserialize<EventSeverity>("\"NotASeverity\"", options);
+
+        unknown.Should().Throw<JsonException>().WithMessage("*NotASeverity*");
+        JsonSerializer.Deserialize<EventSeverity>("\"medium\"", options).Should().Be(EventSeverity.Medium);
+    }
 }

@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using AwesomeAssertions;
 using Diagnostic.Service.Hubs;
 using Xunit;
@@ -9,65 +10,20 @@ namespace DiagnosticService.UnitTests.Hubs;
 ///     The SPA and the service agree on hub method names purely by string literal: the Angular
 ///     client invokes and subscribes by name, and SignalR dispatches by name. A server-side rename
 ///     compiles clean on both sides and only fails at runtime. These reflection tests pin the
-///     server-side names against an explicit list that mirrors the SPA's literals. (DE-24)
+///     server-side names against <c>contracts/web-hub-contract.json</c>, the one artefact the SPA's
+///     own spec (<c>diagnostics-web/src/app/services/hub-contract.spec.ts</c>) reads too, so a
+///     rename has to change the artefact and is then caught by whichever side did not follow. (DE-24, F1)
 /// </summary>
-/// <remarks>
-///     The name lists below are the contract point — duplicated from the TypeScript deliberately
-///     (the .NET tests must not read the SPA sources). When you change a list here, update the
-///     matching SPA file:
-///     <list type="bullet">
-///         <item>
-///             RPC methods the SPA invokes: diagnostics-web/src/app/services/diag-hub.service.ts
-///             (<c>connection.invoke(...)</c>) and diagnostics-web/src/app/Model/RealtimeModel.ts
-///             (<c>'Subscribe'</c>).
-///         </item>
-///         <item>
-///             Push handlers the SPA registers: <c>connection.on(...)</c> in
-///             diagnostics-web/src/app/Model/RealtimeModel.ts and
-///             diagnostics-web/src/app/Model/RetroModel.ts.
-///         </item>
-///     </list>
-/// </remarks>
 public sealed class WebHubContractTests
 {
-    // Mirrors the invoke literals in diag-hub.service.ts, plus 'Subscribe' from RealtimeModel.ts.
-    private static readonly string[] SpaInvokedHubMethods =
-    [
-        "CancelRetroSearch",
-        "ExecuteOperation",
-        "GetDrillDown",
-        "RemoveProcess",
-        "RetroDelete",
-        "RetroSupportsDelete",
-        "SetProperty",
-        "SetSubscriptions",
-        "StartRetroSearch",
-        "Subscribe",
-    ];
-
-    // Mirrors the connection.on(...) registrations in RealtimeModel.ts (first seven) and
-    // RetroModel.ts (last three).
-    private static readonly string[] SpaRegisteredPushHandlers =
-    [
-        "SetProcesses",
-        "UpdateProcess",
-        "RemoveProcess",
-        "ShowDiagnostics",
-        "ShowDiagnosticsError",
-        "InitializeLogStream",
-        "StreamLogEvents",
-        "ProcessSearchResults",
-        "ProcessSearchEnd",
-        "ProcessSearchError",
-    ];
+    private static readonly JsonElement Contract = LoadContract();
 
     /// <summary>
-    ///     Every public RPC method on WebHub must be one the SPA invokes, and every SPA invoke
-    ///     literal must have a hub method — a rename on either side breaks the set equality. The
+    ///     Every public RPC method on WebHub must be in the contract and vice versa. The
     ///     OnConnected/OnDisconnected lifecycle overrides are excluded: they are not SPA-callable.
     /// </summary>
     [Fact]
-    public void WebHub_RpcMethodNames_MatchTheSpaInvokeLiterals()
+    public void WebHub_RpcMethodNames_MatchTheSharedContract()
     {
         string[] hubMethods = typeof(WebHub)
             .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
@@ -79,27 +35,35 @@ public sealed class WebHubContractTests
         hubMethods
             .Should()
             .Equal(
-                SpaInvokedHubMethods.Order(),
-                "the SPA invokes WebHub methods by string literal; a rename must be mirrored in "
-                    + "diag-hub.service.ts / RealtimeModel.ts (DE-24)"
+                Names("serverMethods"),
+                "a WebHub rename must be made in contracts/web-hub-contract.json too (DE-24)"
             );
     }
 
     /// <summary>
     ///     The IWebHubClient callback interface is what the server pushes on; each method name must
-    ///     match a connection.on(...) registration in the SPA, and vice versa.
+    ///     be in the contract's callback list, and vice versa.
     /// </summary>
     [Fact]
-    public void WebHubClient_CallbackNames_MatchTheSpaPushHandlers()
+    public void WebHubClient_CallbackNames_MatchTheSharedContract()
     {
         string[] callbackNames = typeof(IWebHubClient).GetMethods().Select(m => m.Name).Order().ToArray();
 
         callbackNames
             .Should()
             .Equal(
-                SpaRegisteredPushHandlers.Order(),
-                "the SPA registers push handlers by string literal; a rename must be mirrored in "
-                    + "RealtimeModel.ts / RetroModel.ts (DE-24)"
+                Names("clientCallbacks"),
+                "an IWebHubClient rename must be made in contracts/web-hub-contract.json too (DE-24)"
             );
+    }
+
+    private static string[] Names(string property) =>
+        [.. Contract.GetProperty(property).EnumerateArray().Select(name => name.GetString()!).Order()];
+
+    private static JsonElement LoadContract()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "web-hub-contract.json");
+        using JsonDocument document = JsonDocument.Parse(File.ReadAllText(path));
+        return document.RootElement.Clone();
     }
 }

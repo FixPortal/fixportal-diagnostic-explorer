@@ -201,6 +201,95 @@ public class RetroSearchLifecycleTests
         await act.Should().NotThrowAsync();
     }
 
+    /// <summary>
+    ///     A search whose backend query fails must tell the browser, with the message and the full
+    ///     detail, rather than ending silently (E8).
+    /// </summary>
+    [Fact]
+    public async Task StartRetroSearch_WhenTheBackendQueryFails_ReportsTheMessageAndDetailToTheBrowser()
+    {
+        var manager = CreateManager();
+        TaskCompletionSource<(int SearchId, string Message, string Detail)> reported = new(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        await manager.StartAsync(TestContext.Current.CancellationToken);
+        try
+        {
+            var logger = Substitute.For<IRetroLogger>();
+            logger.GetMessages(Arg.Any<RetroQuery>(), Arg.Any<CancellationToken>()).Returns(FailingEnumerable());
+            SetPrivateField(manager, "_logger", logger);
+            var client = Substitute.For<IWebHubClient>();
+            client
+                .ProcessSearchError(Arg.Any<int>(), Arg.Any<string>(), Arg.Any<string>())
+                .Returns(call =>
+                {
+                    reported.TrySetResult((call.ArgAt<int>(0), call.ArgAt<string>(1), call.ArgAt<string>(2)));
+                    return Task.CompletedTask;
+                });
+
+            await manager.StartRetroSearch(new RetroQuery { SearchId = 44 }, "conn-44", client);
+
+            var error = await reported.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
+            error.SearchId.Should().Be(44);
+            error.Message.Should().Be("backend exploded");
+            error.Detail.Should().Contain("InvalidOperationException").And.Contain("backend exploded");
+            await client.DidNotReceive().ProcessSearchEnd(Arg.Any<int>());
+        }
+        finally
+        {
+            await manager.StopAsync(CancellationToken.None);
+        }
+    }
+
+    /// <summary>
+    ///     A second search from the same connection displaces the first: the first is cancelled and
+    ///     only the replacement stays tracked (D16).
+    /// </summary>
+    [Fact]
+    public async Task StartRetroSearch_ForAConnectionThatAlreadySearches_CancelsTheDisplacedSearch()
+    {
+        var manager = CreateManager();
+        await manager.StartAsync(TestContext.Current.CancellationToken);
+        try
+        {
+            var logger = Substitute.For<IRetroLogger>();
+            logger
+                .GetMessages(Arg.Any<RetroQuery>(), Arg.Any<CancellationToken>())
+                .Returns(call => ParkedEnumerable(call.Arg<CancellationToken>()));
+            SetPrivateField(manager, "_logger", logger);
+            var client = Substitute.For<IWebHubClient>();
+
+            await manager.StartRetroSearch(new RetroQuery { SearchId = 1 }, "conn-d16", client);
+            var first = SearchMap(manager)["conn-d16"];
+            await manager.StartRetroSearch(new RetroQuery { SearchId = 2 }, "conn-d16", client);
+
+            CancelToken(first).IsCancellationRequested.Should().BeTrue("the displaced search must stop");
+            var current = SearchMap(manager)["conn-d16"];
+            current.Should().NotBeSameAs(first);
+            current.Query.SearchId.Should().Be(2);
+            CancelToken(current).IsCancellationRequested.Should().BeFalse();
+        }
+        finally
+        {
+            await manager.CancelConnectionSearch("conn-d16");
+            await manager.StopAsync(CancellationToken.None);
+        }
+    }
+
+    private static async IAsyncEnumerable<RetroMsg[]> ParkedEnumerable(
+        [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancel
+    )
+    {
+        await Task.Delay(Timeout.Infinite, cancel);
+        yield break;
+    }
+
+    private static async IAsyncEnumerable<RetroMsg[]> FailingEnumerable()
+    {
+        // Awaiting a faulted task throws at the first MoveNext, as a failing backend query does.
+        yield return await Task.FromException<RetroMsg[]>(new InvalidOperationException("backend exploded"));
+    }
+
     private static async IAsyncEnumerable<RetroMsg[]> GetEmptyAsyncEnumerable()
     {
         yield break;

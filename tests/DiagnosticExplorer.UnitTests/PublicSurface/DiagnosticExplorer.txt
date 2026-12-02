@@ -1,0 +1,1120 @@
+class DiagnosticExplorer.Category
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Property Boolean CanDrillDown
+  Property Boolean IsExpanded
+  Property Boolean IsExpandedProperty
+  Property DiagnosticExplorer.StatusIconSize StatusIconSize
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.PropertyStatus] Statuses
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Property] Properties
+  Property System.String Name
+  Property System.String OperationSet
+static class DiagnosticExplorer.CategoryExtensions
+  Method DiagnosticExplorer.Category FindByName(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.Category], System.String)
+  Method System.String NormalizeName(System.String)
+sealed class DiagnosticExplorer.CollectionCategoriesAttribute : DiagnosticExplorer.CollectionPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String, System.String)
+sealed class DiagnosticExplorer.CollectionConcatenateAttribute : DiagnosticExplorer.CollectionPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String, System.String)
+sealed class DiagnosticExplorer.CollectionCountAttribute : DiagnosticExplorer.CollectionPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String, System.String)
+sealed class DiagnosticExplorer.CollectionListAttribute : DiagnosticExplorer.CollectionPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String, System.String)
+enum DiagnosticExplorer.CollectionMode + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.CollectionMode Categories
+  Field DiagnosticExplorer.CollectionMode Concatenate
+  Field DiagnosticExplorer.CollectionMode Count
+  Field DiagnosticExplorer.CollectionMode ExpandedItems
+  Field DiagnosticExplorer.CollectionMode List
+  Field Int32 value__
+class DiagnosticExplorer.CollectionPropertyAttribute : DiagnosticExplorer.DiagnosticPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(DiagnosticExplorer.CollectionMode)
+  Constructor Void .ctor(DiagnosticExplorer.CollectionMode, System.String)
+  Constructor Void .ctor(DiagnosticExplorer.CollectionMode, System.String, System.String)
+  Constructor Void .ctor(System.String, System.String, System.String)
+  Property DiagnosticExplorer.CollectionMode Mode
+  Property Int32 MaxItems
+  Property System.String CategoryProperty
+  Property System.String DescriptionProperty
+  Property System.String NameProperty
+  Property System.String Separator
+  Property System.String ValueProperty
+static class DiagnosticExplorer.CollectionPropertyConfiguratorExtensions
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] CollectionItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] CollectionItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] CollectionItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], System.String, System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], System.String, System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ConcatItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], System.String, System.Func`2[System.Collections.Generic.KeyValuePair`2[TKey,TValue],System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ExpandItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ExpandItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ExpandItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ListItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ListItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ListItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[System.Collections.Generic.KeyValuePair`2[TKey,TValue]]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ShowCount[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ShowCount[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] ShowCount[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] WithMaxItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.Dictionary`2[TKey,TValue]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] WithMaxItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IDictionary`2[TKey,TValue]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,System.Collections.Generic.KeyValuePair`2[TKey,TValue]] WithMaxItems[T,TKey,TValue](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyDictionary`2[TKey,TValue]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] CollectionItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.HashSet`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ICollection`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IList`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyCollection`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.IReadOnlyList`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.ISet`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.Generic.List`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Collections.ObjectModel.ObservableCollection`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,System.ComponentModel.BindingList`1[TItem]], Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems[T,TItem](DiagnosticExplorer.IPropertyConfigurator`2[T,TItem[]], Int32)
+class DiagnosticExplorer.DatePropertyAttribute : DiagnosticExplorer.DiagnosticPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Property Boolean ExposeDate
+  Property Boolean ExposeElapsed
+  Property Boolean ExposeTimeUntil
+  Property Boolean IsUTC
+static class DiagnosticExplorer.DatePropertyConfiguratorExtensions
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset] ShowDate[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset] ShowElapsed[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset] ShowTimeUntil[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTimeOffset], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime] ShowDate[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime] ShowElapsed[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime] ShowTimeUntil[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.DateTime], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]] ShowDate[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]] ShowElapsed[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]] ShowTimeUntil[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTimeOffset]], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]] ShowDate[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]] ShowElapsed[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]] ShowTimeUntil[T](DiagnosticExplorer.IPropertyConfigurator`2[T,System.Nullable`1[System.DateTime]], Boolean)
+class DiagnosticExplorer.DiagnosticClassAttribute : System.Attribute
+  Constructor Void .ctor()
+  Property Boolean AllPropertiesSettable
+  Property Boolean AttributedPropertiesOnly
+  Property Boolean DeclaringTypeOnly
+sealed class DiagnosticExplorer.DiagnosticConfiguration + DiagnosticExplorer.IDiagConfigurator
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.ISystemEnvironmentConfigurator ConfigureSystemEnvironment()
+  Method Int32 get_DrillDownMaxItems()
+  Method Void ConfigureAssemblies(System.Reflection.Assembly[])
+  Method Void ConfigureDrillDown[T](System.Action`1[DiagnosticExplorer.ITypeConfigurator`1[T]])
+  Method Void ConfigureEventRouting(System.Action`1[DiagnosticExplorer.Logging.EventSinkRouteOptions])
+  Method Void ConfigureHosting(System.Action`1[DiagnosticExplorer.IDiagnosticHostingConfigurator])
+  Method Void ConfigureLogEventRetention(System.Action`1[DiagnosticExplorer.Logging.LogEventRetentionOptions])
+  Method Void Configure[T](System.Action`1[DiagnosticExplorer.ITypeConfigurator`1[T]])
+  Method Void DefaultFormat[T](System.String)
+  Method Void RegisterObjects(System.Action`1[DiagnosticExplorer.IDiagRegistrar])
+  Method Void set_DrillDownMaxItems(Int32)
+  Property Boolean ApplyAttributes
+  Property DiagnosticExplorer.DiagnosticRuntimeOptions RuntimeOptions
+  Property Int32 DrillDownMaxItems
+sealed class DiagnosticExplorer.DiagnosticHostOptions
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.DiagnosticHostType Type
+  Property System.String Url
+enum DiagnosticExplorer.DiagnosticHostType + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.DiagnosticHostType Remote
+  Field DiagnosticExplorer.DiagnosticHostType SelfHost
+  Field Int32 value__
+static class DiagnosticExplorer.DiagnosticManager
+  Field System.Reflection.BindingFlags PublicInstancePropertyFlags
+  Method DiagnosticExplorer.DiagnosticConfiguration Configure(System.Action`1[DiagnosticExplorer.IDiagConfigurator])
+  Method DiagnosticExplorer.DiagnosticResponse GetDiagnostics()
+  Method DiagnosticExplorer.DiagnosticResponse GetDiagnostics(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject])
+  Method DiagnosticExplorer.DrillDownResponse GetDrillDown(DiagnosticExplorer.DrillDownRequest)
+  Method DiagnosticExplorer.DrillDownResponse GetDrillDown(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], DiagnosticExplorer.DrillDownRequest)
+  Method DiagnosticExplorer.OperationResponse ExecuteOperation(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], System.String, System.String, System.String[])
+  Method DiagnosticExplorer.OperationResponse ExecuteOperation(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], System.String[], System.String, System.String, System.String[])
+  Method DiagnosticExplorer.OperationResponse ExecuteOperation(System.String, System.String, System.String[])
+  Method DiagnosticExplorer.OperationResponse ExecuteOperation(System.String[], System.String, System.String, System.String[])
+  Method DiagnosticExplorer.OperationResponse SetProperty(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], System.String, System.String)
+  Method DiagnosticExplorer.OperationResponse SetProperty(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], System.String[], System.String, System.String)
+  Method DiagnosticExplorer.OperationResponse SetProperty(System.String, System.String)
+  Method DiagnosticExplorer.OperationResponse SetProperty(System.String[], System.String, System.String)
+  Method DiagnosticExplorer.PropertyBag ObjectToPropertyBag(System.Object, System.String, System.String)
+  Method DiagnosticExplorer.RegisteredObject[] GetRegisteredObjects()
+  Method DiagnosticExplorer.RegisteredObject[] GetRegisteredObjects(System.IServiceProvider)
+  Method System.Type GetUnderlyingType(System.Type)
+  Method Void Register(System.Object, System.String, System.String)
+  Method Void Unregister(System.Object)
+  Method Void UseConfiguration(DiagnosticExplorer.DiagnosticConfiguration)
+  NestedType DiagnosticExplorer.DiagnosticManager+JsonHoverLengthExceededException
+  Property Boolean Enabled
+  Property DiagnosticExplorer.DiagnosticConfiguration CurrentConfiguration
+  Property DiagnosticExplorer.Logging.LogEventStore LogEventStore
+sealed class DiagnosticExplorer.DiagnosticManager+JsonHoverLengthExceededException : System.Exception + System.Runtime.Serialization.ISerializable
+  Constructor Void .ctor()
+class DiagnosticExplorer.DiagnosticMethodAttribute : System.Attribute
+  Constructor Void .ctor()
+class DiagnosticExplorer.DiagnosticMsg
+  Constructor Void .ctor()
+  Property Int32 Level
+  Property System.DateTime Date
+  Property System.String Category
+  Property System.String Environment
+  Property System.String Machine
+  Property System.String Message
+  Property System.String MsgId
+  Property System.String Process
+  Property System.String User
+class DiagnosticExplorer.DiagnosticPropertyAttribute : System.Attribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Constructor Void .ctor(System.String, System.String, System.String)
+  Method Boolean get_AllowSet()
+  Method Void set_AllowSet(Boolean)
+  Property Boolean AllowSet
+  Property Boolean Ignore
+  Property System.String Category
+  Property System.String Description
+  Property System.String FormatString
+  Property System.String Name
+class DiagnosticExplorer.DiagnosticResponse
+  Constructor Void .ctor()
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.EventResponse] Events
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.OperationSet] OperationSets
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.PropertyBag] PropertyBags
+  Property System.String Context
+  Property System.String ExceptionDetail
+  Property System.String ExceptionMessage
+sealed class DiagnosticExplorer.DiagnosticRuntimeOptions + DiagnosticExplorer.IDiagnosticHostingConfigurator
+  Constructor Void .ctor()
+  Property Boolean Enabled
+  Property DiagnosticExplorer.EventRetentionOptions EventRetention
+  Property DiagnosticExplorer.Logging.EventSinkRouteOptions Routing
+  Property DiagnosticExplorer.Logging.LogEventRetentionOptions LogEventRetention
+  Property DiagnosticExplorer.SystemEnvironmentOptions SystemEnvironment
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.DiagnosticHostOptions] Hosts
+sealed class DiagnosticExplorer.DrillDownEventMatcher
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.LoggerNameMatchMode LoggerNameMatchMode
+  Property System.Nullable`1[System.Int32] MaxLevel
+  Property System.Nullable`1[System.Int32] MinLevel
+  Property System.String LoggerName
+sealed class DiagnosticExplorer.DrillDownEventRoute
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.DrillDownEventRoute AtLeast(Microsoft.Extensions.Logging.LogLevel)
+  Method DiagnosticExplorer.DrillDownEventRoute AtMost(Microsoft.Extensions.Logging.LogLevel)
+  Method DiagnosticExplorer.DrillDownEventRoute To(System.String, System.String)
+sealed class DiagnosticExplorer.DrillDownEventViewDefinition
+  Constructor Void .ctor()
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.DrillDownEventMatcher] Matchers
+  Property System.String Category
+  Property System.String Id
+  Property System.String Name
+sealed class DiagnosticExplorer.DrillDownRequest
+  Constructor Void .ctor()
+  Property Boolean ExcludeEventViews
+  Property Boolean JsonHover
+  Property System.Collections.Generic.List`1[System.String] ObjectPaths
+sealed class DiagnosticExplorer.DrillDownResponse
+  Constructor Void .ctor()
+  Property Boolean IsTruncated
+  Property DiagnosticExplorer.DiagnosticResponse Diagnostics
+  Property Int32 DisplayedCount
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.DrillDownEventViewDefinition] EventViews
+  Property System.Nullable`1[System.Int32] TotalCount
+  Property System.String ErrorDetail
+  Property System.String ErrorMessage
+  Property System.String Json
+class DiagnosticExplorer.EventResponse
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String)
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.SystemEvent] Events
+  Property System.String Category
+  Property System.String Name
+sealed class DiagnosticExplorer.EventRetentionOptions
+  Constructor Void .ctor()
+  Field Double DefaultMaxAgeMinutes
+  Field Int32 DefaultMaxEventsPerSink
+  Field System.String ConfigurationSectionKey
+  Method DiagnosticExplorer.EventRetentionOptions WithMaxAge(System.TimeSpan)
+  Method DiagnosticExplorer.EventRetentionOptions WithMaxEventsPerSink(Int32)
+  Property Double MaxAgeMinutes
+  Property Int32 MaxEventsPerSink
+enum DiagnosticExplorer.EventSeverity + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.EventSeverity High
+  Field DiagnosticExplorer.EventSeverity Low
+  Field DiagnosticExplorer.EventSeverity Medium
+  Field Int32 value__
+class DiagnosticExplorer.EventSink
+  Field Int32 MaxMessages
+  Method Void Clear()
+  Method Void Error(System.String, System.String)
+  Method Void Fatal(System.String, System.String)
+  Method Void Info(System.String, System.String)
+  Method Void LogEvent(DiagnosticExplorer.SystemEvent)
+  Method Void LogEvent(Int32, System.String, System.String)
+  Method Void Notice(System.String, System.String)
+  Method Void Warn(System.String, System.String)
+  Property System.Collections.Concurrent.ConcurrentQueue`1[DiagnosticExplorer.SystemEvent] Events
+  Property System.String Category
+  Property System.String Name
+sealed class DiagnosticExplorer.EventSinkRepo + System.IDisposable
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.TimeProvider)
+  Method DiagnosticExplorer.EventRetentionOptions get_EventRetention()
+  Method DiagnosticExplorer.EventSink GetSink(System.String, System.String)
+  Method DiagnosticExplorer.EventSinkStream CreateSinkStream(System.TimeSpan, Int32)
+  Method DiagnosticExplorer.SystemEvent[] GetEvents()
+  Method Void Clear()
+  Method Void ConfigureEventRetention(DiagnosticExplorer.EventRetentionOptions)
+  Method Void Dispose()
+  Method Void LogEvent(DiagnosticExplorer.SystemEvent)
+  Method Void LogEvents(DiagnosticExplorer.SystemEvent[])
+  Property DiagnosticExplorer.EventRetentionOptions EventRetention
+  Property DiagnosticExplorer.EventSinkRepo Default
+sealed class DiagnosticExplorer.EventSinkStream + System.IDisposable
+  Constructor Void .ctor(DiagnosticExplorer.SystemEvent[], System.TimeSpan, Int32)
+  Event System.EventHandler Disposed
+  Method Void Dispose()
+  Method Void StreamEvent(DiagnosticExplorer.SystemEvent)
+  Property DiagnosticExplorer.SystemEvent[] InitialEvents
+  Property System.Threading.Channels.Channel`1[System.Collections.Generic.IList`1[DiagnosticExplorer.SystemEvent]] EventChannel
+class DiagnosticExplorer.ExtendedPropertyAttribute : DiagnosticExplorer.DiagnosticPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+static class DiagnosticExplorer.ExtendedPropertyConfiguratorExtensions
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Expand[T,TProperty](DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithPrimaryPropertiesOnly[T,TProperty](DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty])
+interface DiagnosticExplorer.ICategoryScope + System.IDisposable
+  Method DiagnosticExplorer.ICategoryScope Expanded(Boolean)
+interface DiagnosticExplorer.ICollectionConfigurator`2 +  + DiagnosticExplorer.IPropertyConfigurator
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems(System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ConcatItems(System.String, System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ExpandItems(System.Action`1[DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem]], System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ListItems(System.Action`1[DiagnosticExplorer.ICollectionListConfigurator`1[TItem]])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] ShowCount(System.String)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithDrillDown(Boolean, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithDrillDownOnly(System.Func`2[T,System.String], System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithDrillDownOnly(System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithDrillDownOnly(System.String, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithExpandedHover(Boolean)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithJsonHover(Boolean)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithMaxItems(Int32)
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithPrimaryPropertiesOnly()
+  Method DiagnosticExplorer.ICollectionConfigurator`2[T,TItem] WithTextWrap()
+interface DiagnosticExplorer.ICollectionExpandedItemConfigurator`1
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithDrillDown(Boolean, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithIconSize(DiagnosticExplorer.StatusIconSize)
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithInitiallyCollapsed()
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithInitiallyExpanded()
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithName(System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithPrimaryPropertiesOnly()
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean])
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionExpandedItemConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean], System.String)
+interface DiagnosticExplorer.ICollectionListConfigurator`1
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] AsJson(Int32)
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] Wide(System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithCategory(System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithDescription(System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithDrillDown(Boolean, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithExpandedHover(Boolean)
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithJsonHover(Boolean)
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithName(System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithName(System.Func`3[TItem,System.Int32,System.String])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean], System.Func`2[TItem,System.String])
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[TItem,System.Boolean], System.String)
+  Method DiagnosticExplorer.ICollectionListConfigurator`1[TItem] WithValue(System.Func`2[TItem,System.String])
+interface DiagnosticExplorer.ICustomObjectConfigurator`1
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Property[TProperty](System.Linq.Expressions.Expression`1[System.Func`2[T,TProperty]])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Property[TProperty](System.String, System.Func`2[T,TProperty])
+interface DiagnosticExplorer.ICustomPropertyConfigurator`1
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] AsJson(Int32)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Description(System.Func`2[T,System.String])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Description(System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Error(System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Error(System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Error(System.Func`2[T,System.Boolean], System.Func`2[T,System.String], System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Error(System.Func`2[T,System.Boolean], System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Error(System.Func`2[T,System.Boolean], System.String, System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Expand(Boolean)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Warn(System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Warn(System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Warn(System.Func`2[T,System.Boolean], System.Func`2[T,System.String], System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Warn(System.Func`2[T,System.Boolean], System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Warn(System.Func`2[T,System.Boolean], System.String, System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithCategory(System.Func`2[T,System.String])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithCategory(System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithDrillDown(Boolean, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithDrillDownOnly(System.Func`2[T,System.String], System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithDrillDownOnly(System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithDrillDownOnly(System.String, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithExpandedHover(Boolean)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithJsonHover(Boolean)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean], System.String)
+interface DiagnosticExplorer.IDiagConfigurator
+  Method Boolean get_ApplyAttributes()
+  Method DiagnosticExplorer.ISystemEnvironmentConfigurator ConfigureSystemEnvironment()
+  Method Int32 get_DrillDownMaxItems()
+  Method Void ConfigureAssemblies(System.Reflection.Assembly[])
+  Method Void ConfigureDrillDown[T](System.Action`1[DiagnosticExplorer.ITypeConfigurator`1[T]])
+  Method Void ConfigureEventRouting(System.Action`1[DiagnosticExplorer.Logging.EventSinkRouteOptions])
+  Method Void ConfigureHosting(System.Action`1[DiagnosticExplorer.IDiagnosticHostingConfigurator])
+  Method Void ConfigureLogEventRetention(System.Action`1[DiagnosticExplorer.Logging.LogEventRetentionOptions])
+  Method Void Configure[T](System.Action`1[DiagnosticExplorer.ITypeConfigurator`1[T]])
+  Method Void DefaultFormat[T](System.String)
+  Method Void RegisterObjects(System.Action`1[DiagnosticExplorer.IDiagRegistrar])
+  Method Void set_ApplyAttributes(Boolean)
+  Method Void set_DrillDownMaxItems(Int32)
+  Property Boolean ApplyAttributes
+  Property Int32 DrillDownMaxItems
+interface DiagnosticExplorer.IDiagRegistrar + System.IServiceProvider
+  Method Void Register(System.Object, System.String, System.String)
+  Method Void RegisterService[TService](System.String, System.String)
+interface DiagnosticExplorer.IDiagnosticHostingConfigurator
+  Method DiagnosticExplorer.IDiagnosticHostingConfigurator AddHost(DiagnosticExplorer.DiagnosticHostType, System.String)
+  Method DiagnosticExplorer.IDiagnosticHostingConfigurator Enabled(Boolean)
+  Method DiagnosticExplorer.IDiagnosticHostingConfigurator EventRetention(System.Action`1[DiagnosticExplorer.EventRetentionOptions])
+interface DiagnosticExplorer.IDiagnosticHubClient
+  Method System.Threading.Tasks.Task SubscribeEvents()
+  Method System.Threading.Tasks.Task UnsubscribeEvents()
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.DiagnosticResponse] GetDiagnostics(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.DrillDownResponse] GetDrillDown(DiagnosticExplorer.DrillDownRequest, System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.OperationResponse] ExecuteOperation(System.String, System.String[], System.String, System.String, System.String[], System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.OperationResponse] SetProperty(System.String, System.String[], System.String, System.String, System.Threading.CancellationToken)
+interface DiagnosticExplorer.IDiagnosticHubServer
+  Method System.Threading.Tasks.Task InitializeLogStream(DiagnosticExplorer.Logging.LogStreamInitialization)
+  Method System.Threading.Tasks.Task StreamLogEvents(DiagnosticExplorer.Logging.LogStreamEvent[])
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.RpcResult] Deregister(DiagnosticExplorer.Registration)
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.RpcResult] LogEvents(DiagnosticExplorer.DiagnosticMsg[])
+  Method System.Threading.Tasks.Task`1[DiagnosticExplorer.RpcResult`1[DiagnosticExplorer.RegistrationResponse]] Register(DiagnosticExplorer.Registration)
+interface DiagnosticExplorer.IObjectPropertyConfigurator`2 + DiagnosticExplorer.IPropertyConfigurator
+  Method TSelf AllowSet(Boolean)
+  Method TSelf Description(System.Func`2[T,System.String])
+  Method TSelf Description(System.String)
+  Method TSelf Format(System.String)
+  Method TSelf WithCategory(System.Func`2[T,System.String])
+  Method TSelf WithCategory(System.String)
+  Method TSelf WithLabel(System.Func`2[T,System.String])
+  Method TSelf WithLabel(System.String)
+interface DiagnosticExplorer.IPropertyConfigurator
+  Method DiagnosticExplorer.IPropertyConfigurator AllowSet(Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator Description(System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator Format(System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator WithCategory(System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator WithLabel(System.String)
+interface DiagnosticExplorer.IPropertyConfigurator`2 +  + DiagnosticExplorer.IPropertyConfigurator
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] AsDateOnly()
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] AsJson(Int32)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Error(System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Error(System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Error(System.Func`2[T,System.Boolean], System.Func`2[T,System.String], System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Error(System.Func`2[T,System.Boolean], System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Error(System.Func`2[T,System.Boolean], System.String, System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Format(System.Func`2[TProperty,System.String])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Warn(System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Warn(System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Warn(System.Func`2[T,System.Boolean], System.Func`2[T,System.String], System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Warn(System.Func`2[T,System.Boolean], System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Warn(System.Func`2[T,System.Boolean], System.String, System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithDrillDown(Boolean, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithDrillDownOnly(System.Func`2[T,System.String], System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithDrillDownOnly(System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithDrillDownOnly(System.String, System.Nullable`1[System.Int32])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithExpandedHover(Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithIconSize(DiagnosticExplorer.StatusIconSize)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithJsonHover(Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean], System.Func`2[T,System.String])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithStatus(DiagnosticExplorer.StatusCode, System.Func`2[T,System.Boolean], System.String)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithText(System.Func`2[T,System.String])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] WithText(System.String)
+interface DiagnosticExplorer.ISystemEnvironmentConfigurator
+  Method DiagnosticExplorer.ISystemEnvironmentConfigurator Enabled(Boolean)
+  Method DiagnosticExplorer.ISystemEnvironmentConfigurator WithCategory(System.String)
+  Method DiagnosticExplorer.ISystemEnvironmentConfigurator WithName(System.String)
+interface DiagnosticExplorer.ITraceItem
+  Method System.String get_Message()
+  Method Void set_Message(System.String)
+  Property System.String Message
+interface DiagnosticExplorer.ITypeConfigurator`1
+  Method DiagnosticExplorer.ICategoryScope CreateCategoryScope(System.String)
+  Method DiagnosticExplorer.ICustomPropertyConfigurator`1[T] Custom(System.String, System.Action`1[DiagnosticExplorer.ICustomObjectConfigurator`1[T]])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Property[TProperty](System.Linq.Expressions.Expression`1[System.Func`2[T,TProperty]])
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,TProperty] Property[TProperty](System.String, System.Func`2[T,TProperty])
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] ExcludeAll()
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] Exclude[TProperty](System.Linq.Expressions.Expression`1[System.Func`2[T,TProperty]])
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] IncludeAll()
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] Include[TProperty](System.Linq.Expressions.Expression`1[System.Func`2[T,TProperty]])
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] Route(System.Func`2[T,System.String], DiagnosticExplorer.Logging.LoggerNameMatchMode, System.Action`1[DiagnosticExplorer.DrillDownEventRoute])
+  Method DiagnosticExplorer.ITypeConfigurator`1[T] Route(System.String, DiagnosticExplorer.Logging.LoggerNameMatchMode, System.Action`1[DiagnosticExplorer.DrillDownEventRoute])
+struct DiagnosticExplorer.Log4Net.AppendResult
+  Constructor Void .ctor(Boolean)
+  Constructor Void .ctor(Boolean, System.String)
+  Property Boolean Success
+  Property System.String Message
+class DiagnosticExplorer.Log4Net.AppenderProxy : DiagnosticExplorer.Log4Net.AppenderProxyBase
+  Constructor Void .ctor(log4net.Appender.IAppender, System.TimeSpan)
+  Method Boolean TryAppend(log4net.Core.LoggingEvent)
+  Method Boolean TryAppend(log4net.Core.LoggingEvent[])
+  Method System.String get_Name()
+  Property System.String Name
+  Property log4net.Appender.AppenderSkeleton Appender
+  Property log4net.Appender.IAppender RawAppender
+abstract class DiagnosticExplorer.Log4Net.AppenderProxyBase
+  Constructor Void .ctor(System.TimeSpan)
+  Constructor Void .ctor(System.TimeSpan, System.TimeProvider)
+  Field System.TimeSpan _timeout
+  Method Boolean DoAppend(System.Func`1[DiagnosticExplorer.Log4Net.AppendResult])
+  Method Boolean get_IsInError()
+  Method System.Nullable`1[System.DateTime] get_LastError()
+  Method System.Nullable`1[System.DateTime] get_LastMessageSent()
+  Method System.String get_LastErrorMessage()
+  Method System.String get_StatusMessage()
+  Method Void Reactivate()
+  Method Void set_LastError(System.Nullable`1[System.DateTime])
+  Method Void set_LastErrorMessage(System.String)
+  Method Void set_LastMessageSent(System.Nullable`1[System.DateTime])
+  Property Boolean IsInError
+  Property DiagnosticExplorer.RateCounter Errors
+  Property DiagnosticExplorer.RateCounter MessagesSent
+  Property System.Nullable`1[System.DateTime] LastError
+  Property System.Nullable`1[System.DateTime] LastMessageSent
+  Property System.String LastErrorMessage
+  Property System.String StatusMessage
+class DiagnosticExplorer.Log4Net.AppenderProxyErrorHandler + log4net.Core.IErrorHandler
+  Constructor Void .ctor()
+  Method Boolean get_HasError()
+  Method System.String get_Message()
+  Method Void Disable()
+  Method Void EnableForCurrentThread()
+  Method Void Error(System.String)
+  Method Void Error(System.String, System.Exception)
+  Method Void Error(System.String, System.Exception, log4net.Core.ErrorCode)
+  Property Boolean HasError
+  Property System.String Message
+class DiagnosticExplorer.Log4Net.AsyncFallbackAppender : DiagnosticExplorer.Log4Net.FallbackAppender + System.IDisposable + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IAppenderAttachable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method System.Nullable`1[System.Int32] get_CurrentQueueSize()
+  Method Void ActivateOptions()
+  Method Void AddAppender(log4net.Appender.IAppender)
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void Dispose()
+  Method Void Dispose(Boolean)
+  Method Void Finalize()
+  Method Void OnClose()
+  Property DiagnosticExplorer.Log4Net.BufferOverflowMode Overflow
+  Property Int32 MaxQueueSize
+  Property System.Nullable`1[System.Int32] CurrentQueueSize
+  Property log4net.Core.FixFlags Fix
+class DiagnosticExplorer.Log4Net.AsyncForwardingAppender : DiagnosticExplorer.Log4Net.ForwardingAppender + System.IDisposable + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IAppenderAttachable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method System.Nullable`1[System.Int32] get_CurrentQueueSize()
+  Method Void ActivateOptions()
+  Method Void AddAppender(log4net.Appender.IAppender)
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void Dispose()
+  Method Void Dispose(Boolean)
+  Method Void Finalize()
+  Method Void OnClose()
+  Property DiagnosticExplorer.Log4Net.BufferOverflowMode Overflow
+  Property Int32 MaxQueueSize
+  Property System.Nullable`1[System.Int32] CurrentQueueSize
+  Property log4net.Core.FixFlags Fix
+sealed class DiagnosticExplorer.Log4Net.AsyncProcessor + System.IDisposable
+  Constructor Void .ctor(DiagnosticExplorer.Log4Net.BufferOverflowMode, Int32, System.Action`1[log4net.Core.LoggingEvent])
+  Method Int32 get_QueueSize()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void Close()
+  Method Void Dispose()
+  Method Void Start()
+  Property Int32 QueueSize
+  Property log4net.Core.FixFlags Fix
+class DiagnosticExplorer.Log4Net.AsyncSmtpAppender : DiagnosticExplorer.Log4Net.SmtpAppender + System.IDisposable + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method System.Nullable`1[System.Int32] get_CurrentQueueSize()
+  Method Void ActivateOptions()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void Dispose()
+  Method Void Dispose(Boolean)
+  Method Void Finalize()
+  Method Void OnClose()
+  Property DiagnosticExplorer.Log4Net.BufferOverflowMode Overflow
+  Property Int32 MaxQueueSize
+  Property System.Nullable`1[System.Int32] CurrentQueueSize
+  Property log4net.Core.FixFlags Fix
+enum DiagnosticExplorer.Log4Net.BufferOverflowMode + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.Log4Net.BufferOverflowMode Block
+  Field DiagnosticExplorer.Log4Net.BufferOverflowMode Discard
+  Field Int32 value__
+class DiagnosticExplorer.Log4Net.DiagnosticAppender : log4net.Appender.AppenderSkeleton + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Property Boolean ExcludeAlreadyLogged
+  Property System.String SinkCategory
+  Property System.String SinkName
+class DiagnosticExplorer.Log4Net.DiagnosticRetroAppender : log4net.Appender.AppenderSkeleton + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.TimeProvider)
+  Method Void ActivateOptions()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void OnClose()
+  Method Void SetLoggingAction(System.Action`1[DiagnosticExplorer.DiagnosticMsg])
+  Property DiagnosticExplorer.RateCounter EventsIn
+  Property System.String Environment
+class DiagnosticExplorer.Log4Net.FallbackAppender : DiagnosticExplorer.Log4Net.ForwardingAppenderBase + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IAppenderAttachable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void PerformAppend(log4net.Core.LoggingEvent)
+  Method Void PerformAppend(log4net.Core.LoggingEvent[])
+class DiagnosticExplorer.Log4Net.ForwardingAppender : DiagnosticExplorer.Log4Net.ForwardingAppenderBase + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IAppenderAttachable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void Append(log4net.Core.LoggingEvent[])
+  Method Void PerformAppend(DiagnosticExplorer.Log4Net.AppenderProxy, log4net.Core.LoggingEvent)
+  Method Void PerformAppend(log4net.Core.LoggingEvent)
+  Method Void PerformAppend(log4net.Core.LoggingEvent[])
+abstract class DiagnosticExplorer.Log4Net.ForwardingAppenderBase : log4net.Appender.ForwardingAppender + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IAppenderAttachable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Field System.Object _lock
+  Method System.String get_Type()
+  Method Void ActivateOptions()
+  Method Void AddAppender(log4net.Appender.IAppender)
+  Method Void LogLogError(System.Type, System.String, System.Exception)
+  Method Void OnClose()
+  Method Void RemoveAllAppenders()
+  Method log4net.Appender.IAppender RemoveAppender(System.String)
+  Method log4net.Appender.IAppender RemoveAppender(log4net.Appender.IAppender)
+  Property DiagnosticExplorer.RateCounter EventsErrored
+  Property DiagnosticExplorer.RateCounter EventsIn
+  Property DiagnosticExplorer.RateCounter EventsOut
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Log4Net.AppenderProxy] Proxies
+  Property System.String Type
+  Property System.TimeSpan FailTimeout
+static class DiagnosticExplorer.Log4Net.LogLevelMap
+  Method Int32 ToMicrosoftOrdinal(Int32)
+  Method Int32 ToMicrosoftOrdinal(log4net.Core.Level)
+class DiagnosticExplorer.Log4Net.LoggerNotFoundFilter : log4net.Filter.FilterSkeleton + log4net.Core.IOptionHandler + log4net.Filter.IFilter
+  Constructor Void .ctor()
+  Method log4net.Filter.FilterDecision Decide(log4net.Core.LoggingEvent)
+static class DiagnosticExplorer.Log4Net.LoggingRepositoryExtensions
+  Method Void ConfigureDiagnosticExplorer(log4net.Repository.ILoggerRepository)
+class DiagnosticExplorer.Log4Net.MultiErrorHandler + log4net.Core.IErrorHandler
+  Constructor Void .ctor()
+  Method Void AddHandler(log4net.Core.IErrorHandler)
+  Method Void Error(System.String)
+  Method Void Error(System.String, System.Exception)
+  Method Void Error(System.String, System.Exception, log4net.Core.ErrorCode)
+  Method Void SetErrorHandler(log4net.Appender.AppenderSkeleton, DiagnosticExplorer.Log4Net.AppenderProxyErrorHandler)
+class DiagnosticExplorer.Log4Net.RoutingDiagnosticAppender : log4net.Appender.AppenderSkeleton + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Constructor Void .ctor(DiagnosticExplorer.Logging.LogEventStore)
+  Method Void ActivateOptions()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void OnClose()
+  Property DiagnosticExplorer.Logging.EventSinkRouteOptions RoutingOptions
+  Property System.String ConfigurationFile
+  Property System.String ConfigurationSection
+class DiagnosticExplorer.Log4Net.SmtpAppender : log4net.Appender.AppenderSkeleton + log4net.Appender.IAppender + log4net.Appender.IBulkAppender + log4net.Appender.IFlushable + log4net.Core.IOptionHandler
+  Constructor Void .ctor()
+  Method Boolean get_RequiresLayout()
+  Method Void ActivateOptions()
+  Method Void Append(log4net.Core.LoggingEvent)
+  Method Void OnClose()
+  Method Void PerformSend(log4net.Core.LoggingEvent)
+  Method Void SendToProxies(System.String, System.String)
+  Property Boolean EnableSsl
+  Property Boolean RequiresLayout
+  Property DiagnosticExplorer.RateCounter EventsErrored
+  Property DiagnosticExplorer.RateCounter EventsIn
+  Property DiagnosticExplorer.RateCounter EventsOut
+  Property Int32 Port
+  Property SmtpAuthentication Authentication
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Log4Net.SmtpAppenderProxy] Proxies
+  Property System.Net.Mail.MailPriority Priority
+  Property System.String From
+  Property System.String Password
+  Property System.String SmtpHost
+  Property System.String To
+  Property System.String Username
+  Property System.TimeSpan FailTimeout
+  Property log4net.Layout.ILayout Subject
+class DiagnosticExplorer.Log4Net.SmtpAppenderProxy : DiagnosticExplorer.Log4Net.AppenderProxyBase
+  Constructor Void .ctor(DiagnosticExplorer.Log4Net.SmtpAppender, System.String, System.TimeSpan)
+  Method Boolean TrySend(System.Net.Mail.MailMessage)
+  Property System.String SmtpHost
+static class DiagnosticExplorer.Log4Net.SystemDateTime
+  Property System.Func`1[System.DateTime] Now
+  Property System.Func`1[System.DateTime] UtcNow
+sealed class DiagnosticExplorer.Logging.EventSinkDestination
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.RouteValue SinkCategory
+  Property DiagnosticExplorer.Logging.RouteValue SinkName
+sealed class DiagnosticExplorer.Logging.EventSinkDestinationConverter : System.ComponentModel.TypeConverter
+  Constructor Void .ctor()
+  Method Boolean CanConvertFrom(System.ComponentModel.ITypeDescriptorContext, System.Type)
+  Method System.Object ConvertFrom(System.ComponentModel.ITypeDescriptorContext, System.Globalization.CultureInfo, System.Object)
+sealed class DiagnosticExplorer.Logging.EventSinkLogEvent
+  Constructor Void .ctor(System.String, Microsoft.Extensions.Logging.LogLevel, System.String, System.String, Microsoft.Extensions.Logging.EventId, System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.Object])
+  Property Microsoft.Extensions.Logging.EventId EventId
+  Property Microsoft.Extensions.Logging.LogLevel Level
+  Property System.Collections.Generic.IReadOnlyDictionary`2[System.String,System.Object] Properties
+  Property System.String Category
+  Property System.String Detail
+  Property System.String Message
+sealed class DiagnosticExplorer.Logging.EventSinkRoute
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.Logging.EventSinkRoute AtLeast(Microsoft.Extensions.Logging.LogLevel)
+  Method DiagnosticExplorer.Logging.EventSinkRoute AtMost(Microsoft.Extensions.Logging.LogLevel)
+  Method DiagnosticExplorer.Logging.EventSinkRoute StopAfterMatch(Boolean)
+  Method DiagnosticExplorer.Logging.EventSinkRoute To(DiagnosticExplorer.Logging.RouteValue, DiagnosticExplorer.Logging.RouteValue)
+  Method DiagnosticExplorer.Logging.EventSinkRoute To(System.String, System.String)
+  Property Boolean StopProcessing
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Logging.EventSinkDestination] Destinations
+  Property System.Nullable`1[Microsoft.Extensions.Logging.LogLevel] MaxLevel
+  Property System.Nullable`1[Microsoft.Extensions.Logging.LogLevel] MinLevel
+  Property System.String CategoryPattern
+enum DiagnosticExplorer.Logging.EventSinkRouteMatchMode + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.Logging.EventSinkRouteMatchMode AllMatches
+  Field DiagnosticExplorer.Logging.EventSinkRouteMatchMode FirstMatch
+  Field DiagnosticExplorer.Logging.EventSinkRouteMatchMode MostSpecific
+  Field Int32 value__
+sealed class DiagnosticExplorer.Logging.EventSinkRouteOptions
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.Logging.EventSinkRouteOptions Route(System.String, System.Action`1[DiagnosticExplorer.Logging.EventSinkRoute])
+  Method DiagnosticExplorer.Logging.EventSinkRouteOptions UseMatchMode(DiagnosticExplorer.Logging.EventSinkRouteMatchMode)
+  Property DiagnosticExplorer.Logging.EventSinkRouteMatchMode MatchMode
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Logging.EventSinkRoute] Routes
+sealed class DiagnosticExplorer.Logging.EventSinkRouter + System.IDisposable
+  Constructor Void .ctor(DiagnosticExplorer.Logging.EventSinkRouteOptions, DiagnosticExplorer.Logging.LogEventStore)
+  Method Boolean IsEnabled(System.String, Microsoft.Extensions.Logging.LogLevel)
+  Method DiagnosticExplorer.Logging.LogEventStore get_EventStore()
+  Method Int32 Route(DiagnosticExplorer.Logging.EventSinkLogEvent)
+  Method Void Dispose()
+  Method Void Reconfigure(DiagnosticExplorer.Logging.EventSinkRouteOptions)
+  Property DiagnosticExplorer.Logging.LogEventStore EventStore
+sealed class DiagnosticExplorer.Logging.LogEventRetentionOptions
+  Constructor Void .ctor()
+  Field Double DefaultMaxAgeMinutes
+  Field Int32 DefaultMaxEvents
+  Method DiagnosticExplorer.Logging.LogEventRetentionOptions WithMaxAge(System.TimeSpan)
+  Method DiagnosticExplorer.Logging.LogEventRetentionOptions WithMaxEvents(Int32)
+  Property Double MaxAgeMinutes
+  Property Int32 MaxEvents
+sealed class DiagnosticExplorer.Logging.LogEventStore
+  Constructor Void .ctor(DiagnosticExplorer.Logging.LogEventRetentionOptions, System.String, System.TimeProvider)
+  Field Int32 MaxDetailLength
+  Field Int32 MaxMessageLength
+  Method DiagnosticExplorer.Logging.LogStreamInitialization CreateInitialization()
+  Method Int64 Publish(DiagnosticExplorer.Logging.EventSinkLogEvent)
+  Method LogEventStoreSubscription CreateSubscription(System.Nullable`1[System.Int32])
+  Method Void Configure(DiagnosticExplorer.Logging.LogEventRetentionOptions, DiagnosticExplorer.Logging.LogStreamRoutingConfiguration)
+  Method Void ConfigureRouting(DiagnosticExplorer.Logging.LogStreamRoutingConfiguration)
+  NestedType DiagnosticExplorer.Logging.LogEventStore+LogEventStoreSubscription
+  Property System.String StreamId
+sealed class DiagnosticExplorer.Logging.LogEventStore+LogEventStoreSubscription + System.IDisposable
+  Method System.Threading.Channels.ChannelReader`1[DiagnosticExplorer.Logging.LogStreamEvent] get_Events()
+  Method Void Dispose()
+  Property DiagnosticExplorer.Logging.LogStreamInitialization Initialization
+  Property DiagnosticExplorer.Logging.SubscriptionEndReason EndReason
+  Property System.Threading.Channels.ChannelReader`1[DiagnosticExplorer.Logging.LogStreamEvent] Events
+sealed class DiagnosticExplorer.Logging.LogStreamEvent
+  Constructor Void .ctor()
+  Property Int32 EventId
+  Property Int32 Level
+  Property Int64 Sequence
+  Property System.DateTime TimestampUtc
+  Property System.String Detail
+  Property System.String EventName
+  Property System.String LoggerCategory
+  Property System.String Message
+  Property System.String StreamId
+sealed class DiagnosticExplorer.Logging.LogStreamInitialization
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.LogStreamEvent[] ReplayEvents
+  Property DiagnosticExplorer.Logging.LogStreamRoutingConfiguration Routing
+  Property Double MaxAgeMinutes
+  Property Int32 MaxEvents
+  Property Int64 HighWatermark
+  Property System.String StreamId
+sealed class DiagnosticExplorer.Logging.LogStreamRoute
+  Constructor Void .ctor()
+  Property Boolean StopProcessing
+  Property DiagnosticExplorer.Logging.LoggerNameMatchMode LoggerNameMatchMode
+  Property Int32 Order
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Logging.LogStreamRouteDestination] Destinations
+  Property System.Nullable`1[System.Int32] MaxLevel
+  Property System.Nullable`1[System.Int32] MinLevel
+  Property System.String LoggerName
+sealed class DiagnosticExplorer.Logging.LogStreamRouteDestination
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.LogStreamRouteValue Category
+  Property DiagnosticExplorer.Logging.LogStreamRouteValue Name
+sealed class DiagnosticExplorer.Logging.LogStreamRouteValue
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.RouteValueSource Source
+  Property System.String Value
+sealed class DiagnosticExplorer.Logging.LogStreamRoutingConfiguration
+  Constructor Void .ctor()
+  Property DiagnosticExplorer.Logging.EventSinkRouteMatchMode MatchMode
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Logging.LogStreamRoute] Routes
+static class DiagnosticExplorer.Logging.LogStreamRoutingConfigurationExtensions
+  Method DiagnosticExplorer.Logging.LogStreamRoutingConfiguration Clone(DiagnosticExplorer.Logging.LogStreamRoutingConfiguration)
+  Method DiagnosticExplorer.Logging.LogStreamRoutingConfiguration CreateSnapshot(DiagnosticExplorer.Logging.EventSinkRouteOptions)
+enum DiagnosticExplorer.Logging.LoggerNameMatchMode + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.Logging.LoggerNameMatchMode Contains
+  Field DiagnosticExplorer.Logging.LoggerNameMatchMode Exact
+  Field DiagnosticExplorer.Logging.LoggerNameMatchMode Prefix
+  Field DiagnosticExplorer.Logging.LoggerNameMatchMode Wildcard
+  Field Int32 value__
+sealed class DiagnosticExplorer.Logging.RouteValue
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.Logging.RouteValue Fixed(System.String)
+  Method DiagnosticExplorer.Logging.RouteValue FromString(System.String)
+  Method DiagnosticExplorer.Logging.RouteValue get_LoggerSuffix()
+  Method DiagnosticExplorer.Logging.RouteValue op_Implicit(System.String)
+  Property DiagnosticExplorer.Logging.RouteValue LoggerSuffix
+  Property DiagnosticExplorer.Logging.RouteValueSource Source
+  Property System.String Value
+sealed class DiagnosticExplorer.Logging.RouteValueConverter : System.ComponentModel.TypeConverter
+  Constructor Void .ctor()
+  Method Boolean CanConvertFrom(System.ComponentModel.ITypeDescriptorContext, System.Type)
+  Method System.Object ConvertFrom(System.ComponentModel.ITypeDescriptorContext, System.Globalization.CultureInfo, System.Object)
+enum DiagnosticExplorer.Logging.RouteValueSource + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.Logging.RouteValueSource Fixed
+  Field DiagnosticExplorer.Logging.RouteValueSource LoggerSuffix
+  Field Int32 value__
+enum DiagnosticExplorer.Logging.SubscriptionEndReason + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.Logging.SubscriptionEndReason Disposed
+  Field DiagnosticExplorer.Logging.SubscriptionEndReason Overrun
+  Field DiagnosticExplorer.Logging.SubscriptionEndReason Superseded
+  Field Int32 value__
+class DiagnosticExplorer.Operation
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.Reflection.MethodInfo)
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.OperationParameter] Parameters
+  Property System.String Description
+  Property System.String ReturnType
+  Property System.String Signature
+class DiagnosticExplorer.OperationParameter
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String, System.String)
+  Property System.String Name
+  Property System.String Type
+class DiagnosticExplorer.OperationResponse
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.OperationResponse Error(System.String)
+  Method DiagnosticExplorer.OperationResponse Error(System.String, System.String)
+  Method DiagnosticExplorer.OperationResponse Success()
+  Method DiagnosticExplorer.OperationResponse Success(System.String)
+  Property Boolean IsSuccess
+  Property System.String ErrorDetail
+  Property System.String ErrorMessage
+  Property System.String Result
+class DiagnosticExplorer.OperationSet
+  Constructor Void .ctor()
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Operation] Operations
+  Property System.String Id
+class DiagnosticExplorer.Property
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Constructor Void .ctor(System.String, System.String, System.String)
+  Method System.String ToString()
+  Property Boolean CanDrillDown
+  Property Boolean CanExpandedHover
+  Property Boolean CanJsonHover
+  Property Boolean CanSet
+  Property Boolean DrillDownIconOnly
+  Property Boolean IsJson
+  Property Boolean NoTruncate
+  Property DiagnosticExplorer.PropertyValueKind ValueKind
+  Property DiagnosticExplorer.StatusIconSize StatusIconSize
+  Property Int32 Width
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.PropertyAlert] Alerts
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.PropertyStatus] Statuses
+  Property System.String Description
+  Property System.String DrillDownText
+  Property System.String Name
+  Property System.String OperationSet
+  Property System.String Value
+class DiagnosticExplorer.PropertyAlert
+  Constructor Void .ctor()
+  Constructor Void .ctor(DiagnosticExplorer.PropertyAlertSeverity, System.String)
+  Constructor Void .ctor(DiagnosticExplorer.PropertyAlertSeverity, System.String, System.String)
+  Property DiagnosticExplorer.PropertyAlertSeverity Severity
+  Property System.String Category
+  Property System.String Message
+enum DiagnosticExplorer.PropertyAlertSeverity + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.PropertyAlertSeverity Error
+  Field DiagnosticExplorer.PropertyAlertSeverity None
+  Field DiagnosticExplorer.PropertyAlertSeverity Warning
+  Field Int32 value__
+class DiagnosticExplorer.PropertyAttribute : DiagnosticExplorer.DiagnosticPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Constructor Void .ctor(System.String, System.String, System.String)
+class DiagnosticExplorer.PropertyBag
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Method DiagnosticExplorer.Category FindOrCreateCategory(System.String)
+  Method DiagnosticExplorer.Property GetProperty(System.String, System.String)
+  Method Void AddProperty(DiagnosticExplorer.Property, System.String)
+  Property Boolean CanDrillDown
+  Property System.Collections.Generic.List`1[DiagnosticExplorer.Category] Categories
+  Property System.String Category
+  Property System.String Name
+  Property System.String OperationSet
+class DiagnosticExplorer.PropertyBagNotFoundException : System.Exception + System.Runtime.Serialization.ISerializable
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+static class DiagnosticExplorer.PropertyExtensions
+  Method DiagnosticExplorer.Property FindByName(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.Property], System.String)
+class DiagnosticExplorer.PropertyStatus
+  Constructor Void .ctor()
+  Constructor Void .ctor(DiagnosticExplorer.StatusCode, System.String)
+  Property DiagnosticExplorer.StatusCode Status
+  Property System.String Text
+enum DiagnosticExplorer.PropertyValueKind + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.PropertyValueKind Boolean
+  Field DiagnosticExplorer.PropertyValueKind DateTime
+  Field DiagnosticExplorer.PropertyValueKind Duration
+  Field DiagnosticExplorer.PropertyValueKind Enumeration
+  Field DiagnosticExplorer.PropertyValueKind NegativeNumber
+  Field DiagnosticExplorer.PropertyValueKind Null
+  Field DiagnosticExplorer.PropertyValueKind Number
+  Field DiagnosticExplorer.PropertyValueKind Object
+  Field DiagnosticExplorer.PropertyValueKind PositiveNumber
+  Field DiagnosticExplorer.PropertyValueKind Text
+  Field DiagnosticExplorer.PropertyValueKind Unspecified
+  Field DiagnosticExplorer.PropertyValueKind ZeroNumber
+  Field Int32 value__
+class DiagnosticExplorer.RateCounter
+  Constructor Void .ctor(Int32)
+  Constructor Void .ctor(Int32, System.TimeProvider)
+  Event System.EventHandler`1[DiagnosticExplorer.RateSampleEventArgs] SampleCollected
+  Method Double get_Rate()
+  Method Int32[] GetRates(Int32)
+  Method Int32[] GetRates(Int32, Int32, Int32[])
+  Method UInt64 get_Total()
+  Method Void Register(Int32)
+  Property Double Rate
+  Property UInt64 Total
+class DiagnosticExplorer.RatePropertyAttribute : DiagnosticExplorer.DiagnosticPropertyAttribute
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.String)
+  Property Boolean ExposeRate
+  Property Boolean ExposeTotal
+static class DiagnosticExplorer.RatePropertyConfiguratorExtensions
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,DiagnosticExplorer.RateCounter] ShowRate[T](DiagnosticExplorer.IPropertyConfigurator`2[T,DiagnosticExplorer.RateCounter], Boolean)
+  Method DiagnosticExplorer.IPropertyConfigurator`2[T,DiagnosticExplorer.RateCounter] ShowTotal[T](DiagnosticExplorer.IPropertyConfigurator`2[T,DiagnosticExplorer.RateCounter], Boolean)
+class DiagnosticExplorer.RateSampleEventArgs : System.EventArgs
+  Constructor Void .ctor(Double, Int32[])
+  Property Double Rate
+  Property Int32[] Samples
+class DiagnosticExplorer.RegisteredObject
+  Constructor Void .ctor(System.Object, System.String, System.String)
+  Method System.Object get_Object()
+  Property System.Object Object
+  Property System.String BagCategory
+  Property System.String BagName
+static class DiagnosticExplorer.RegisteredObjectExtensions
+  Method DiagnosticExplorer.RegisteredObject FindByCategoryAndName(System.Collections.Generic.IEnumerable`1[DiagnosticExplorer.RegisteredObject], System.String, System.String)
+class DiagnosticExplorer.Registration
+  Constructor Void .ctor()
+  Method System.String ToString()
+  Property Int32 ProcessId
+  Property System.String InstanceId
+  Property System.String MachineName
+  Property System.String ProcessName
+  Property System.String Uri
+  Property System.String UserDomain
+  Property System.String UserName
+class DiagnosticExplorer.RegistrationResponse
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.TimeSpan)
+  Method System.TimeSpan get_RenewTime()
+  Property Int32 RenewTimeSeconds
+  Property System.TimeSpan RenewTime
+class DiagnosticExplorer.RpcResult
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.RpcResult Fail(System.String, System.Exception)
+  Method DiagnosticExplorer.RpcResult Fail(System.String, System.String, System.String)
+  Method DiagnosticExplorer.RpcResult Success(System.String)
+  Property Boolean IsSuccess
+  Property System.String Detail
+  Property System.String Message
+  Property System.String RequestId
+class DiagnosticExplorer.RpcResult`1 : DiagnosticExplorer.RpcResult
+  Constructor Void .ctor()
+  Method DiagnosticExplorer.RpcResult`1[T] Fail(System.String, System.Exception)
+  Method DiagnosticExplorer.RpcResult`1[T] Fail(System.String, System.String, System.String)
+  Method DiagnosticExplorer.RpcResult`1[T] Success(System.String, T)
+  Method DiagnosticExplorer.RpcResult`1[T] Success(T)
+  Property T Response
+enum DiagnosticExplorer.StatusCode + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.StatusCode Active
+  Field DiagnosticExplorer.StatusCode Alert
+  Field DiagnosticExplorer.StatusCode Danger
+  Field DiagnosticExplorer.StatusCode Disabled
+  Field DiagnosticExplorer.StatusCode Error
+  Field DiagnosticExplorer.StatusCode Inactive
+  Field DiagnosticExplorer.StatusCode Paused
+  Field DiagnosticExplorer.StatusCode Pending
+  Field DiagnosticExplorer.StatusCode Running
+  Field DiagnosticExplorer.StatusCode Stopped
+  Field DiagnosticExplorer.StatusCode Success
+  Field DiagnosticExplorer.StatusCode Warning
+  Field Int32 value__
+enum DiagnosticExplorer.StatusIconSize + System.IComparable + System.IConvertible + System.IFormattable + System.ISpanFormattable
+  Field DiagnosticExplorer.StatusIconSize Large
+  Field DiagnosticExplorer.StatusIconSize Medium
+  Field DiagnosticExplorer.StatusIconSize Small
+  Field Int32 value__
+sealed class DiagnosticExplorer.SystemEnvironmentOptions + DiagnosticExplorer.ISystemEnvironmentConfigurator
+  Constructor Void .ctor()
+  Property Boolean IsEnabled
+  Property System.String Category
+  Property System.String Name
+class DiagnosticExplorer.SystemEvent
+  Constructor Void .ctor()
+  Constructor Void .ctor(System.TimeProvider)
+  Method System.String ToString()
+  Property Int32 Level
+  Property Int64 Id
+  Property System.DateTime Date
+  Property System.String Detail
+  Property System.String Message
+  Property System.String SinkCategory
+  Property System.String SinkName
+class DiagnosticExplorer.SystemEventArgs : System.EventArgs
+  Constructor Void .ctor(DiagnosticExplorer.EventSeverity, System.String, System.Exception)
+  Constructor Void .ctor(DiagnosticExplorer.EventSeverity, System.String, System.String)
+  Constructor Void .ctor(DiagnosticExplorer.EventSeverity, System.String, System.String, System.Exception)
+  Property DiagnosticExplorer.EventSeverity Severity
+  Property System.Exception Exception
+  Property System.String Message
+  Property System.String Source
+sealed class DiagnosticExplorer.SystemEventHandler : System.MulticastDelegate + System.ICloneable + System.Runtime.Serialization.ISerializable
+  Constructor Void .ctor(System.Object, IntPtr)
+  Method System.IAsyncResult BeginInvoke(System.Object, DiagnosticExplorer.SystemEventArgs, System.AsyncCallback, System.Object)
+  Method Void EndInvoke(System.IAsyncResult)
+  Method Void Invoke(System.Object, DiagnosticExplorer.SystemEventArgs)
+sealed class DiagnosticExplorer.TraceScope + System.IDisposable
+  Constructor Void .ctor(System.Action`1[System.String], Boolean, System.String)
+  Constructor Void .ctor(System.Action`1[System.String], System.String)
+  Constructor Void .ctor(System.String)
+  Constructor Void .ctor(System.String, System.Action`1[System.String])
+  Constructor Void .ctor(System.String, System.Action`1[System.String], Boolean)
+  Constructor Void .ctor(System.TimeProvider, System.String, System.Action`1[System.String], Boolean)
+  Method DiagnosticExplorer.ITraceItem Trace(System.Diagnostics.StackTrace)
+  Method DiagnosticExplorer.ITraceItem Trace(System.Object)
+  Method DiagnosticExplorer.ITraceItem Trace(System.String)
+  Method DiagnosticExplorer.TraceScope get_Current()
+  Method System.String ToString()
+  Method System.TimeSpan get_Age()
+  Method Void Dispose()
+  Method Void SetTraceAction(Int32, System.Action`1[System.String])
+  Method Void SetTraceAction(System.Action`1[System.String])
+  Method Void StartAutoTraceTimer(System.TimeSpan)
+  Method Void ToString(System.CodeDom.Compiler.IndentedTextWriter, System.DateTime, System.DateTime ByRef, Int32)
+  Method Void TraceIf(Boolean, System.Object)
+  Method Void TraceIf(Boolean, System.String)
+  Property Boolean IsHidden
+  Property DiagnosticExplorer.TraceScope Current
+  Property System.Nullable`1[System.TimeSpan] SuppressDetailThreshold
+  Property System.String Name
+  Property System.TimeSpan Age
+static class DiagnosticExplorer.Util.AttributeUtil
+  Method T GetAttribute[T](System.Reflection.MethodInfo)
+  Method T GetAttribute[T](System.Reflection.PropertyInfo)
+  Method T GetAttribute[T](System.Type)
+class DiagnosticExplorer.Util.JsonEnumConverter`1 : 
+  Constructor Void .ctor()
+  Method T Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions)
+  Method Void Write(System.Text.Json.Utf8JsonWriter, T, System.Text.Json.JsonSerializerOptions)
+class DiagnosticExplorer.Util.JsonTimeSpanConverter : System.Text.Json.Serialization.JsonConverter`1[[System.TimeSpan, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
+  Constructor Void .ctor()
+  Method System.TimeSpan Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions)
+  Method Void Write(System.Text.Json.Utf8JsonWriter, System.TimeSpan, System.Text.Json.JsonSerializerOptions)
+class DiagnosticExplorer.Util.WeakReferenceHash`1
+  Constructor Void .ctor()
+  Method Boolean ContainsName(System.String)
+  Method System.Collections.Generic.List`1[T] GetItems()
+  Method T GetItem(System.String, System.Func`1[T])
+  Method Void Add(System.String, T)
+  Method Void Remove(System.String)

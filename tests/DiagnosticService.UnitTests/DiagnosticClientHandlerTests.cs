@@ -82,6 +82,95 @@ public class DiagnosticClientHandlerTests
     }
 
     /// <summary>
+    ///     A set or an operation that the agent never answers ends on the OPERATION ceiling, as a
+    ///     timeout (D8). The two ceilings differ by orders of magnitude here, so a swapped ceiling
+    ///     is a failed wait rather than a two-minute hang.
+    /// </summary>
+    [Theory]
+    [InlineData("SetProperty")]
+    [InlineData("ExecuteOperation")]
+    public async Task Operations_WhenTheAgentNeverAnswers_TimeOutOnTheOperationCeiling(string operation)
+    {
+        var client = Substitute.For<IDiagnosticHubClient>();
+        client
+            .SetProperty(
+                Arg.Any<string>(),
+                Arg.Any<string[]>(),
+                Arg.Any<string>(),
+                Arg.Any<string>(),
+                Arg.Any<CancellationToken>()
+            )
+            .Returns(call => NeverCompletesOperation(call.Arg<CancellationToken>()));
+        client
+            .ExecuteOperation(
+                Arg.Any<string>(),
+                Arg.Any<string[]>(),
+                Arg.Any<string>(),
+                Arg.Any<string>(),
+                Arg.Any<string[]>(),
+                Arg.Any<CancellationToken>()
+            )
+            .Returns(call => NeverCompletesOperation(call.Arg<CancellationToken>()));
+        using var handler = new DiagnosticClientHandler(
+            CallerContext(),
+            client,
+            requestTimeout: TimeSpan.FromMinutes(5),
+            operationTimeout: TimeSpan.FromMilliseconds(20)
+        );
+
+        Task<OperationResponse> pending =
+            operation == "SetProperty"
+                ? handler.SetProperty("request-1", [], "Cat|Name", "1")
+                : handler.ExecuteOperation("request-1", [], "Cat|Name", "Run()", []);
+
+        Func<Task> act = () => pending.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
+        await act.Should().ThrowAsync<TimeoutException>().WithMessage(AgentTimeoutMessage);
+    }
+
+    /// <summary>
+    ///     A drill-down is a read: it carries the poll's REQUEST ceiling, not the operation one (D8).
+    /// </summary>
+    [Fact]
+    public async Task GetDrillDown_WhenTheAgentNeverAnswers_TimesOutOnTheRequestCeiling()
+    {
+        var client = Substitute.For<IDiagnosticHubClient>();
+        client
+            .GetDrillDown(Arg.Any<DrillDownRequest>(), Arg.Any<CancellationToken>())
+            .Returns(call =>
+            {
+                TaskCompletionSource<DrillDownResponse> completion = new(
+                    TaskCreationOptions.RunContinuationsAsynchronously
+                );
+                call.Arg<CancellationToken>()
+                    .Register(() => completion.TrySetException(new HubException("Invocation canceled by the server.")));
+                return completion.Task;
+            });
+        using var handler = new DiagnosticClientHandler(
+            CallerContext(),
+            client,
+            requestTimeout: TimeSpan.FromMilliseconds(20),
+            operationTimeout: TimeSpan.FromMinutes(5)
+        );
+
+        Func<Task> act = () =>
+            handler
+                .GetDrillDown(new DrillDownRequest())
+                .WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
+
+        await act.Should().ThrowAsync<TimeoutException>().WithMessage(AgentTimeoutMessage);
+    }
+
+    // The handler's own wording, which tells its ceiling apart from a test-side WaitAsync timeout.
+    private const string AgentTimeoutMessage = "The agent did not answer within*";
+
+    private static Task<OperationResponse> NeverCompletesOperation(CancellationToken token)
+    {
+        TaskCompletionSource<OperationResponse> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        token.Register(() => completion.TrySetException(new HubException("Invocation canceled by the server.")));
+        return completion.Task;
+    }
+
+    /// <summary>
     ///     A real agent fault that lands while the caller's token happens to be cancelled is still
     ///     a fault, and must travel.
     /// </summary>

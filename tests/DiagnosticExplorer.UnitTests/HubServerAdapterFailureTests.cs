@@ -141,12 +141,17 @@ public class HubServerAdapterFailureTests
     {
         HubConnection hub = CreateHubSubstitute();
         List<(string Method, object?[] Args)> sends = [];
+        TaskCompletionSource framesSent = new(TaskCreationOptions.RunContinuationsAsynchronously);
         hub.InvokeCoreAsync(Arg.Any<string>(), Arg.Any<Type>(), Arg.Any<object?[]>(), Arg.Any<CancellationToken>())
             .Returns(callInfo =>
             {
                 lock (sends)
                 {
                     sends.Add((callInfo.ArgAt<string>(0), callInfo.ArgAt<object?[]>(2)));
+                    if (sends.Count(send => send.Method == nameof(IDiagnosticHubServer.StreamLogEvents)) >= 3)
+                    {
+                        framesSent.TrySetResult();
+                    }
                 }
 
                 return Task.FromResult<object?>(null);
@@ -167,7 +172,7 @@ public class HubServerAdapterFailureTests
         using IDisposable adapter = CreateAdapter(hub, store);
         await (Task)AdapterType.GetMethod("SubscribeEvents")!.Invoke(adapter, [])!;
 
-        await WaitUntil(() => SendsOf(sends, nameof(IDiagnosticHubServer.StreamLogEvents)).Count >= 3);
+        await framesSent.Task.WaitAsync(SignalTimeout, TestContext.Current.CancellationToken);
 
         var initializations = SendsOf(sends, nameof(IDiagnosticHubServer.InitializeLogStream));
         initializations.Should().ContainSingle();
@@ -347,16 +352,6 @@ public class HubServerAdapterFailureTests
         lock (sends)
         {
             return [.. sends.Where(send => send.Method == method)];
-        }
-    }
-
-    private static async Task WaitUntil(Func<bool> condition)
-    {
-        var deadline = DateTime.UtcNow.Add(SignalTimeout);
-        while (!condition())
-        {
-            DateTime.UtcNow.Should().BeBefore(deadline, "the adapter should have sent its frames");
-            await Task.Delay(TimeSpan.FromMilliseconds(10), TestContext.Current.CancellationToken);
         }
     }
 

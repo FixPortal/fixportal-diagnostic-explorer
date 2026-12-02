@@ -231,6 +231,72 @@ public sealed class LogEventRelayStoreTests
         store.CreateInitialization().MaxAgeMinutes.Should().Be(LogEventRetentionOptions.DefaultMaxAgeMinutes);
     }
 
+    /// <summary>
+    ///     The hub runs several invocations per connection at once, so appends and re-initializations
+    ///     from different tasks overlap. Each event must be reported as added exactly once and the
+    ///     snapshot must hold every one of them (C5).
+    /// </summary>
+    [Fact]
+    public async Task ConcurrentAppendsAndInitializations_ReportEachEventOnceAndRetainAll()
+    {
+        const int writers = 6;
+        const int perWriter = 500;
+        var store = CreateStore();
+        static LogStreamInitialization Roomy()
+        {
+            // Retention large enough to keep every event this test appends.
+            var initialization = Initialization("stream-1");
+            initialization.MaxEvents = writers * perWriter * 2;
+            return initialization;
+        }
+
+        store.MergeInitialization(Roomy());
+        using ManualResetEventSlim go = new(false);
+
+        Task<int>[] appenders = Enumerable
+            .Range(0, writers)
+            .Select(writer =>
+                Task.Run(
+                    () =>
+                    {
+                        go.Wait();
+                        var added = 0;
+                        for (var index = 0; index < perWriter; index++)
+                        {
+                            added += store.Append([Event("stream-1", writer * perWriter + index + 1)]).Length;
+                        }
+
+                        return added;
+                    },
+                    TestContext.Current.CancellationToken
+                )
+            )
+            .ToArray();
+        Task reinitializer = Task.Run(
+            () =>
+            {
+                go.Wait();
+                for (var index = 0; index < 200; index++)
+                {
+                    store.MergeInitialization(Roomy());
+                }
+            },
+            TestContext.Current.CancellationToken
+        );
+        go.Set();
+
+        int[] counts = await Task.WhenAll(appenders)
+            .WaitAsync(TimeSpan.FromSeconds(60), TestContext.Current.CancellationToken);
+        await reinitializer.WaitAsync(TimeSpan.FromSeconds(60), TestContext.Current.CancellationToken);
+
+        counts.Sum().Should().Be(writers * perWriter);
+        store
+            .CreateInitialization()
+            .ReplayEvents.Select(e => e.Sequence)
+            .Should()
+            .Equal(Enumerable.Range(1, writers * perWriter).Select(sequence => (long)sequence));
+    }
+
     private static LogEventRelayStore CreateStore() => new();
 
     private static LogStreamInitialization Initialization(string streamId, params LogStreamEvent[] replay)

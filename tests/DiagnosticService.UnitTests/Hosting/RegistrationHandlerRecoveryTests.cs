@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
 namespace DiagnosticService.UnitTests.Hosting;
@@ -45,7 +46,15 @@ public sealed class RegistrationHandlerRecoveryTests
             MachineName = "recovery-test-machine",
             InstanceId = "recovery-test-instance",
         };
-        RegistrationHandler handler = new(new Uri(factory.Server.BaseAddress, "/diagnostics").ToString(), registration);
+        // The 5 s back-off between attempts runs on this clock, so the test advances it instead of waiting.
+        FakeTimeProvider clock = new();
+        RegistrationHandler handler = new(
+            new Uri(factory.Server.BaseAddress, "/diagnostics").ToString(),
+            registration,
+            null,
+            null,
+            clock
+        );
 
         try
         {
@@ -57,8 +66,23 @@ public sealed class RegistrationHandlerRecoveryTests
             );
 
             RealtimeManager manager = factory.Services.GetRequiredService<RealtimeManager>();
-            await WaitUntilRegistered(manager, registration.InstanceId!, TestContext.Current.CancellationToken);
+            Task registered = WaitUntilRegistered(
+                manager,
+                registration.InstanceId!,
+                TestContext.Current.CancellationToken
+            );
+            using CancellationTokenSource ceiling = CancellationTokenSource.CreateLinkedTokenSource(
+                TestContext.Current.CancellationToken
+            );
+            ceiling.CancelAfter(TimeSpan.FromSeconds(30));
+            while (!registered.IsCompleted)
+            {
+                ceiling.Token.ThrowIfCancellationRequested();
+                clock.Advance(TimeSpan.FromSeconds(5));
+                await Task.Yield();
+            }
 
+            await registered;
             attemptCount
                 .Value.Should()
                 .BeGreaterThan(1, "the first attempt must have failed before the retry succeeded");

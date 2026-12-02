@@ -16,6 +16,7 @@ public class RetroManager : IHostedService
     private static readonly ILog _log = LogManager.GetLogger(typeof(RetroManager));
 
     private readonly ConcurrentDictionary<string, RetroSearchProcess> _searches = new();
+    private readonly TimeProvider _timeProvider;
 
     // Keep this reusable across starts/stops. No AvailableWaitHandle is used; disposing the
     // gate while another StopAsync is waiting would introduce a second teardown race.
@@ -28,9 +29,10 @@ public class RetroManager : IHostedService
     private Channel<IList<DiagnosticMsg>>? _writeChannel;
     private long _writeQueueSize;
 
-    public RetroManager(IOptions<DiagServiceSettings> config)
+    public RetroManager(IOptions<DiagServiceSettings> config, TimeProvider? timeProvider = null)
     {
         Options = config.Value;
+        _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
     public EventSink RetroEvents { get; } = EventSinkRepo.Default.GetSink("Retro Events", "Retro");
@@ -164,6 +166,9 @@ public class RetroManager : IHostedService
         }
     }
 
+    /// <summary>The pause between write attempts, waited on the injected clock.</summary>
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
+
     private async Task TryLog(IList<DiagnosticMsg> messages, CancellationToken cancel)
     {
         try
@@ -179,7 +184,7 @@ public class RetroManager : IHostedService
                 catch (Exception ex) when (!cancel.IsCancellationRequested)
                 {
                     _log.Error(ex);
-                    await Task.Delay(TimeSpan.FromSeconds(1), cancel);
+                    await Task.Delay(RetryDelay, _timeProvider, cancel);
                 }
             }
         }

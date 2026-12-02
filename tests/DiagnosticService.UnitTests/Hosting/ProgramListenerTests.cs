@@ -22,8 +22,8 @@ public sealed class ProgramListenerTests
     {
         int configuredPort = FreePort();
         int hostPort = FreePort();
-        string spaDirectory = Path.Combine(Path.GetTempPath(), "g9-spa-" + Guid.NewGuid().ToString("N"));
-        string serviceDll = Path.Combine(AppContext.BaseDirectory, "DiagnosticExplorer.Service.dll");
+        string spaDirectory = Path.Join(Path.GetTempPath(), "g9-spa-" + Guid.NewGuid().ToString("N"));
+        string serviceDll = Path.Join(AppContext.BaseDirectory, "DiagnosticExplorer.Service.dll");
         File.Exists(serviceDll).Should().BeTrue("the service is built into the test output");
 
         ProcessStartInfo start = new("dotnet", $"\"{serviceDll}\"")
@@ -92,15 +92,8 @@ public sealed class ProgramListenerTests
 
     private static int FreePort()
     {
-        TcpListener listener = new(IPAddress.Loopback, 0);
+        using TcpListener listener = new(IPAddress.Loopback, 0);
         listener.Start();
-        try
-        {
-            return ((IPEndPoint)listener.LocalEndpoint).Port;
-        }
-        finally
-        {
-            listener.Stop();
-        }
+        return ((IPEndPoint)listener.LocalEndpoint).Port;
     }
 }

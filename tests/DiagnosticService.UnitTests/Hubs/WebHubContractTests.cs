@@ -62,7 +62,7 @@ public sealed class WebHubContractTests
 
     private static JsonElement LoadContract()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "web-hub-contract.json");
+        string path = Path.Join(AppContext.BaseDirectory, "Fixtures", "web-hub-contract.json");
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(path));
         return document.RootElement.Clone();
     }

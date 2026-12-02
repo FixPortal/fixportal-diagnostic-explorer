@@ -29,7 +29,7 @@ public sealed class PublicSurfaceTests
     public void ThePublicSurface_MatchesTheApprovedSnapshot(string library)
     {
         string actual = Describe(LoadLibrary(library));
-        string approvedPath = Path.Combine(AppContext.BaseDirectory, "PublicSurface", library + ".txt");
+        string approvedPath = Path.Join(AppContext.BaseDirectory, "PublicSurface", library + ".txt");
 
         if (Environment.GetEnvironmentVariable("DIAG_UPDATE_PUBLIC_SURFACE") == "1")
         {
@@ -131,5 +131,5 @@ public sealed class PublicSurfaceTests
         };
 
     private static string SourceSnapshotPath(string library, [CallerFilePath] string thisFile = "") =>
-        Path.Combine(Path.GetDirectoryName(thisFile)!, "PublicSurface", library + ".txt");
+        Path.Join(Path.GetDirectoryName(thisFile)!, "PublicSurface", library + ".txt");
 }

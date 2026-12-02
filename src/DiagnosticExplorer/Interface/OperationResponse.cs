@@ -15,6 +15,12 @@ public class OperationResponse
     /// </summary>
     public bool OutcomeUnknown { get; set; }
 
+    /// <summary>
+    ///     Nothing reached the agent (unknown process, not connected), so the request id of an earlier
+    ///     attempt at the same action is unaffected by this answer.
+    /// </summary>
+    public bool NotSent { get; set; }
+
     public static OperationResponse Success()
     {
         return new OperationResponse { IsSuccess = true };

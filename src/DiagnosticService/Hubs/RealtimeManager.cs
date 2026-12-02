@@ -255,13 +255,13 @@ public class RealtimeManager : IHostedService
             var p = GetProcess(request.Id);
             if (p == null)
             {
-                return OperationResponse.Error($"Process {request.Id} not found");
+                return NotSent($"Process {request.Id} not found");
             }
 
             var client = GetSubscription(p)?.DiagnosticClient;
             if (client == null)
             {
-                return OperationResponse.Error($"Process {request.Id} is not connected");
+                return NotSent($"Process {request.Id} is not connected");
             }
 
             return await client.SetProperty(request.RequestId, request.ObjectPaths, request.Path, request.Value);
@@ -285,13 +285,13 @@ public class RealtimeManager : IHostedService
             var p = GetProcess(request.Id);
             if (p == null)
             {
-                return OperationResponse.Error($"Process {request.Id} not found");
+                return NotSent($"Process {request.Id} not found");
             }
 
             var client = GetSubscription(p)?.DiagnosticClient;
             if (client == null)
             {
-                return OperationResponse.Error($"Process {request.Id} is not connected");
+                return NotSent($"Process {request.Id} is not connected");
             }
 
             return await client.ExecuteOperation(
@@ -313,6 +313,15 @@ public class RealtimeManager : IHostedService
             };
         }
     }
+
+    // Refused before anything was sent: the agent never saw the request, so an earlier attempt's id stays valid.
+    private static OperationResponse NotSent(string message) =>
+        new()
+        {
+            IsSuccess = false,
+            ErrorMessage = message,
+            NotSent = true,
+        };
 
     /// <summary>
     ///     Asks a process to render a value one of its diagnostics named.

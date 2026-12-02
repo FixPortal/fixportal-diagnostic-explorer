@@ -8,7 +8,7 @@ import {OperationResponse} from './SetPropertyRequest';
 import {Null} from '../util/Null';
 import {Clipboard} from '@angular/cdk/clipboard';
 import {DrillDownRequest} from './DrillDownRequest';
-import {newRequestId} from '../services/diag-hub.service';
+import {ActionAttempt} from './UnresolvedActions';
 
 export class ExecOperationsModel {
     finished = new Subject<void>();
@@ -18,14 +18,6 @@ export class ExecOperationsModel {
     results = '';
     executing = false;
     executeDate: Null<Date> = null;
-
-    /**
-     * Request ids of attempts whose outcome the operator never saw, by action: the hub call threw, or
-     * the service answered "outcome unknown" (its own timeout, or the agent dropped). The agent may
-     * still be running such an action, so retrying it must reuse its id and join that run; a definitive
-     * answer, or a different action, gets a new id.
-     */
-    private readonly unresolved = new Map<string, string>();
 
     constructor(readonly realtimeModel: RealtimeModel,
                 readonly target: {operationSet: string; getPropertyPath(): string},
@@ -64,7 +56,7 @@ export class ExecOperationsModel {
             return;
         }
 
-        let attempt: { key: string; requestId: string } | undefined;
+        let attempt: ActionAttempt | undefined;
         try {
             this.executing = true;
             this.results = '';
@@ -77,13 +69,13 @@ export class ExecOperationsModel {
             request.operation = operation.signature;
             request.arguments = operation.parameters.map(p => p.value);
 
-            const key = JSON.stringify([request.id, request.objectPaths, request.path, request.operation, request.arguments]);
-            request.requestId = this.unresolved.get(key) ?? newRequestId();
-            attempt = {key, requestId: request.requestId};
+            attempt = this.realtimeModel.unresolvedActions.begin(
+                JSON.stringify([request.id, request.objectPaths, request.path]),
+                JSON.stringify(['exec', request.operation, request.arguments]));
+            request.requestId = attempt.requestId;
 
             const result: OperationResponse = await this.realtimeModel.hubService.executeOperation(request);
-            if (result.outcomeUnknown) this.unresolved.set(key, request.requestId);
-            else this.unresolved.delete(key);
+            this.realtimeModel.unresolvedActions.answered(attempt, result);
 
             if (result.isSuccess) {
                 this.results = result.result ?? 'Success';
@@ -91,7 +83,7 @@ export class ExecOperationsModel {
                 this.results = result.errorMessage;
         } catch (err) {
             console.log(err);
-            if (attempt) this.unresolved.set(attempt.key, attempt.requestId);
+            if (attempt) this.realtimeModel.unresolvedActions.threw(attempt);
             this.results = getErrorMessage(err);
         } finally {
             this.executing = false;

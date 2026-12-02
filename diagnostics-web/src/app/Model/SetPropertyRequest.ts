@@ -18,4 +18,6 @@ export class OperationResponse {
     errorDetail = '';
     /** The service does not know whether the action ran (timeout, agent dropped); a retry must reuse its request id. */
     outcomeUnknown = false;
+    /** Nothing reached the agent (not connected, unknown process): the request id is unaffected. */
+    notSent = false;
 }

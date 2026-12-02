@@ -25,6 +25,10 @@ public class RegistrationHandler
     // must still be recognised as the same operator action.
     private readonly RequestLedger _requests = new();
 
+    // One gate for every adapter this handler builds: after a reconnect the new adapter must not run
+    // an action while one begun on the old adapter is still running.
+    private readonly SemaphoreSlim _requestGate = new(1, 1);
+
     // _connLock guards the _connection/_hubAdapter pair. They are mutated from three racing
     // contexts — the registration loop (OpenHub/CloseConnection), the SignalR Closed event
     // (HandleClosed) and Stop — so each teardown captures-and-nulls the pair atomically to
@@ -304,7 +308,7 @@ public class RegistrationHandler
     }
 
     private HubServerAdapter CreateAdapter(HubConnection connection) =>
-        new HubServerAdapter(connection, null, _serviceProvider, null, _requests);
+        new HubServerAdapter(connection, null, _serviceProvider, null, _requests, _requestGate);
 
     private async Task HandleClosed(Exception? ex)
     {

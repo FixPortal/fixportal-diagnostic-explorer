@@ -75,7 +75,7 @@ public class AgentChannelWireTests
 
     /// <summary>
     ///     A log message's timestamp is the sort key of the retro search and the audit trail of an
-    ///     incident; it must come off the agent channel as the same UTC instant (F8).
+    ///     incident; it must come off the agent channel as the same UTC instant.
     /// </summary>
     [Fact]
     public void DiagnosticMsg_Date_SurvivesTheAgentChannelAsTheSameUtcInstant()

@@ -11,7 +11,7 @@ namespace DiagnosticExplorer.UnitTests;
 
 /// <summary>
 ///     The agent's log delivery loop must survive a failed batch and must be stoppable while there
-///     is no hub (D11).
+///     is no hub.
 /// </summary>
 public sealed class RegistrationHandlerDeliveryTests
 {

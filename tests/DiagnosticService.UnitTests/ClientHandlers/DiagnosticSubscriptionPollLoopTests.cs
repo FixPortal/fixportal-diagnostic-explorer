@@ -13,7 +13,7 @@ namespace DiagnosticService.UnitTests.ClientHandlers;
 
 /// <summary>
 ///     The per-process poll loop: error relay to browsers, the pause between polls, and the
-///     suppression of a superseded loop's late answer (D17).
+///     suppression of a superseded loop's late answer.
 /// </summary>
 public sealed class DiagnosticSubscriptionPollLoopTests
 {
@@ -70,7 +70,7 @@ public sealed class DiagnosticSubscriptionPollLoopTests
 
     /// <summary>
     ///     An agent that fails to acknowledge the unsubscribe must not wedge the stream: once the
-    ///     failure is observed the subscription can be started again (D18).
+    ///     failure is observed the subscription can be started again.
     /// </summary>
     [Fact]
     public async Task AFailedUnsubscribe_DoesNotPreventTheNextSubscribe()

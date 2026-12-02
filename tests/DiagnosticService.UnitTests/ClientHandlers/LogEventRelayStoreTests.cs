@@ -234,7 +234,7 @@ public sealed class LogEventRelayStoreTests
     /// <summary>
     ///     The hub runs several invocations per connection at once, so appends and re-initializations
     ///     from different tasks overlap. Each event must be reported as added exactly once and the
-    ///     snapshot must hold every one of them (C5).
+    ///     snapshot must hold every one of them.
     /// </summary>
     [Fact]
     public async Task ConcurrentAppendsAndInitializations_ReportEachEventOnceAndRetainAll()

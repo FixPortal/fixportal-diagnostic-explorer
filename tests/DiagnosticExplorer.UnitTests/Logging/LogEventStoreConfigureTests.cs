@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DiagnosticExplorer.UnitTests.Logging;
 
-/// <summary>A rejected <c>Configure</c> must leave the store exactly as it was (C9).</summary>
+/// <summary>A rejected <c>Configure</c> must leave the store exactly as it was.</summary>
 public sealed class LogEventStoreConfigureTests
 {
     [Fact]

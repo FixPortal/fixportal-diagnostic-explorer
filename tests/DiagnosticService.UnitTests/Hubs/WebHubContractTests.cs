@@ -12,7 +12,7 @@ namespace DiagnosticService.UnitTests.Hubs;
 ///     compiles clean on both sides and only fails at runtime. These reflection tests pin the
 ///     server-side names against <c>contracts/web-hub-contract.json</c>, the one artefact the SPA's
 ///     own spec (<c>diagnostics-web/src/app/services/hub-contract.spec.ts</c>) reads too, so a
-///     rename has to change the artefact and is then caught by whichever side did not follow. (DE-24, F1)
+///     rename has to change the artefact and is then caught by whichever side did not follow.
 /// </summary>
 public sealed class WebHubContractTests
 {

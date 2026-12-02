@@ -6,7 +6,7 @@ namespace DiagnosticExplorer.UnitTests.Logging;
 
 /// <summary>
 ///     The sequence is the downstream dedup key, and replay plus live must tile the stream exactly.
-///     Both only hold if stamping and fan-out are atomic, which sequential tests cannot see (C1).
+///     Both only hold if stamping and fan-out are atomic, which sequential tests cannot see.
 /// </summary>
 public sealed class LogEventStoreConcurrencyTests
 {

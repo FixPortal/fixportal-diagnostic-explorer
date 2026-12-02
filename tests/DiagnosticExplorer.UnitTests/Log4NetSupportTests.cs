@@ -14,7 +14,7 @@ namespace DiagnosticExplorer.UnitTests;
 /// <summary>
 ///     The small log4net integration pieces that decide whether an event is routed at all: the
 ///     "logger has no appender of its own" filter, the repository extension that installs the
-///     routing appender, and the asynchronous forwarding wrapper (A13).
+///     routing appender, and the asynchronous forwarding wrapper.
 /// </summary>
 [Collection(DiagnosticConfigurationCollection.Name)]
 public sealed class Log4NetSupportTests
@@ -117,7 +117,6 @@ public sealed class Log4NetSupportTests
 
         public string[] Messages => [.. _messages];
 
-        protected override void Append(LoggingEvent loggingEvent) =>
-            _messages.Enqueue(loggingEvent.RenderedMessage ?? string.Empty);
+        protected override void Append(LoggingEvent loggingEvent) => _messages.Enqueue(loggingEvent.RenderedMessage!);
     }
 }

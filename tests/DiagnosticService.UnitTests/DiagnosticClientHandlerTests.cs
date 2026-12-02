@@ -83,7 +83,7 @@ public class DiagnosticClientHandlerTests
 
     /// <summary>
     ///     A set or an operation that the agent never answers ends on the OPERATION ceiling, as a
-    ///     timeout (D8). The two ceilings differ by orders of magnitude here, so a swapped ceiling
+    ///     timeout. The two ceilings differ by orders of magnitude here, so a swapped ceiling
     ///     is a failed wait rather than a two-minute hang.
     /// </summary>
     [Theory]
@@ -128,7 +128,7 @@ public class DiagnosticClientHandlerTests
     }
 
     /// <summary>
-    ///     A drill-down is a read: it carries the poll's REQUEST ceiling, not the operation one (D8).
+    ///     A drill-down is a read: it carries the poll's REQUEST ceiling, not the operation one.
     /// </summary>
     [Fact]
     public async Task GetDrillDown_WhenTheAgentNeverAnswers_TimesOutOnTheRequestCeiling()

@@ -5,7 +5,7 @@ import * as signalR from '@microsoft/signalr';
 import {DiagHubService} from './diag-hub.service';
 
 // jsdom reports http: by default, which leaves the Secure branch of the cookie unreachable; this
-// file runs the same service under an https origin (A2).
+// file runs the same service under an https origin.
 describe('DiagHubService over https', () => {
     afterEach(() => jest.restoreAllMocks());
 

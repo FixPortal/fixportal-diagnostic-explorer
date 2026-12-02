@@ -4,7 +4,7 @@ import * as path from 'path';
 /**
  * The SPA names hub methods by string literal; the .NET side pins the same names from the same
  * file (WebHubContractTests). A rename on either side therefore has to touch the contract and is
- * caught by whichever side did not follow it (F1).
+ * caught by whichever side did not follow it.
  */
 const root = path.resolve(__dirname, '../../../../');
 const contract = JSON.parse(fs.readFileSync(path.join(root, 'contracts', 'web-hub-contract.json'), 'utf8')) as {

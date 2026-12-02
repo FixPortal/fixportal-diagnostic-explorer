@@ -7,7 +7,7 @@ using Xunit;
 namespace DiagnosticService.UnitTests;
 
 /// <summary>
-///     Construction against a MongoDB that is not there (E7). The constructor starts the index
+///     Construction against a MongoDB that is not there. The constructor starts the index
 ///     build on a detached task, so asserting that construction does not throw would pass even
 ///     with the try/catch deleted; the build is therefore awaited directly. It needs no database,
 ///     only a port nothing listens on.

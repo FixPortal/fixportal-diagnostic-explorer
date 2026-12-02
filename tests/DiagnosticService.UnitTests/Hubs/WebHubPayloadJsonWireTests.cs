@@ -110,7 +110,7 @@ public sealed class WebHubPayloadJsonWireTests
     ///     The presentation enums reach the browser as member NAMES, not integers: the browser
     ///     protocol registers a string enum converter, whatever the doc comment on
     ///     <c>StatusCode</c> says about integers. The SPA model declares none of these fields
-    ///     today, so this pins what a consumer that does read them receives (F7).
+    ///     today, so this pins what a consumer that does read them receives.
     /// </summary>
     [Fact]
     public async Task ShowDiagnostics_Push_WritesValueKindAndStatusesAsEnumNames()

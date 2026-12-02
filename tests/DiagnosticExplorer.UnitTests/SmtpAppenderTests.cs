@@ -10,7 +10,7 @@ namespace DiagnosticExplorer.UnitTests;
 
 /// <summary>
 ///     Host parsing, failover order and subject fallbacks of <see cref="SmtpAppender" />, driven
-///     against a loopback listener that speaks just enough SMTP to accept one message (A12).
+///     against a loopback listener that speaks just enough SMTP to accept one message.
 ///     The TLS-with-Basic clause lives in a private method that builds its own SmtpClient and is
 ///     not observable from here.
 /// </summary>

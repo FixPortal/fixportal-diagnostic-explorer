@@ -109,7 +109,7 @@ public sealed class AppenderProxyCircuitBreakerTests
 
     /// <summary>
     ///     A probe that fails closes nothing: the breaker reopens with a fresh quarantine measured
-    ///     from the probe, not from the original failure (D21).
+    ///     from the probe, not from the original failure.
     /// </summary>
     [Fact]
     public void DoAppend_WhenTheProbeFails_ReopensWithAFreshTimeout()
@@ -135,7 +135,7 @@ public sealed class AppenderProxyCircuitBreakerTests
         calls.Should().Be(1);
     }
 
-    /// <summary>A zero timeout means never quarantine: every call reaches the target (D21).</summary>
+    /// <summary>A zero timeout means never quarantine: every call reaches the target.</summary>
     [Fact]
     public void DoAppend_WithAZeroTimeout_NeverOpensTheBreaker()
     {

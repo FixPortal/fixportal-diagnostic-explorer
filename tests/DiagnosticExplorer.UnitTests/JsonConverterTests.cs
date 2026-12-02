@@ -53,7 +53,7 @@ public class JsonConverterTests
 
     /// <summary>
     ///     Null or malformed input is rejected rather than read as zero: a consumer that sends a bad
-    ///     TimeSpan or an unknown enum name must hear about it (F9).
+    ///     TimeSpan or an unknown enum name must hear about it.
     /// </summary>
     [Fact]
     public void TimeSpanConverter_RejectsNullAndMalformedInput()

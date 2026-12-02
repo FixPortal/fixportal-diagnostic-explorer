@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -35,22 +34,8 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
     )]
     private readonly SemaphoreSlim _requestGate = new(1, 1);
 
-    /// <summary>Completed and in-flight actions, keyed by the operator request that asked for them.</summary>
-    private readonly ConcurrentDictionary<string, DeduplicatedRequest> _requests = new(StringComparer.Ordinal);
-
-    /// <summary>How long a completed action stays answerable to a repeat of its request id.</summary>
-    /// <remarks>
-    ///     Longer than the service's operation timeout, because the retry this guards against is
-    ///     the one that timeout provokes. See DiagnosticClientHandler.DefaultOperationTimeout.
-    /// </remarks>
-    private const int RequestRetentionMs = 5 * 60 * 1000;
-
-    /// <summary>A ceiling on retained request ids, so a long-lived agent cannot grow one per action forever.</summary>
-    private const int MaxRetainedRequests = 512;
-
-    /// <summary>Ages request ids. A stopwatch rather than the wall clock, so a clock adjustment
-    /// cannot make a retained entry look older or younger than it is.</summary>
-    private static readonly Stopwatch _clock = Stopwatch.StartNew();
+    /// <summary>Completed and in-flight actions; shared with the next adapter when the connection is rebuilt.</summary>
+    private readonly RequestLedger _requests;
 
     private readonly HubConnection _hubConn;
     private readonly LogEventStore? _eventStore;
@@ -77,9 +62,11 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         HubConnection hubConn,
         LogEventStore? eventStore,
         IServiceProvider? serviceProvider,
-        TimeProvider? timeProvider = null
+        TimeProvider? timeProvider = null,
+        RequestLedger? requests = null
     )
     {
+        _requests = requests ?? new RequestLedger();
         _hubConn = hubConn;
         _eventStore = eventStore;
         _serviceProvider = serviceProvider;
@@ -249,7 +236,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         // it twice - the exact thing being prevented.
         DeduplicatedRequest request = _requests.GetOrAdd(key, _ => new DeduplicatedRequest(
             new Lazy<Task<OperationResponse>>(() => Run(work), LazyThreadSafetyMode.ExecutionAndPublication),
-            _clock.ElapsedMilliseconds
+            DeduplicatedRequest.Clock.ElapsedMilliseconds
         ));
 
         return request.Work.Value;
@@ -257,7 +244,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
 
     private void PruneRequests()
     {
-        long now = _clock.ElapsedMilliseconds;
+        long now = DeduplicatedRequest.Clock.ElapsedMilliseconds;
         foreach (
             KeyValuePair<string, DeduplicatedRequest> entry in _requests.Where(candidate =>
                 candidate.Value.IsPrunable(now)
@@ -267,7 +254,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
             _requests.TryRemove(entry.Key, out _);
         }
 
-        if (_requests.Count <= MaxRetainedRequests)
+        if (_requests.Count <= DeduplicatedRequest.MaxRetained)
         {
             return;
         }
@@ -278,30 +265,12 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
             KeyValuePair<string, DeduplicatedRequest> entry in _requests
                 .Where(candidate => candidate.Value.IsComplete)
                 .OrderBy(candidate => candidate.Value.CreatedMs)
-                .Take(_requests.Count - MaxRetainedRequests)
+                .Take(_requests.Count - DeduplicatedRequest.MaxRetained)
                 .ToList()
         )
         {
             _requests.TryRemove(entry.Key, out _);
         }
-    }
-
-    private sealed class DeduplicatedRequest
-    {
-        public DeduplicatedRequest(Lazy<Task<OperationResponse>> work, long createdMs)
-        {
-            Work = work;
-            CreatedMs = createdMs;
-        }
-
-        public Lazy<Task<OperationResponse>> Work { get; }
-        public long CreatedMs { get; }
-
-        public bool IsComplete => Work.IsValueCreated && Work.Value.IsCompleted;
-
-        // Never while the work is still running: dropping it there would let a retry start a
-        // second copy of the very thing the entry exists to prevent.
-        public bool IsPrunable(long now) => IsComplete && now - CreatedMs > RequestRetentionMs;
     }
 
     /// <summary>

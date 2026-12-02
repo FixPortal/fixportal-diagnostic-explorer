@@ -21,6 +21,10 @@ public class RegistrationHandler
     private readonly IServiceProvider? _serviceProvider;
     private readonly TimeProvider _timeProvider;
 
+    // Outlives every adapter: OpenHub builds a new one per connection, and a retry after a reconnect
+    // must still be recognised as the same operator action.
+    private readonly RequestLedger _requests = new();
+
     // _connLock guards the _connection/_hubAdapter pair. They are mutated from three racing
     // contexts — the registration loop (OpenHub/CloseConnection), the SignalR Closed event
     // (HandleClosed) and Stop — so each teardown captures-and-nulls the pair atomically to
@@ -283,7 +287,7 @@ public class RegistrationHandler
             await connection.StartAsync(cancelToken);
 
             Debug.WriteLine("Diagnostic RegistrationHandler connection started");
-            HubServerAdapter adapter = new HubServerAdapter(connection, null, _serviceProvider);
+            HubServerAdapter adapter = CreateAdapter(connection);
 
             lock (_connLock)
             {
@@ -298,6 +302,9 @@ public class RegistrationHandler
             throw;
         }
     }
+
+    private HubServerAdapter CreateAdapter(HubConnection connection) =>
+        new HubServerAdapter(connection, null, _serviceProvider, null, _requests);
 
     private async Task HandleClosed(Exception? ex)
     {

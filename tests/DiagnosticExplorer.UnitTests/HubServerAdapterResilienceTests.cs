@@ -205,7 +205,7 @@ public sealed class HubServerAdapterResilienceTests : IDisposable
         );
 
     private static IDisposable CreateAdapter(HubConnection hub, LogEventStore? store, TimeProvider? clock) =>
-        (IDisposable)Activator.CreateInstance(AdapterType, hub, store, null, clock)!;
+        (IDisposable)Activator.CreateInstance(AdapterType, hub, store, null, clock, null)!;
 
     /// <summary>Counts InitializeLogStream calls, holding the first one open until released.</summary>
     private sealed class InitializationProbe

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -32,10 +33,24 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         Justification = "See the comment above: disposing it would introduce a teardown race, and "
             + "SemaphoreSlim allocates nothing to dispose unless AvailableWaitHandle is used."
     )]
-    private readonly SemaphoreSlim _requestGate;
+    private readonly SemaphoreSlim _requestGate = new(1, 1);
 
-    /// <summary>Completed and in-flight actions; shared with the next adapter when the connection is rebuilt.</summary>
-    private readonly RequestLedger _requests;
+    /// <summary>Completed and in-flight actions, keyed by the operator request that asked for them.</summary>
+    private readonly ConcurrentDictionary<string, DeduplicatedRequest> _requests = new(StringComparer.Ordinal);
+
+    /// <summary>How long a completed action stays answerable to a repeat of its request id.</summary>
+    /// <remarks>
+    ///     Longer than the service's operation timeout, because the retry this guards against is
+    ///     the one that timeout provokes. See DiagnosticClientHandler.DefaultOperationTimeout.
+    /// </remarks>
+    private const int RequestRetentionMs = 5 * 60 * 1000;
+
+    /// <summary>A ceiling on retained request ids, so a long-lived agent cannot grow one per action forever.</summary>
+    private const int MaxRetainedRequests = 512;
+
+    /// <summary>Ages request ids. A stopwatch rather than the wall clock, so a clock adjustment
+    /// cannot make a retained entry look older or younger than it is.</summary>
+    private static readonly Stopwatch _clock = Stopwatch.StartNew();
 
     private readonly HubConnection _hubConn;
     private readonly LogEventStore? _eventStore;
@@ -62,13 +77,9 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         HubConnection hubConn,
         LogEventStore? eventStore,
         IServiceProvider? serviceProvider,
-        TimeProvider? timeProvider = null,
-        RequestLedger? requests = null,
-        SemaphoreSlim? requestGate = null
+        TimeProvider? timeProvider = null
     )
     {
-        _requests = requests ?? new RequestLedger();
-        _requestGate = requestGate ?? new SemaphoreSlim(1, 1);
         _hubConn = hubConn;
         _eventStore = eventStore;
         _serviceProvider = serviceProvider;
@@ -224,7 +235,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
             return Run(work);
         }
 
-        _requests.Prune();
+        PruneRequests();
 
         // Scoped by the calling method, so an id reused across two different actions cannot make
         // one of them return the other's result while never running its own body. Nothing in the
@@ -237,21 +248,60 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
         // than once under contention, and a factory that started the work would then have started
         // it twice - the exact thing being prevented.
         DeduplicatedRequest request = _requests.GetOrAdd(key, _ => new DeduplicatedRequest(
-            async self =>
-            {
-                try
-                {
-                    return await Run(work).ConfigureAwait(false);
-                }
-                finally
-                {
-                    // Retention runs from here, not from when the request arrived.
-                    self.MarkCompleted(_requests.NowMs);
-                }
-            },
-            _requests.NowMs
+            new Lazy<Task<OperationResponse>>(() => Run(work), LazyThreadSafetyMode.ExecutionAndPublication),
+            _clock.ElapsedMilliseconds
         ));
+
         return request.Work.Value;
+    }
+
+    private void PruneRequests()
+    {
+        long now = _clock.ElapsedMilliseconds;
+        foreach (
+            KeyValuePair<string, DeduplicatedRequest> entry in _requests.Where(candidate =>
+                candidate.Value.IsPrunable(now)
+            )
+        )
+        {
+            _requests.TryRemove(entry.Key, out _);
+        }
+
+        if (_requests.Count <= MaxRetainedRequests)
+        {
+            return;
+        }
+
+        // A host driven hard enough to hold more than this many ids has already had every retry
+        // window it was promised for the oldest of them.
+        foreach (
+            KeyValuePair<string, DeduplicatedRequest> entry in _requests
+                .Where(candidate => candidate.Value.IsComplete)
+                .OrderBy(candidate => candidate.Value.CreatedMs)
+                .Take(_requests.Count - MaxRetainedRequests)
+                .ToList()
+        )
+        {
+            _requests.TryRemove(entry.Key, out _);
+        }
+    }
+
+    private sealed class DeduplicatedRequest
+    {
+        public DeduplicatedRequest(Lazy<Task<OperationResponse>> work, long createdMs)
+        {
+            Work = work;
+            CreatedMs = createdMs;
+        }
+
+        public Lazy<Task<OperationResponse>> Work { get; }
+        public long CreatedMs { get; }
+
+        public bool IsComplete => Work.IsValueCreated && Work.Value.IsCompleted;
+
+        // Never while the work is still running: dropping it there would let a retry start a
+        // second copy of the very thing the entry exists to prevent.
+        public bool IsPrunable(long now) => IsComplete && now - CreatedMs > RequestRetentionMs;
     }
 
     /// <summary>

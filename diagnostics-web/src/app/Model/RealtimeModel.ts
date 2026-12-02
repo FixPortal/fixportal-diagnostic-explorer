@@ -17,7 +17,6 @@ import {InfoDialogComponent} from '../info-dialog/info-dialog.component';
 import {MessageService} from 'primeng/api';
 import {plainToInstance} from 'class-transformer';
 import {DiagHubService} from '../services/diag-hub.service';
-import {ActionAttempt, UnresolvedActions} from './UnresolvedActions';
 import {DatePipe} from '@angular/common';
 import {strEqCI} from '../util/util';
 import {DrillDownRequest} from './DrillDownRequest';
@@ -46,8 +45,6 @@ export class RealtimeModel {
     private desiredSubscriptionVersion = 0;
     private sentSubscriptionVersion = -1;
     private subscriptionChain = Promise.resolve();
-    /** Ids of actions (edits and operations) whose outcome the operator never saw; shared with every dialog. */
-    readonly unresolvedActions = new UnresolvedActions();
 
     get logStreamEvents(): LogStreamEvent[] {
         return this.activeProcess ? this.processEventStores.get(this.activeProcess.id)?.events ?? [] : [];
@@ -360,7 +357,6 @@ export class RealtimeModel {
 
     async setPropertyValue(prop: PropModel, value: string,
                            context?: Pick<DrillDownRequest, 'id' | 'objectPaths'>): Promise<boolean> {
-        let attempt: ActionAttempt | undefined;
         try {
             const request = new SetPropertyRequest();
             request.id = context?.id ?? this.activeProcess!.id;
@@ -368,13 +364,7 @@ export class RealtimeModel {
             request.path = prop.getPropertyPath();
             request.value = value;
 
-            attempt = this.unresolvedActions.begin(
-                JSON.stringify([request.id, request.objectPaths, request.path]),
-                JSON.stringify(['set', request.value]));
-            request.requestId = attempt.requestId;
-
             const result = await this.hubService.setPropertyValue(request);
-            this.unresolvedActions.answered(attempt, result);
             if (!result.isSuccess) {
                 console.log(result);
                 this.showError('Error setting property', result.errorMessage || 'Property was not set');
@@ -384,7 +374,6 @@ export class RealtimeModel {
             }
         } catch (err: any) {
             console.log(err);
-            if (attempt) this.unresolvedActions.threw(attempt);
             this.showError('Error setting property', 'See console for details');
         }
         return false;

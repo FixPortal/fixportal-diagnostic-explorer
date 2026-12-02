@@ -879,8 +879,6 @@ class DiagnosticExplorer.OperationResponse
   Method DiagnosticExplorer.OperationResponse Success()
   Method DiagnosticExplorer.OperationResponse Success(System.String)
   Property Boolean IsSuccess
-  Property Boolean NotSent
-  Property Boolean OutcomeUnknown
   Property System.String ErrorDetail
   Property System.String ErrorMessage
   Property System.String Result

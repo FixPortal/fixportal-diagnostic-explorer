@@ -236,8 +236,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be("Process no-such-process not found");
-        response.OutcomeUnknown.Should().BeFalse("nothing was sent");
-        response.NotSent.Should().BeTrue();
     }
 
     [Fact]
@@ -256,8 +254,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be("Process no-such-process not found");
-        response.OutcomeUnknown.Should().BeFalse("nothing was sent");
-        response.NotSent.Should().BeTrue();
     }
 
     [Fact]
@@ -277,8 +273,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be($"Process {processId} is not connected");
-        response.OutcomeUnknown.Should().BeFalse("nothing was sent");
-        response.NotSent.Should().BeTrue();
     }
 
     [Fact]
@@ -298,8 +292,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be($"Process {processId} is not connected");
-        response.OutcomeUnknown.Should().BeFalse("nothing was sent");
-        response.NotSent.Should().BeTrue();
     }
 
     [Fact]
@@ -323,7 +315,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be("client exploded");
-        response.OutcomeUnknown.Should().BeTrue("the call was sent, so the agent may still be running it");
     }
 
     [Fact]
@@ -353,7 +344,6 @@ public sealed class RealtimeManagerTests
 
         response.IsSuccess.Should().BeFalse();
         response.ErrorMessage.Should().Be("client exploded");
-        response.OutcomeUnknown.Should().BeTrue("the call was sent, so the agent may still be running it");
     }
 
     [Fact]

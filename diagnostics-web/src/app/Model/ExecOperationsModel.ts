@@ -8,7 +8,6 @@ import {OperationResponse} from './SetPropertyRequest';
 import {Null} from '../util/Null';
 import {Clipboard} from '@angular/cdk/clipboard';
 import {DrillDownRequest} from './DrillDownRequest';
-import {ActionAttempt} from './UnresolvedActions';
 
 export class ExecOperationsModel {
     finished = new Subject<void>();
@@ -56,7 +55,6 @@ export class ExecOperationsModel {
             return;
         }
 
-        let attempt: ActionAttempt | undefined;
         try {
             this.executing = true;
             this.results = '';
@@ -69,13 +67,7 @@ export class ExecOperationsModel {
             request.operation = operation.signature;
             request.arguments = operation.parameters.map(p => p.value);
 
-            attempt = this.realtimeModel.unresolvedActions.begin(
-                JSON.stringify([request.id, request.objectPaths, request.path]),
-                JSON.stringify(['exec', request.operation, request.arguments]));
-            request.requestId = attempt.requestId;
-
             const result: OperationResponse = await this.realtimeModel.hubService.executeOperation(request);
-            this.realtimeModel.unresolvedActions.answered(attempt, result);
 
             if (result.isSuccess) {
                 this.results = result.result ?? 'Success';
@@ -83,7 +75,6 @@ export class ExecOperationsModel {
                 this.results = result.errorMessage;
         } catch (err) {
             console.log(err);
-            if (attempt) this.realtimeModel.unresolvedActions.threw(attempt);
             this.results = getErrorMessage(err);
         } finally {
             this.executing = false;

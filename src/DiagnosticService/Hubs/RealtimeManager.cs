@@ -255,26 +255,20 @@ public class RealtimeManager : IHostedService
             var p = GetProcess(request.Id);
             if (p == null)
             {
-                return NotSent($"Process {request.Id} not found");
+                return OperationResponse.Error($"Process {request.Id} not found");
             }
 
             var client = GetSubscription(p)?.DiagnosticClient;
             if (client == null)
             {
-                return NotSent($"Process {request.Id} is not connected");
+                return OperationResponse.Error($"Process {request.Id} is not connected");
             }
 
             return await client.SetProperty(request.RequestId, request.ObjectPaths, request.Path, request.Value);
         }
         catch (Exception ex)
         {
-            // The request was sent (a timeout, or the agent dropped), so the action may still be running.
-            return new OperationResponse
-            {
-                IsSuccess = false,
-                ErrorMessage = ex.Message,
-                OutcomeUnknown = true,
-            };
+            return OperationResponse.Error(ex.Message);
         }
     }
 
@@ -285,13 +279,13 @@ public class RealtimeManager : IHostedService
             var p = GetProcess(request.Id);
             if (p == null)
             {
-                return NotSent($"Process {request.Id} not found");
+                return OperationResponse.Error($"Process {request.Id} not found");
             }
 
             var client = GetSubscription(p)?.DiagnosticClient;
             if (client == null)
             {
-                return NotSent($"Process {request.Id} is not connected");
+                return OperationResponse.Error($"Process {request.Id} is not connected");
             }
 
             return await client.ExecuteOperation(
@@ -304,24 +298,9 @@ public class RealtimeManager : IHostedService
         }
         catch (Exception ex)
         {
-            // The request was sent (a timeout, or the agent dropped), so the action may still be running.
-            return new OperationResponse
-            {
-                IsSuccess = false,
-                ErrorMessage = ex.Message,
-                OutcomeUnknown = true,
-            };
+            return OperationResponse.Error(ex.Message);
         }
     }
-
-    // Refused before anything was sent: the agent never saw the request, so an earlier attempt's id stays valid.
-    private static OperationResponse NotSent(string message) =>
-        new()
-        {
-            IsSuccess = false,
-            ErrorMessage = message,
-            NotSent = true,
-        };
 
     /// <summary>
     ///     Asks a process to render a value one of its diagnostics named.

@@ -84,7 +84,7 @@ export class DiagHubService {
         // OperationResponse (isSuccess:false, empty errorMessage), so callers saw "Property set!"
         // even when the hub returned an error.
         if (!this.connection) {
-            return { isSuccess: false, errorMessage: "Not connected to service", notSent: true } as OperationResponse;
+            return { isSuccess: false, errorMessage: "Not connected to service" } as OperationResponse;
         }
         const response = await this.connection.invoke<OperationResponse>(`SetProperty`, withRequestId(request));
         return plainToInstance(OperationResponse, response);
@@ -92,7 +92,7 @@ export class DiagHubService {
 
     async executeOperation(request: ExecOperationRequest): Promise<OperationResponse> {
         if (!this.connection) {
-            return { isSuccess: false, errorMessage: "Not connected to service", notSent: true } as OperationResponse;
+            return { isSuccess: false, errorMessage: "Not connected to service" } as OperationResponse;
         }
         const response = await this.connection.invoke<OperationResponse>(`ExecuteOperation`, withRequestId(request));
         return plainToInstance(OperationResponse, response);
@@ -157,7 +157,7 @@ function withRequestId<T extends { requestId: string }>(request: T): T {
     return request.requestId ? request : {...request, requestId: newRequestId()};
 }
 
-export function newRequestId(): string {
+function newRequestId(): string {
     // randomUUID needs a secure context; the fallback keeps a plain-http deployment working
     // rather than silently sending an empty id, which the agent treats as "run unguarded".
     const cryptoApi = globalThis.crypto as Crypto | undefined;

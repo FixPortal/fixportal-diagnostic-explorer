@@ -7,7 +7,7 @@ using Xunit;
 namespace DiagnosticService.UnitTests.Hosting;
 
 /// <summary>
-///     <c>DiagServiceSettings:Urls</c> must decide where the service listens (G9).
+///     <c>DiagServiceSettings:Urls</c> must decide where the service listens.
 ///     <c>WebApplicationFactory</c> uses TestServer, which never binds a socket and ignores
 ///     <c>app.Urls</c>, so any in-process assertion passes with the override deleted. This runs the
 ///     published service as a child process with a DIFFERENT <c>ASPNETCORE_URLS</c>, and connects.

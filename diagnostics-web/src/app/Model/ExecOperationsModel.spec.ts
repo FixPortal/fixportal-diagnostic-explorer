@@ -2,7 +2,7 @@ import {ExecOperationsModel} from './ExecOperationsModel';
 
 /**
  * The agent deduplicates operations on the request id, so what the model sends decides whether a
- * retry after a timeout joins the first run or starts a second one (D4).
+ * retry after a timeout joins the first run or starts a second one.
  */
 function makeModel(executeOperation: jest.Mock) {
     const realtimeModel = {

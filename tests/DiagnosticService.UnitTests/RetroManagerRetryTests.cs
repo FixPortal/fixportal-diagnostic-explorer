@@ -14,7 +14,7 @@ namespace DiagnosticService.UnitTests;
 ///     RetroManager's retry loop abandons a batch after exactly 10 attempts, and the finally block
 ///     at RetroManager.cs:172-178 decrements _writeQueueSize whether the batch was written or
 ///     abandoned. That decrement is the only thing stopping a permanently-failing logger from
-///     leaking WriteQueueSize upward forever (incident comment (A8)). Finding (DE-10).
+///     leaking WriteQueueSize upward forever (incident comment). Finding (DE-10).
 /// </summary>
 public class RetroManagerRetryTests
 {
@@ -53,7 +53,7 @@ public class RetroManagerRetryTests
 
     /// <summary>
     ///     A transient outage must end at the first attempt that succeeds: the write is not repeated
-    ///     up to ten times, and only the successful attempt counts toward EventsWritten (E1).
+    ///     up to ten times, and only the successful attempt counts toward EventsWritten.
     /// </summary>
     [Fact]
     public async Task TryLog_WhenTheLoggerRecoversOnTheSecondAttempt_StopsRetryingAndCountsTheWriteOnce()
@@ -78,7 +78,7 @@ public class RetroManagerRetryTests
     }
 
     /// <summary>
-    ///     StopAsync must drain what is already queued before it returns, not abandon it (D13).
+    ///     StopAsync must drain what is already queued before it returns, not abandon it.
     /// </summary>
     [Fact]
     public async Task StopAsync_FlushesTheQueuedBatchBeforeItReturns()
@@ -130,7 +130,7 @@ public class RetroManagerRetryTests
     ///     WriteQueueSize. With BoundedChannelFullMode.DropWrite, TryWrite returns true even when
     ///     it drops the batch, so the Rx subscription counted batches that would never reach the
     ///     reader — and only the reader's finally ever decrements — leaking WriteQueueSize upward
-    ///     for the whole outage (the same symptom the (A8) comment records fixing). The reader is
+    ///     for the whole outage (the same symptom the comment records fixing). The reader is
     ///     parked inside a gated WriteMessages holding batch 1, so nothing drains while the test
     ///     floods the 10,000-batch channel with 10,050 batches and asserts the 50 dropped batches
     ///     were not counted.

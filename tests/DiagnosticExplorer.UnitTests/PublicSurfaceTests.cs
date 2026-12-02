@@ -11,7 +11,7 @@ namespace DiagnosticExplorer.UnitTests;
 ///     Each library's exported types and their public and protected members are compared with the
 ///     approved snapshot in <c>PublicSurface/</c>. When the surface is changed on purpose, run the
 ///     suite with <c>DIAG_UPDATE_PUBLIC_SURFACE=1</c> and commit the rewritten snapshot, which
-///     puts the API change in the diff a reviewer reads (F10).
+///     puts the API change in the diff a reviewer reads.
 /// </summary>
 public sealed class PublicSurfaceTests
 {

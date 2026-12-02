@@ -203,7 +203,7 @@ public class RetroSearchLifecycleTests
 
     /// <summary>
     ///     A search whose backend query fails must tell the browser, with the message and the full
-    ///     detail, rather than ending silently (E8).
+    ///     detail, rather than ending silently.
     /// </summary>
     [Fact]
     public async Task StartRetroSearch_WhenTheBackendQueryFails_ReportsTheMessageAndDetailToTheBrowser()
@@ -243,7 +243,7 @@ public class RetroSearchLifecycleTests
 
     /// <summary>
     ///     A second search from the same connection displaces the first: the first is cancelled and
-    ///     only the replacement stays tracked (D16).
+    ///     only the replacement stays tracked.
     /// </summary>
     [Fact]
     public async Task StartRetroSearch_ForAConnectionThatAlreadySearches_CancelsTheDisplacedSearch()

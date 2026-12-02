@@ -158,7 +158,7 @@ public class AsyncProcessorTests
                 throw new InvalidOperationException("forwarder fault");
             }
 
-            received.Enqueue(e.RenderedMessage ?? string.Empty);
+            received.Enqueue(e.RenderedMessage!);
         });
         processor.Start();
 

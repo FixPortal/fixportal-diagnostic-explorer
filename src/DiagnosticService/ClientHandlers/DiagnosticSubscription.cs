@@ -14,6 +14,9 @@ public class DiagnosticSubscription
     ///     size; the reason is the same, and having the two agree keeps one number to reason about.
     /// </summary>
     private const int MaxEventsPerFrame = 100;
+
+    /// <summary>The pause between polls, waited on the injected clock so a test can drive the loop.</summary>
+    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(2);
     private readonly LogEventRelayStore _eventStore = new();
     private readonly object _startStopLock = new();
     private readonly TimeProvider _timeProvider;
@@ -446,7 +449,7 @@ public class DiagnosticSubscription
                     await Task.WhenAll(_webClients.Values.Select(webClient => TrySendError(webClient, ex.Message)));
                 }
 
-                await Task.Delay(2000, cancelToken);
+                await Task.Delay(PollInterval, _timeProvider, cancelToken);
             }
         }
         catch (TaskCanceledException)

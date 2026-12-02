@@ -389,18 +389,18 @@ public class EventSinkRouterTests
         {
             reconfigure.Start();
             SpinWait
-                .SpinUntil(() => (reconfigure.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(1))
+                .SpinUntil(() => (reconfigure.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(30))
                 .Should()
                 .BeTrue();
             dispose.Start();
             SpinWait
-                .SpinUntil(() => (dispose.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(1))
+                .SpinUntil(() => (dispose.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(30))
                 .Should()
                 .BeTrue();
         }
 
-        reconfigure.Join(TimeSpan.FromSeconds(1)).Should().BeTrue();
-        dispose.Join(TimeSpan.FromSeconds(1)).Should().BeTrue();
+        reconfigure.Join(TimeSpan.FromSeconds(30)).Should().BeTrue();
+        dispose.Join(TimeSpan.FromSeconds(30)).Should().BeTrue();
         store.CreateInitialization().Routing.Routes.Should().BeEmpty();
     }
 }

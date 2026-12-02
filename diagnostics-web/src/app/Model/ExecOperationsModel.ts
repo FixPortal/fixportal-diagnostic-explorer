@@ -8,6 +8,7 @@ import {OperationResponse} from './SetPropertyRequest';
 import {Null} from '../util/Null';
 import {Clipboard} from '@angular/cdk/clipboard';
 import {DrillDownRequest} from './DrillDownRequest';
+import {newRequestId} from '../services/diag-hub.service';
 
 export class ExecOperationsModel {
     finished = new Subject<void>();
@@ -17,6 +18,14 @@ export class ExecOperationsModel {
     results = '';
     executing = false;
     executeDate: Null<Date> = null;
+
+    /**
+     * The last attempt whose outcome the operator never saw: the hub call threw, which for a timeout
+     * means the agent may still be running it. Retrying the same action must reuse its id so the
+     * agent joins that run instead of starting a second; a definitive answer, or a different action,
+     * gets a new id.
+     */
+    private unresolved?: { key: string; requestId: string };
 
     constructor(readonly realtimeModel: RealtimeModel,
                 readonly target: {operationSet: string; getPropertyPath(): string},
@@ -55,6 +64,7 @@ export class ExecOperationsModel {
             return;
         }
 
+        let attempt: { key: string; requestId: string } | undefined;
         try {
             this.executing = true;
             this.results = '';
@@ -67,7 +77,12 @@ export class ExecOperationsModel {
             request.operation = operation.signature;
             request.arguments = operation.parameters.map(p => p.value);
 
+            const key = JSON.stringify([request.id, request.objectPaths, request.path, request.operation, request.arguments]);
+            request.requestId = this.unresolved?.key === key ? this.unresolved.requestId : newRequestId();
+            attempt = {key, requestId: request.requestId};
+
             const result: OperationResponse = await this.realtimeModel.hubService.executeOperation(request);
+            this.unresolved = undefined;
 
             if (result.isSuccess) {
                 this.results = result.result ?? 'Success';
@@ -75,6 +90,7 @@ export class ExecOperationsModel {
                 this.results = result.errorMessage;
         } catch (err) {
             console.log(err);
+            this.unresolved = attempt;
             this.results = getErrorMessage(err);
         } finally {
             this.executing = false;

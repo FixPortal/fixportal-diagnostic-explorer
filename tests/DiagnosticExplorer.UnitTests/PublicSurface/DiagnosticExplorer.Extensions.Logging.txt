@@ -1,0 +1,11 @@
+sealed class DiagnosticExplorer.Extensions.Logging.DiagnosticExplorerLoggerProvider + Microsoft.Extensions.Logging.ILoggerProvider + Microsoft.Extensions.Logging.ISupportExternalScope + System.IDisposable
+  Constructor Void .ctor(DiagnosticExplorer.Logging.EventSinkRouteOptions, DiagnosticExplorer.Logging.LogEventStore)
+  Method Microsoft.Extensions.Logging.ILogger CreateLogger(System.String)
+  Method Void Dispose()
+  Method Void SetScopeProvider(Microsoft.Extensions.Logging.IExternalScopeProvider)
+  Property DiagnosticExplorer.Logging.EventSinkRouter Router
+static class DiagnosticExplorer.Extensions.Logging.LoggingBuilderExtensions
+  Method Microsoft.Extensions.Logging.ILoggingBuilder AddDiagnosticExplorer(Microsoft.Extensions.Logging.ILoggingBuilder)
+  Method Microsoft.Extensions.Logging.ILoggingBuilder AddDiagnosticExplorer(Microsoft.Extensions.Logging.ILoggingBuilder, DiagnosticExplorer.Logging.EventSinkRouteOptions, DiagnosticExplorer.Logging.LogEventStore)
+  Method Microsoft.Extensions.Logging.ILoggingBuilder AddDiagnosticExplorer(Microsoft.Extensions.Logging.ILoggingBuilder, Microsoft.Extensions.Configuration.IConfiguration, DiagnosticExplorer.Logging.LogEventStore)
+  Method Microsoft.Extensions.Logging.ILoggingBuilder AddDiagnosticExplorer(Microsoft.Extensions.Logging.ILoggingBuilder, System.Action`1[DiagnosticExplorer.Logging.EventSinkRouteOptions], DiagnosticExplorer.Logging.LogEventStore)

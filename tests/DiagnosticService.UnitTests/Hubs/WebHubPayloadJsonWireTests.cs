@@ -106,6 +106,63 @@ public sealed class WebHubPayloadJsonWireTests
         Field(parameter, "type").GetString().Should().Be("Int32");
     }
 
+    /// <summary>
+    ///     The presentation enums reach the browser as member NAMES, not integers: the browser
+    ///     protocol registers a string enum converter, whatever the doc comment on
+    ///     <c>StatusCode</c> says about integers. The SPA model declares none of these fields
+    ///     today, so this pins what a consumer that does read them receives (F7).
+    /// </summary>
+    [Fact]
+    public async Task ShowDiagnostics_Push_WritesValueKindAndStatusesAsEnumNames()
+    {
+        using var owner = CreateFactory();
+        using var factory = CreateProtocolFactory(owner);
+        await using var connection = CreateConnection(factory);
+        TaskCompletionSource<JsonElement> received = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var callback = connection.On<string, JsonElement>("ShowDiagnostics", (_, callbackPayload) =>
+            received.TrySetResult(callbackPayload.Clone())
+        );
+        await StartReadyAsync(connection);
+
+        await Client(factory, connection)
+            .ShowDiagnostics(
+                "wire-presentation",
+                new DiagnosticResponse
+                {
+                    PropertyBags =
+                    [
+                        new PropertyBag("engine", "runtime")
+                        {
+                            Categories =
+                            [
+                                new Category("capacity")
+                                {
+                                    Properties =
+                                    [
+                                        new Property("queue", "17")
+                                        {
+                                            ValueKind = PropertyValueKind.Number,
+                                            Statuses = [new PropertyStatus(StatusCode.Success, "healthy")],
+                                        },
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                }
+            );
+
+        var payload = await ReceiveAsync(received.Task);
+        var bag = Field(payload, "propertyBags").EnumerateArray().Single();
+        var property = Field(Field(bag, "categories").EnumerateArray().Single(), "properties")
+            .EnumerateArray()
+            .Single();
+        Field(property, "valueKind").GetString().Should().Be("Number");
+        var status = Field(property, "statuses").EnumerateArray().Single();
+        Field(status, "status").GetString().Should().Be("Success");
+        Field(status, "text").GetString().Should().Be("healthy");
+    }
+
     [Fact]
     public async Task InitializeLogStream_Push_PreservesRoutingReplayAndRetentionMetadata()
     {

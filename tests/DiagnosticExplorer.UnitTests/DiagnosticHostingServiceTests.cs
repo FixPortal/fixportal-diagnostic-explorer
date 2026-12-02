@@ -79,6 +79,7 @@ public class DiagnosticHostingServiceTests
         Action act = () => DiagnosticHostingService.LogEvent(new DiagnosticMsg());
 
         act.Should().NotThrow();
+        ReadSlot().Should().BeNull("a failed Start must not leave a half-initialized instance published");
     }
 
     /// <summary>
@@ -93,7 +94,13 @@ public class DiagnosticHostingServiceTests
         Func<Task> act = DiagnosticHostingService.Stop;
 
         await act.Should().NotThrowAsync();
+        ReadSlot().Should().BeNull();
     }
+
+    private static object? ReadSlot() =>
+        typeof(DiagnosticHostingService)
+            .GetField("_instance", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(null);
 
     private sealed class ConfiguredWidget
     {

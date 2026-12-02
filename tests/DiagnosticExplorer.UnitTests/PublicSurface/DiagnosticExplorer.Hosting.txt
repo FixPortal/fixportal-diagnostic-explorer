@@ -1,0 +1,25 @@
+static class DiagnosticExplorer.DiagnosticHostingExtensions
+  Method Microsoft.Extensions.DependencyInjection.IServiceCollection AddDiagnosticExplorer(Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.Configuration.IConfiguration, System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions])
+  Method Microsoft.Extensions.DependencyInjection.IServiceCollection ConfigureDiagnosticExplorer(Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.Configuration.IConfiguration, System.Action`1[DiagnosticExplorer.IDiagConfigurator], System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions])
+class DiagnosticExplorer.DiagnosticHostingService + Microsoft.Extensions.Hosting.IHostedService
+  Constructor Void .ctor(Microsoft.Extensions.Options.IOptions`1[DiagnosticExplorer.DiagnosticOptions], System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions])
+  Constructor Void .ctor(Microsoft.Extensions.Options.IOptions`1[DiagnosticExplorer.DiagnosticOptions], System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions], System.IServiceProvider)
+  Method System.Threading.Tasks.Task StartAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task Stop()
+  Method System.Threading.Tasks.Task StopAsync(System.Threading.CancellationToken)
+  Method System.Threading.Tasks.Task StopHosting()
+  Method Void LogEvent(DiagnosticExplorer.DiagnosticMsg)
+  Method Void Start(System.String, System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions])
+class DiagnosticExplorer.DiagnosticOptions
+  Constructor Void .ctor()
+  Field System.String DiagnosticExplorer
+  Property Boolean Enabled
+  Property System.String ApiKey
+  Property System.String Uri
+class DiagnosticExplorer.RegistrationHandler
+  Constructor Void .ctor(System.String, DiagnosticExplorer.Registration, System.String)
+  Constructor Void .ctor(System.String, DiagnosticExplorer.Registration, System.String, System.IServiceProvider)
+  Constructor Void .ctor(System.String, DiagnosticExplorer.Registration, System.String, System.IServiceProvider, System.TimeProvider)
+  Method System.Threading.Tasks.Task Stop()
+  Method Void LogEvent(DiagnosticExplorer.DiagnosticMsg)
+  Method Void Start(System.Action`1[Microsoft.AspNetCore.Http.Connections.Client.HttpConnectionOptions])

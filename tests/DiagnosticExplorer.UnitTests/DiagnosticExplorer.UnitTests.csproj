@@ -21,6 +21,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="PublicSurface\*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\DiagnosticExplorer\DiagnosticExplorer.csproj" />
     <ProjectReference Include="..\..\src\DiagnosticExplorer.Extensions.Logging\DiagnosticExplorer.Extensions.Logging.csproj" />
     <ProjectReference Include="..\..\src\DiagnosticExplorer.NLog\DiagnosticExplorer.NLog.csproj" />

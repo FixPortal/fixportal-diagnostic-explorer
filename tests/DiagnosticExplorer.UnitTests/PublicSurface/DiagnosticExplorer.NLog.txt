@@ -1,0 +1,11 @@
+sealed class DiagnosticExplorer.NLog.DiagnosticExplorerTarget : NLog.Targets.TargetWithLayout + NLog.Common.IInternalLoggerContext + NLog.Internal.ISupportsInitialize + System.IDisposable
+  Constructor Void .ctor()
+  Constructor Void .ctor(DiagnosticExplorer.Logging.EventSinkRouteOptions, DiagnosticExplorer.Logging.LogEventStore)
+  Method Void CloseTarget()
+  Method Void InitializeTarget()
+  Method Void Write(NLog.LogEventInfo)
+  Property DiagnosticExplorer.Logging.EventSinkRouteOptions Options
+  Property System.String FallbackCategory
+static class DiagnosticExplorer.NLog.LoggingConfigurationExtensions
+  Method DiagnosticExplorer.NLog.DiagnosticExplorerTarget AddDiagnosticExplorer(NLog.Config.LoggingConfiguration, System.String, DiagnosticExplorer.Logging.EventSinkRouteOptions)
+  Method NLog.Config.LoggingConfiguration AddDiagnosticExplorer(NLog.Config.LoggingConfiguration)

@@ -55,6 +55,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
     private readonly HubConnection _hubConn;
     private readonly LogEventStore? _eventStore;
     private readonly IServiceProvider? _serviceProvider;
+    private readonly TimeProvider _timeProvider;
     private CancellationTokenSource? _writeEventCancel;
     private Task? _writeEventTask;
 
@@ -72,11 +73,17 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
     public HubServerAdapter(HubConnection hubConn, LogEventStore? eventStore = null)
         : this(hubConn, eventStore, null) { }
 
-    public HubServerAdapter(HubConnection hubConn, LogEventStore? eventStore, IServiceProvider? serviceProvider)
+    public HubServerAdapter(
+        HubConnection hubConn,
+        LogEventStore? eventStore,
+        IServiceProvider? serviceProvider,
+        TimeProvider? timeProvider = null
+    )
     {
         _hubConn = hubConn;
         _eventStore = eventStore;
         _serviceProvider = serviceProvider;
+        _timeProvider = timeProvider ?? TimeProvider.System;
 
         // Registered through the value-returning On overloads, which is what makes these client
         // results rather than one-way notifications.
@@ -463,7 +470,7 @@ internal sealed class HubServerAdapter : IDiagnosticHubClient, IDisposable
 
                 // Not a throughput knob: it stops a store that drops every subscription instantly
                 // from turning this into a hot loop.
-                await Task.Delay(TimeSpan.FromSeconds(1), cancel);
+                await TimeProviderDelay.Delay(_timeProvider, TimeSpan.FromSeconds(1), cancel);
             }
         }
         catch (OperationCanceledException)

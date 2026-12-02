@@ -1,0 +1,8 @@
+sealed class DiagnosticExplorer.Serilog.DiagnosticExplorerSink + Serilog.Core.ILogEventSink + System.IDisposable
+  Constructor Void .ctor(DiagnosticExplorer.Logging.EventSinkRouteOptions, System.String, DiagnosticExplorer.Logging.LogEventStore)
+  Method Void Dispose()
+  Method Void Emit(Serilog.Events.LogEvent)
+  Property DiagnosticExplorer.Logging.EventSinkRouter Router
+static class DiagnosticExplorer.Serilog.LoggerSinkConfigurationExtensions
+  Method Serilog.LoggerConfiguration DiagnosticExplorer(Serilog.Configuration.LoggerSinkConfiguration, DiagnosticExplorer.Logging.EventSinkRouteOptions, System.String, Serilog.Events.LogEventLevel, Serilog.Core.LoggingLevelSwitch, DiagnosticExplorer.Logging.LogEventStore)
+  Method Serilog.LoggerConfiguration DiagnosticExplorer(Serilog.Configuration.LoggerSinkConfiguration, System.String, Serilog.Events.LogEventLevel, Serilog.Core.LoggingLevelSwitch)

@@ -19,8 +19,8 @@ namespace DiagnosticService.UnitTests.Hosting;
 [Collection(ProcessEnvironmentCollection.Name)]
 public sealed class ProgramHostedTests
 {
-    private const string TestApiKey = "test-api-key-42";
-    private const string TestOrigin = "http://localhost:2803";
+    internal const string TestApiKey = "test-api-key-42";
+    internal const string TestOrigin = "http://localhost:2803";
     private const string TestSpaProxy = "http://localhost:4201";
 
     [Fact]
@@ -54,7 +54,7 @@ public sealed class ProgramHostedTests
 
         var exception = await Record.ExceptionAsync(() => connection.StartAsync(TestContext.Current.CancellationToken));
 
-        exception.Should().NotBeNull();
+        exception.Should().BeOfType<HttpRequestException>().Which.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         connection.State.Should().Be(HubConnectionState.Disconnected);
     }
 
@@ -86,7 +86,7 @@ public sealed class ProgramHostedTests
 
         var exception = await Record.ExceptionAsync(() => connection.StartAsync(TestContext.Current.CancellationToken));
 
-        exception.Should().NotBeNull();
+        exception.Should().BeOfType<HttpRequestException>().Which.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         connection.State.Should().Be(HubConnectionState.Disconnected);
     }
 
@@ -126,22 +126,8 @@ public sealed class ProgramHostedTests
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
     }
 
-    /// <summary>
-    ///     (DE-5) Control for the 403 case: an allowlisted Origin with a valid key must pass the
-    ///     Origin middleware — the request may still fail downstream (a plain GET is not a hub
-    ///     handshake), but anything other than 403 proves the allowlist accepted it.
-    /// </summary>
-    [Fact]
-    public async Task AllowedOriginWithValidKey_NotForbiddenOnHubPath()
-    {
-        using var factory = CreateAuthenticatedFactory();
-        using var client = factory.CreateClient();
-        using var request = CreateHubOriginRequest(TestOrigin);
-
-        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
-
-        response.StatusCode.Should().NotBe(HttpStatusCode.Forbidden);
-    }
+    // The allowed-origin control lives in ProgramHardeningTests.AllowedOrigin_CompletesTheNegotiateHandshake,
+    // which asserts a 200 handshake: a NotBe(403) control also passes with the middleware deleted.
 
     /// <summary>
     ///     (DE-18) ApiKey mode with an empty <c>AllowedCorsOrigins</c> allowlist must fail closed at
@@ -401,7 +387,7 @@ public sealed class ProgramHostedTests
         }
     }
 
-    private static DiagnosticServiceFactory CreateAuthenticatedFactory()
+    internal static DiagnosticServiceFactory CreateAuthenticatedFactory()
     {
         return CreateFactory(
             new Dictionary<string, string?>
@@ -413,7 +399,7 @@ public sealed class ProgramHostedTests
         );
     }
 
-    private static DiagnosticServiceFactory CreateFactory(IReadOnlyDictionary<string, string?>? overrides = null)
+    internal static DiagnosticServiceFactory CreateFactory(IReadOnlyDictionary<string, string?>? overrides = null)
     {
         Dictionary<string, string?> settings = new()
         {
@@ -433,7 +419,7 @@ public sealed class ProgramHostedTests
         return new DiagnosticServiceFactory(settings);
     }
 
-    private static HubConnection CreateConnection(
+    internal static HubConnection CreateConnection(
         WebApplicationFactory<Program> factory,
         string hubPath,
         string? apiKey

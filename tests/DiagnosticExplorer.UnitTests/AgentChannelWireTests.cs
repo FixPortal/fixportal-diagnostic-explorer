@@ -73,6 +73,36 @@ public class AgentChannelWireTests
             .NotContain(nameof(PropertyBag.SourceObject));
     }
 
+    /// <summary>
+    ///     A log message's timestamp is the sort key of the retro search and the audit trail of an
+    ///     incident; it must come off the agent channel as the same UTC instant (F8).
+    /// </summary>
+    [Fact]
+    public void DiagnosticMsg_Date_SurvivesTheAgentChannelAsTheSameUtcInstant()
+    {
+        var original = new DateTime(2026, 12, 1, 10, 30, 15, 123, DateTimeKind.Utc);
+        DiagnosticMsg[] messages =
+        [
+            new()
+            {
+                MsgId = "wire-date",
+                Date = original,
+                Message = "m",
+            },
+        ];
+
+        var payload = MessagePackSerializer.Serialize(messages, WireOptions, TestContext.Current.CancellationToken);
+        var restored = MessagePackSerializer.Deserialize<DiagnosticMsg[]>(
+            payload,
+            WireOptions,
+            TestContext.Current.CancellationToken
+        );
+
+        restored.Should().ContainSingle();
+        restored[0].Date.Should().Be(original);
+        restored[0].Date.Kind.Should().Be(DateTimeKind.Utc);
+    }
+
     internal sealed class InternalHost
     {
         public string Name { get; } = "host";

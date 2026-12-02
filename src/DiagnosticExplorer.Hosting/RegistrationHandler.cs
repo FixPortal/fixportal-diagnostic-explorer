@@ -19,6 +19,7 @@ public class RegistrationHandler
     private readonly Registration _registration;
     private readonly string? _apiKey;
     private readonly IServiceProvider? _serviceProvider;
+    private readonly TimeProvider _timeProvider;
 
     // _connLock guards the _connection/_hubAdapter pair. They are mutated from three racing
     // contexts — the registration loop (OpenHub/CloseConnection), the SignalR Closed event
@@ -42,7 +43,18 @@ public class RegistrationHandler
         : this(url, registration, apiKey, null) { }
 
     public RegistrationHandler(string url, Registration registration, string? apiKey, IServiceProvider? serviceProvider)
+        : this(url, registration, apiKey, serviceProvider, TimeProvider.System) { }
+
+    /// <summary>Creates a handler whose reconnect back-off runs on <paramref name="timeProvider" />.</summary>
+    public RegistrationHandler(
+        string url,
+        Registration registration,
+        string? apiKey,
+        IServiceProvider? serviceProvider,
+        TimeProvider timeProvider
+    )
     {
+        _timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
         _url = url;
         _registration = registration;
         _apiKey = apiKey;
@@ -167,7 +179,7 @@ public class RegistrationHandler
             {
                 if (delay != TimeSpan.Zero)
                 {
-                    await Task.Delay(delay, cancelToken);
+                    await TimeProviderDelay.Delay(_timeProvider, delay, cancelToken);
                 }
 
                 delay = TimeSpan.FromSeconds(5);

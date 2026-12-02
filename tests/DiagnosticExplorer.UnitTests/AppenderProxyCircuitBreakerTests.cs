@@ -108,6 +108,53 @@ public sealed class AppenderProxyCircuitBreakerTests
     }
 
     /// <summary>
+    ///     A probe that fails closes nothing: the breaker reopens with a fresh quarantine measured
+    ///     from the probe, not from the original failure (D21).
+    /// </summary>
+    [Fact]
+    public void DoAppend_WhenTheProbeFails_ReopensWithAFreshTimeout()
+    {
+        _proxy.TryAppend(() => new AppendResult(false, "target is down")).Should().BeFalse();
+        _timeProvider.Advance(Timeout);
+        _proxy.TryAppend(() => new AppendResult(false, "still down")).Should().BeFalse("the probe ran and failed");
+        _proxy.IsInError.Should().BeTrue();
+
+        var calls = 0;
+        AppendResult Counted()
+        {
+            calls++;
+            return new AppendResult(true);
+        }
+
+        _timeProvider.Advance(Timeout - TimeSpan.FromSeconds(1));
+        _proxy.TryAppend(Counted).Should().BeFalse("the new quarantine started at the failed probe");
+        calls.Should().Be(0);
+
+        _timeProvider.Advance(TimeSpan.FromSeconds(1));
+        _proxy.TryAppend(Counted).Should().BeTrue();
+        calls.Should().Be(1);
+    }
+
+    /// <summary>A zero timeout means never quarantine: every call reaches the target (D21).</summary>
+    [Fact]
+    public void DoAppend_WithAZeroTimeout_NeverOpensTheBreaker()
+    {
+        var proxy = new TestProxy(TimeSpan.Zero, _timeProvider);
+        var calls = 0;
+        AppendResult Failing()
+        {
+            calls++;
+            return new AppendResult(false, "down");
+        }
+
+        proxy.TryAppend(Failing).Should().BeFalse();
+        proxy.TryAppend(Failing).Should().BeFalse();
+
+        calls.Should().Be(2);
+        proxy.IsInError.Should().BeFalse();
+    }
+
+    /// <summary>
     ///     Minimal concrete proxy exposing the protected DoAppend: the breaker itself is
     ///     entirely real, only the abstract shell is filled in.
     /// </summary>

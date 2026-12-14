@@ -16,9 +16,21 @@ permissions:
 
 jobs:
   stryker:
-    name: Stryker Mutation
+    name: Stryker Mutation (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Sharded to fit the cap. --mutate replaces the config list, so every
+    # shard repeats the exclusions it needs; the workflow contract test proves the union.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: hubs
+            mutate: Hubs/**/*.cs,!Hubs/WebHub.cs,!Hubs/DiagnosticHub.cs
+          - name: common
+            mutate: Common/**/*.cs
+          - name: rest
+            mutate: "**/*.cs,!Hubs/**/*.cs,!Common/**/*.cs,!**/Program.cs,!**/Worker.cs,!**/Transport/**"
 
     steps:
       - uses: actions/checkout@v7
@@ -44,8 +56,14 @@ jobs:
 
       - name: Mutation tests
         working-directory: tests/DiagnosticService.UnitTests
-        run: dotnet "$RUNNER_TEMP/stryker/bin/Stryker.CLI.dll" --config-file stryker-config.json
+        shell: bash
+        run: |
+          IFS=',' read -ra globs <<< "$MUTATE"
+          args=()
+          for glob in "${globs[@]}"; do args+=(--mutate "$glob"); done
+          dotnet "$RUNNER_TEMP/stryker/bin/Stryker.CLI.dll" --config-file stryker-config.json "${args[@]}"
         env:
+          MUTATE: ${{ matrix.mutate }}
           # No Mongo service on this job. The integration tests skip when this is
           # set; they still run in the CI backend job, which has the service.
           # Stryker aborts if the initial pass reports any failure, and these
@@ -67,12 +85,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: mutation-summary
+          name: mutation-summary-${{ matrix.name }}
           path: tests/DiagnosticService.UnitTests/StrykerOutput/**/reports/mutation-summary.*
 
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: mutation-report
+          name: mutation-report-${{ matrix.name }}
           path: tests/DiagnosticService.UnitTests/StrykerOutput/**
           if-no-files-found: error

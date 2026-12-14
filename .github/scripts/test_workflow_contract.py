@@ -64,6 +64,32 @@ class WorkflowContractTests(unittest.TestCase):
         for timeout in timeouts:
             self.assertLessEqual(int(timeout), 30)
 
+    def test_dotnet_mutation_partitions_preserve_the_configured_scope(self):
+        workflow = (ROOT / ".github/workflows/mutation.yml").read_text()
+        config = json.loads((ROOT / "tests/DiagnosticService.UnitTests/stryker-config.json").read_text())["stryker-config"]
+        project = ROOT / "src/DiagnosticService"
+
+        def expand(patterns):
+            included = set()
+            excluded = set()
+            for pattern in patterns:
+                glob = pattern.lstrip("!")
+                if glob.endswith("/**"):
+                    glob += "/*.cs"
+                (excluded if pattern.startswith("!") else included).update(project.glob(glob))
+            return included - excluded
+
+        expected = expand(config["mutate"])
+        actual = set()
+        partitions = re.findall(r'^\s+mutate: "?([^"\n]+)"?$', workflow, re.MULTILINE)
+        self.assertTrue(partitions)
+        for partition in partitions:
+            files = expand(partition.split(","))
+            self.assertTrue(files, partition)
+            self.assertFalse(actual & files, partition)
+            actual |= files
+        self.assertEqual(expected, actual)
+
     def test_dotnet_mutation_uses_covering_tests_within_the_execution_budget(self):
         workflow = (ROOT / ".github/workflows/mutation.yml").read_text()
         timeouts = re.findall(r"timeout-minutes: (\d+)", workflow)

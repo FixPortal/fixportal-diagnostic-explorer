@@ -19,6 +19,10 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # SignalR.Protocols.MessagePack is built against 2.x and Hosting targets net48; 4.x breaks the build. Revisit when the SignalR package depends on 4.x.
+      - dependency-name: "MessagePack"
+        update-types: ["version-update:semver-major"]
     groups:
       microsoft-extensions:
         patterns: ["Microsoft.Extensions.*"]
